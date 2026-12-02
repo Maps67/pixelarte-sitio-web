@@ -936,7 +936,7 @@ const slides = [
     </div>
   </section>
 
-  <!-- SECCIÓN DE PRECIOS PREMIUM (CONSERVA 100% PROTOCOLO DE LANZAMIENTO Y COHORTE SOCIO FUNDADOR) -->
+  <!-- SECCIÓN DE PRECIOS PREMIUM (ARQUITECTURA SIMÉTRICA DE 3 NIVELES • 100% CONTENIDO v15.4) -->
   <section id="pricing-bunker" class="py-16 sm:py-24 bg-slate-950 relative border-t border-slate-900 overflow-hidden">
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(20,184,166,0.05),transparent_60%)]"></div>
     
@@ -953,192 +953,307 @@ const slides = [
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-start mb-8 sm:mb-12">
+      <!-- NIVEL 1: TRES TARJETAS SIMÉTRICAS ALINEADAS AL MISMO ALTO (items-stretch) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch mb-8">
         
-        <!-- Plan Inicial -->
+        <!-- Plan Inicial ($1,499) -->
         <div class="bg-slate-900/40 rounded-3xl border border-slate-800 p-6 sm:p-8 flex flex-col justify-between relative backdrop-blur-sm">
           <div>
-            <div class="flex justify-between items-center mb-4">
-              <h3 class="text-lg sm:text-xl font-bold text-slate-300">Práctica Ambulatoria</h3>
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-200">Práctica Ambulatoria</h3>
               <span class="text-[10px] font-bold bg-slate-800 text-slate-400 px-2.5 py-1 rounded-full uppercase tracking-wider">Base</span>
             </div>
-            <p class="text-slate-500 text-xs sm:text-sm mb-6">Optimización documental estructurada para consultorios de volumen moderado.</p>
-            <div class="mb-6">
+            <p class="text-slate-400 text-xs sm:text-sm mb-5 min-h-[40px]">Optimización documental estructurada para consultorios de volumen moderado.</p>
+            <div class="mb-6 pb-5 border-b border-slate-800/80">
               <span class="text-3xl sm:text-4xl font-black text-white">$1,499</span>
               <span class="text-slate-500 text-xs sm:text-sm font-medium ml-1">MXN / mes</span>
-              <span class="text-[10px] text-slate-500 block mt-1">+ IVA • Emisión de Comprobantes Fiscales</span>
+              <span class="text-[11px] text-slate-400 block mt-1.5">+ IVA • Emisión de Comprobantes Fiscales</span>
             </div>
-            <ul class="space-y-3 sm:space-y-4 border-t border-slate-800/80 pt-6">
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-400">
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
                 <span class="text-teal-400 font-bold mt-0.5">✓</span>
-                <span>Procesamiento mensual acotado de consultas clínicas</span>
+                <span>Procesamiento mensual acotado de consultas y notas SOAP</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-400">
+              <li class="flex items-start gap-2.5">
                 <span class="text-teal-400 font-bold mt-0.5">✓</span>
                 <span>Organización asistencial mediante Agenda Nativa Soberana</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-400">
+              <li class="flex items-start gap-2.5">
                 <span class="text-teal-400 font-bold mt-0.5">✓</span>
-                <span>Procesamiento básico de dictado y notas SOAP estructuradas</span>
+                <span>Motor Determinista White-Box de 6 Ejes y recetas genéricas CSG</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-400">
+              <li class="flex items-start gap-2">
+                <span class="text-teal-400 font-bold mt-0.5">✓</span>
+                <span>Segregación COFEPRIS Fracción I (QR) y Control Fracción II</span>
+              </li>
+              <li class="flex items-start gap-2.5">
                 <span class="text-teal-400 font-bold mt-0.5">✓</span>
                 <span>Bóveda Biométrica FIDO2 Passkeys y aislamiento RLS</span>
               </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-400 font-bold mt-0.5">✓</span>
+                <span>15 días de evaluación asistencial inicial sin tarjetas</span>
+              </li>
             </ul>
           </div>
-          <a href="#lead-capture-form" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 text-center font-bold text-xs sm:text-sm rounded-xl transition-all mt-8">
+          <a href="#lead-capture-form" class="w-full py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-center font-bold text-xs sm:text-sm rounded-xl transition-all mt-8">
             Iniciar Práctica Ambulatoria
           </a>
         </div>
 
-        <!-- Plan Profesional (PRECIO ARRIBA + CAJA DE LANZAMIENTO COMPLETA + SUBSECCIÓN SOCIO FUNDADOR COMPLETA) -->
-        <div class="bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 rounded-3xl border-2 border-teal-500/80 p-6 sm:p-8 flex flex-col justify-between relative shadow-[0_20px_40px_rgba(20,184,166,0.15)] ring-4 ring-teal-950/30 z-10">
-          <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-teal-500 to-emerald-500 text-white px-3 sm:px-4 py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-widest shadow-lg whitespace-nowrap">
+        <!-- Plan Profesional ($2,199 — RECOMENDADO CON CONTRASTE SUTIL Y SIMÉTRICO) -->
+        <div class="bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 rounded-3xl border-2 border-teal-500/80 p-6 sm:p-8 flex flex-col justify-between relative shadow-[0_20px_50px_rgba(20,184,166,0.16)] ring-4 ring-teal-950/30 z-10">
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 px-3.5 sm:px-4 py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-widest shadow-lg whitespace-nowrap">
             PREFERENCIA ASISTENCIAL INSTITUCIONAL
           </div>
           <div>
-            <div class="flex justify-between items-center mb-3 mt-2">
+            <div class="flex justify-between items-center mb-3 mt-1">
               <h3 class="text-xl sm:text-2xl font-black text-white">Plan Profesional</h3>
+              <span class="text-[10px] font-mono font-bold bg-teal-950 text-teal-300 border border-teal-500/40 px-2.5 py-0.5 rounded-full">Más Elegido</span>
             </div>
-            <p class="text-slate-400 text-xs sm:text-sm mb-4">Automatización integral de formatos SOAP, 9 Hubs Especializados, Pre-Consulta HITL, Verticales Pediátrica, Oncológica y Geriátrica / Cognitiva SaMD Clase I, Balance 360°, Despacho RCM Multiaseguradora e interoperabilidad HL7 FHIR R5.</p>
-
-            <div class="mb-5">
+            <p class="text-slate-300 text-xs sm:text-sm mb-5 min-h-[40px]">Suite clínica completa para consulta privada, 9 Hubs especializados y aseguradoras.</p>
+            <div class="mb-6 pb-5 border-b border-teal-950">
               <span class="text-4xl sm:text-5xl font-black text-white tracking-tight">$2,199</span>
-              <span class="text-slate-400 text-sm sm:text-base font-bold ml-1.5">MXN / mes</span>
-              <span class="text-[10px] text-teal-400 font-semibold block mt-1">~ $73 MXN al día (menos que el honorario de 1 consulta al mes)</span>
-              <span class="text-[10px] text-slate-500 block mt-0.5">+ IVA • 15 Días de Inmersión Asistencial con Cobertura Total (~600 Consultas de Evaluación)</span>
+              <span class="text-slate-400 text-xs sm:text-sm font-bold ml-1.5">MXN / mes</span>
+              <span class="text-[11px] text-teal-400 font-semibold block mt-1.5">~ $73 MXN/día (menos que 1 consulta al mes) • + IVA</span>
             </div>
-
-            <!-- 🎁 PROTOCOLO DE LANZAMIENTO ACTIVO -->
-            <div class="mb-5 bg-teal-950/40 border border-teal-500/30 rounded-2xl p-3.5 sm:p-4 text-xs leading-relaxed text-teal-200">
-              <div class="flex items-center gap-2 font-black text-teal-400 tracking-wide uppercase text-[10px] sm:text-xs">
-                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                🎁 PROTOCOLO DE LANZAMIENTO ACTIVO
-              </div>
-              <p class="mt-1.5 text-slate-300 font-medium text-[11px] sm:text-xs">
-                Los registros iniciales de este arancel incorporan acceso prioritario e integrado a los <strong class="text-white font-bold">9 Hubs Especializados (Pediatría CDC LMS, Cirugía Oncológica Fase 1 + CTCAE v6.0 y Geriatría Categoría A)</strong> y <strong class="text-white font-bold">37 Especialidades Normalizadas</strong>, <strong class="text-white font-bold">Pre-Consulta Digital y Portal Familiar HITL (#token 72 h)</strong>, <strong class="text-white font-bold">Auditoría Pericial Balance 360° + Taxímetro FinOps (5M tokens/mes)</strong>, <strong class="text-white font-bold">Segregación COFEPRIS Fracción I/II</strong>, <strong class="text-white font-bold">Bóveda Biométrica FIDO2 Cero-Contraseñas</strong>, <strong class="text-white font-bold">Despacho AcroForm para Aseguradoras (GNP, AXA, MetLife, SMNYL) con Copiloto Anti-Glosa</strong>, <strong class="text-white font-bold">Exportación Dual HL7 FHIR R5 / mCODE CC0 &amp; CDA R2</strong> e <strong class="text-white font-bold">Ingesta Multimodal v15.4 (Cine-Loop DICOM-Lite)</strong> sin costos adicionales diferidos.
-              </p>
-              <div class="mt-3 flex items-center gap-3">
-                <div class="flex-1 bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                  <div class="bg-gradient-to-r from-teal-500 to-emerald-400 h-full w-[73%] rounded-full"></div>
-                </div>
-                <span class="font-mono font-bold text-red-400 shrink-0 text-[10px] sm:text-xs">Solo quedan 4 lugares</span>
-              </div>
-            </div>
-            
-            <ul class="space-y-3 border-t border-teal-950 pt-5">
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-200 font-medium">
-                <span class="text-teal-400 font-black">✓</span>
-                <span>15 Días de Inmersión Asistencial con Cobertura Total (~600 Consultas de Evaluación)</span>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-200 font-medium">
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-400 font-black mt-0.5">✓</span>
+                <span><strong>15 Días de Inmersión Total</strong> (~600 consultas) + Taxímetro FinOps 5M tokens/mes</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-200 font-medium">
-                <span class="text-teal-400 font-black">✓</span>
-                <span>Pre-Consulta Digital con Cuarentena HITL y Traducción Automática a Semiología NOM-004</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-400 font-black mt-0.5">✓</span>
+                <span><strong>9 Hubs Nativos</strong> (Pediatría CDC LMS, Oncología Fase 1/CTCAE, Geriatría 21 escalas)</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-200 font-medium">
-                <span class="text-teal-400 font-black">✓</span>
-                <span>Motor Determinista White-Box de 6 Ejes (0 ms), 27 Pares Críticos CYP450 / P-gp y Auditoría Balance 360° PDF</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-400 font-black mt-0.5">✓</span>
+                <span><strong>Pre-Consulta HITL</strong> y Portal Familiar Geriátrico efímero (#token 72 h)</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-200 font-medium">
-                <span class="text-teal-400 font-black">✓</span>
-                <span>9 Hubs Nativos Especializados (Pediatría CDC LMS 4 curvas SVG, Oncología, Geriatría 21 escalas) con 0 tokens en reposo</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-400 font-black mt-0.5">✓</span>
+                <span><strong>27 Pares CYP450/P-gp</strong> (0 ms), Balance 360° PDF y Segregación COFEPRIS I/II</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-200 font-medium">
-                <span class="text-teal-400 font-black">✓</span>
-                <span>Segregación COFEPRIS Fracción I (Recetario Especial QR) y Control Psicotrópicos Fracción II</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-400 font-black mt-0.5">✓</span>
+                <span><strong>Despacho AcroForm RCM</strong> (GNP, AXA, MetLife, SMNYL) con Copiloto Anti-Glosa</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-200 font-medium">
-                <span class="text-teal-400 font-black">✓</span>
-                <span>Despacho AcroForm automatizado (GNP, AXA, MetLife, SMNYL) con auditoría Anti-Glosa pre-vuelo</span>
-              </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-200 font-medium">
-                <span class="text-teal-400 font-black">✓</span>
-                <span>Bóveda Biométrica FIDO2 Cero-Contraseñas (Samsung Pass, Windows Hello, Touch ID)</span>
-              </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-200 font-medium">
-                <span class="text-teal-400 font-black">✓</span>
-                <span>Suite CDSS con 37 Especialidades Normalizadas, Taxímetro Uso Justo (5M tokens/mes) y Fichas Retina HD</span>
-              </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-200 font-medium">
-                <span class="text-teal-400 font-black">✓</span>
-                <span>Ingesta Multimodal v15.4: Word (.docx), PDF clínicos y Motor Cine-Loop DICOM-Lite (.dcm)</span>
-              </li>
-              
-              <!-- COHORTE EXCLUSIVA DE SOCIO FUNDADOR -->
-              <li class="mt-4 pt-4 border-t border-dashed border-teal-800/80 bg-slate-950/40 p-3 rounded-xl border border-teal-900/40">
-                <div class="flex items-center gap-2 text-[10px] uppercase font-black text-teal-400 tracking-widest mb-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  🌟 COHORTE SELECTA: SOCIO FUNDADOR
-                </div>
-                <p class="text-[10px] sm:text-[11px] text-slate-400 leading-normal mb-2.5 font-light">
-                  Adicionalmente, para un grupo determinado de médicos especialistas fundadores, el plan profesional anexa de forma vitalicia los siguientes módulos de grado quirúrgico, oncológico y de investigación:
-                </p>
-                <ul class="space-y-1.5 text-[11px] sm:text-xs text-slate-300">
-                  <li class="flex items-center gap-2">
-                    <span class="text-teal-400 font-bold">✓</span> Integración local del motor criptográfico e.firma SAT en RAM Sandbox (NOM-151)
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="text-teal-400 font-bold">✓</span> Exportación hospitalaria dual HL7 FHIR R5 / mCODE STU4 CC0 / VGI &amp; HL7 CDA R2 XML-DSig
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="text-teal-400 font-bold">✓</span> Búsqueda Semántica Híbrida RRF (k=60) sobre 12 GPC CENETEC oncológicas, Consenso Colima 2025 e INCan
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="text-teal-400 font-bold">✓</span> Panel estructurado TNM / CIE-O-3 / Suite Fase 1 / CTCAE v6.0 MedDRA-clean y 4 Consentimientos (incl. Genómica)
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="text-teal-400 font-bold">✓</span> Estructuración de reportes operatorios y hojas anestésicas según la NOM-006-SSA3-2011
-                  </li>
-                </ul>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-400 font-black mt-0.5">✓</span>
+                <span><strong>Ingesta Word/PDF, DICOM-Lite</strong> y Cohorte Vitalicia Socio Fundador incluida</span>
               </li>
             </ul>
           </div>
           <a href="#lead-capture-form" class="w-full py-3.5 sm:py-4 bg-teal-500 hover:bg-teal-400 text-slate-950 text-center font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl transition-all shadow-md transform active:scale-95 mt-8 flex items-center justify-center gap-2">
-            Iniciar Evaluación Asistencial del Plan Profesional &rarr;
+            Iniciar Evaluación Plan Profesional &rarr;
           </a>
         </div>
 
-        <!-- Plan Alta Especialidad (Ancla) -->
+        <!-- Plan Alta Especialidad ($3,499 — ANCLA DE PRECIO REGULAR) -->
         <div class="bg-slate-900/40 rounded-3xl border border-slate-800 p-6 sm:p-8 flex flex-col justify-between relative backdrop-blur-sm">
           <div>
-            <div class="flex justify-between items-center mb-4">
-              <h3 class="text-lg sm:text-xl font-bold text-slate-300">Alta Especialidad Qx / Onco</h3>
-              <span class="text-[10px] font-bold bg-indigo-950 text-indigo-400 px-2.5 py-1 rounded-full uppercase tracking-wider">Precio Regular</span>
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-200">Alta Especialidad Qx / Onco</h3>
+              <span class="text-[10px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-500/30 px-2.5 py-1 rounded-full uppercase tracking-wider whitespace-nowrap">Tarifa Regular</span>
             </div>
-            <p class="text-slate-500 text-xs sm:text-sm mb-6">Contratación ordinaria para cirujanos, oncólogos quirúrgicos y anestesiólogos fuera de la ventana de apertura institucional.</p>
-            <div class="mb-6">
+            <p class="text-slate-400 text-xs sm:text-sm mb-5 min-h-[40px]">Contratación ordinaria para cirujanos, oncólogos y anestesiólogos fuera de apertura.</p>
+            <div class="mb-6 pb-5 border-b border-slate-800/80">
               <span class="text-3xl sm:text-4xl font-black text-white">$3,499</span>
               <span class="text-slate-500 text-xs sm:text-sm font-medium ml-1">MXN / mes</span>
-              <span class="text-[10px] text-slate-500 block mt-1">+ IVA • Costo General de Licenciamiento</span>
+              <span class="text-[11px] text-slate-400 block mt-1.5">+ IVA • Arancel General de Licenciamiento</span>
             </div>
-            <ul class="space-y-3 sm:space-y-4 border-t border-slate-800/80 pt-6">
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-400">
-                <span class="text-indigo-400 mt-0.5">✓</span>
-                <span>Todas las funciones de e.firma, FHIR R5 / mCODE CC0 y segregación COFEPRIS Fracción I/II de forma nativa</span>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-indigo-400 font-bold mt-0.5">✓</span>
+                <span>Todas las funciones del Plan Profesional y 9 Hubs de especialidad</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-400">
-                <span class="text-indigo-400 mt-0.5">✓</span>
-                <span>Búsqueda Híbrida RRF k=60, auditoría pericial Balance 360° y resguardo inmutable</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-indigo-400 font-bold mt-0.5">✓</span>
+                <span>Motor criptográfico e.firma SAT en RAM Sandbox (NOM-151)</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-400">
-                <span class="text-indigo-400 mt-0.5">✓</span>
-                <span>Reportes quirúrgicos NOM-006-SSA3-2011 y 4 consentimientos oncológicos / genómicos automatizados</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-indigo-400 font-bold mt-0.5">✓</span>
+                <span>Exportación hospitalaria dual HL7 FHIR R5 / mCODE CC0 y CDA R2</span>
               </li>
-              <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-400">
-                <span class="text-indigo-400 mt-0.5">✓</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-indigo-400 font-bold mt-0.5">✓</span>
+                <span>RAG Híbrido RRF k=60 (12 GPC CENETEC + Colima 2025 + INCan)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-indigo-400 font-bold mt-0.5">✓</span>
+                <span>Panel TNM / CTCAE v6.0, 4 Consentimientos y hojas NOM-006</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-indigo-400 font-bold mt-0.5">✓</span>
                 <span>Soporte prioritario corporativo y canales de red asignados</span>
               </li>
             </ul>
           </div>
-          <a href="#lead-capture-form" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 text-center font-bold text-xs sm:text-sm rounded-xl transition-all mt-8">
-            Solicitar Alta Especialidad Quirúrgica
+          <a href="#lead-capture-form" class="w-full py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-center font-bold text-xs sm:text-sm rounded-xl transition-all mt-8">
+            Solicitar Alta Especialidad
           </a>
         </div>
 
       </div>
 
-      <p class="text-center text-[11px] sm:text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+      <!-- NIVEL 2: CINTILLO HORIZONTAL EJECUTIVO DE LANZAMIENTO Y COHORTE SOCIO FUNDADOR (SIN DEFORMAR LAS TARJETAS) -->
+      <div class="bg-gradient-to-r from-slate-900 via-teal-950/30 to-slate-900 rounded-3xl border border-teal-500/35 p-6 sm:p-8 mb-6 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-950 border border-teal-500/40 text-teal-300 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              🎁 Protocolo de Lanzamiento + 🌟 Cohorte Socio Fundador
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+              Acceda al paquete completo de Alta Especialidad ($3,499) congelado en $2,199 MXN/mes de forma vitalicia
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Los médicos especialistas que activen su <strong class="text-white">Plan Profesional</strong> dentro de esta ventana institucional conservan de por vida, sin cargos diferidos, los 5 módulos de grado quirúrgico, oncológico y de investigación hospitalaria:
+            </p>
+            <div class="pt-1 flex items-center gap-3 max-w-sm">
+              <div class="flex-1 bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-800">
+                <div class="bg-gradient-to-r from-teal-500 to-emerald-400 h-full w-[73%] rounded-full"></div>
+              </div>
+              <span class="font-mono font-bold text-teal-300 shrink-0 text-[11px]">4 lugares disponibles</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-200">
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-2.5">
+              <span class="text-teal-400 font-bold shrink-0">✓</span>
+              <span><strong>e.firma SAT en RAM Sandbox (NOM-151):</strong> Sellado criptográfico local de recetas y notas sin subir llaves privadas.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-2.5">
+              <span class="text-teal-400 font-bold shrink-0">✓</span>
+              <span><strong>Interoperabilidad Dual FHIR R5 &amp; CDA R2:</strong> Bundle mCODE STU4 CC0 / VGI (NOM-024 6.5.1) y XML-DSig hospitalario.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-2.5">
+              <span class="text-teal-400 font-bold shrink-0">✓</span>
+              <span><strong>RAG Híbrido RRF (k=60):</strong> Consulta verificable sobre 12 GPC CENETEC oncológicas, Consenso Colima 2025 e INCan.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-2.5">
+              <span class="text-teal-400 font-bold shrink-0">✓</span>
+              <span><strong>Suite Oncológica y Quirúrgica NOM-006:</strong> Panel TNM/CIE-O-3/CTCAE v6.0, 4 consentimientos (incl. Genómica) y hojas anestésicas.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIVEL 3: MATRIZ COMPARATIVA TÉCNICA DESPLEGABLE (DIVULGACIÓN PROGRESIVA • 0% PÉRDIDA DE DETALLE) -->
+      <details class="group bg-slate-900/60 rounded-2xl border border-slate-800 overflow-hidden mb-8">
+        <summary class="px-6 py-4 flex items-center justify-between cursor-pointer text-xs sm:text-sm font-bold text-teal-300 hover:text-white select-none list-none">
+          <span class="flex items-center gap-2 font-mono uppercase tracking-wider">
+            <span>📋</span> Ver desglose técnico completo por plan (20 capacidades v15.4)
+          </span>
+          <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-slate-950 text-slate-400 font-mono uppercase text-[10px]">
+              <tr>
+                <th class="p-3.5 sm:p-4">Capacidad Clínica o Regulatoria v15.4</th>
+                <th class="p-3.5 sm:p-4 text-center">Ambulatoria<br/><span class="text-white font-bold">$1,499</span></th>
+                <th class="p-3.5 sm:p-4 text-center text-teal-400">Profesional<br/><span class="text-white font-bold">$2,199</span></th>
+                <th class="p-3.5 sm:p-4 text-center">Alta Especialidad<br/><span class="text-white font-bold">$3,499</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80">
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Periodo de inmersión asistencial (15 días sin tarjetas)</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400 font-bold">✓ (~600 consultas)</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Cuota mensual de uso justo (Taxímetro FinOps)</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-400">Acotada</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-300 font-mono font-bold">5,000,000 tokens</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-300 font-mono">5,000,000 tokens</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Motor Determinista White-Box de 6 Ejes (0 ms) y 27 Pares CYP450/P-gp</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400 font-bold">✓ (10 Oncológicos)</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓ (10 Oncológicos)</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Aduana Sanitaria COFEPRIS Fracción I (Recetario Especial QR) y Fracción II</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400 font-bold">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Bóveda Biométrica FIDO2 Cero-Contraseñas (Windows Hello, Touch ID, Samsung Pass)</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400 font-bold">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">9 Hubs Especializados (0 tokens en reposo) y 37 Especialidades Normalizadas</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-500">Básico</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400 font-bold">✓ Completo</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓ Completo</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Pediatría Determinista CDC LMS (0–20 años, 4 curvas SVG, 40 visitas)</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-600">—</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400 font-bold">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Pre-Consulta Digital HITL y Portal Familiar Geriátrico (#token 72 h, 21 escalas)</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-600">—</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400 font-bold">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Auditoría Pericial Balance 360° con PDF Sincronizado y Barrera In-Flight</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-600">—</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400 font-bold">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Despacho AcroForm Aseguradoras (GNP, AXA, MetLife, SMNYL) + Copiloto Anti-Glosa</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-600">—</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400 font-bold">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Ingesta Multimodal Word (.docx), PDF clínicos y Visor Cine-Loop DICOM-Lite (.dcm)</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-600">—</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-400 font-bold">✓</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Vertical Oncológica TNM / CIE-O-3 / Suite Fase 1 / CTCAE v6.0 y 4 Consentimientos (incl. Genómica)</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-600">—</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-300 font-bold">✓ (Socio Fundador)</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Reportes Operatorios y Hojas Anestésicas Triple Registro (NOM-006-SSA3-2011)</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-600">—</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-300 font-bold">✓ (Socio Fundador)</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Exportación Dual Hospitalaria HL7 FHIR R5 / mCODE STU4 CC0 / VGI &amp; HL7 CDA R2</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-600">—</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-300 font-bold">✓ (Socio Fundador)</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 sm:p-4 font-medium text-white">Firma Electrónica Avanzada e.firma SAT en RAM Sandbox (NOM-151)</td>
+                <td class="p-3.5 sm:p-4 text-center text-slate-600">—</td>
+                <td class="p-3.5 sm:p-4 text-center text-teal-300 font-bold">✓ (Socio Fundador)</td>
+                <td class="p-3.5 sm:p-4 text-center text-indigo-400">✓</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <p class="text-center text-[11px] sm:text-xs text-slate-500 max-w-lg mx-auto leading-relaxed">
         Incluye 15 días de evaluación asistencial sin compromiso ni captura de medios de pago. Esquema flexible sin plazos forzosos. Moneda Nacional (MXN). Soberanía total de datos y exportación de expedientes en estándares HL7 FHIR R5 / mCODE CC0 y CDA R2.
       </p>
     </div>
