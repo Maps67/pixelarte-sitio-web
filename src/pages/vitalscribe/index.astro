@@ -116,7 +116,7 @@ const coreCapabilities = [
     title: "Aseguradoras AcroForm e interoperabilidad HL7",
     desc: "Automatiza informes para GNP, AXA, MetLife y SMNYL con copiloto anti-glosa e importa o exporta expedientes en HL7 FHIR R5 (.json) y HL7 CDA R2 (.xml).",
     previewLabel: "Bidireccional NOM-024 · Sin Vendor Lock-in",
-    previewText: "Llenado nativo AcroForm verificando congruencia CIE, importación HL7 en RAM sin fuga de PHI y sellado local con e.firma SAT (NOM-151 / XML-DSig)."
+    previewText: "Llenado nativo AcroForm verificando congruencia CIE, importación HL7 en RAM sin fuga de PHI y sellado local con e.firma SAT (principios NOM-151 / XML-DSig, sin sustituir a un PSC)."
   }
 ];
 
@@ -384,7 +384,7 @@ const tourSteps = [
   {
     step: "04",
     label: "Balance 360° y Aseguradoras",
-    title: "Segunda opinión pericial y llenado automático de aseguradoras",
+    title: "Segunda opinión clínica y llenado automático de aseguradoras",
     desc: "Cuando el caso es complejo, ejecuta Balance 360° para revisar omisiones y exportar un dictamen PDF. Si el paciente tiene Gastos Médicos Mayores, llena automáticamente los formatos AcroForm de GNP, AXA, MetLife o SMNYL con auditoría anti-glosa.",
     uiTag: "Balance 360° + Despacho AcroForm RCM",
     uiTitle: "Protección documental y aceleración de honorarios",
@@ -398,13 +398,13 @@ const tourSteps = [
     step: "05",
     label: "Revisión, Firma y Exportación",
     title: "Tú revisas, editas, firmas y conservas la soberanía total de tus datos",
-    desc: "Ningún registro se cierra sin tu validación expresa. Firma con rúbrica digitalizada o con tu e.firma del SAT procesada localmente en RAM (NOM-151) y exporta en cualquier momento en HL7 FHIR R5 / mCODE CC0 y HL7 CDA R2.",
-    uiTag: "Control clínico 100% del médico · NOM-004 / NOM-151",
+    desc: "Ningún registro se cierra sin tu validación expresa. Firma con rúbrica digitalizada o con tu e.firma del SAT procesada localmente en RAM (principios NOM-151, sin sustituir a un PSC) y exporta en cualquier momento mediante Respaldo .ZIP, HL7 FHIR R5 / mCODE CC0 y HL7 CDA R2.",
+    uiTag: "Control clínico 100% del médico · NOM-004 / Principios NOM-151",
     uiTitle: "Expediente firmado, inmutable y portable",
     uiLines: [
       "✓ Firma electrónica local en RAM Sandbox (llaves .key/.cer nunca salen de tu equipo).",
-      "✓ Adenda legal append-only conforme a NOM-004 (conservación mínima 5 años).",
-      "✓ Interoperabilidad bidireccional: importa y exporta HL7 FHIR R5 (.json), HL7 CDA R2 (.xml / XML-DSig) y PDF Pericial."
+      "✓ Adenda cronológica append-only (ERRCODE 23514) y Respaldo Clínico .ZIP para conservación de 5 años (NOM-004).",
+      "✓ Interoperabilidad bidireccional: importa y exporta HL7 FHIR R5 (.json), HL7 CDA R2 (.xml / XML-DSig) y PDF clínico."
     ]
   }
 ];
@@ -1028,21 +1028,21 @@ const tourSteps = [
                 </p>
               </div>
               <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
-                <h3 class="vs-heading text-sm font-bold text-[#2DD4BF] mb-1.5">Aislamiento RLS y 19 eventos NOM-024</h3>
+                <h3 class="vs-heading text-sm font-bold text-[#2DD4BF] mb-1.5">Aislamiento RLS, Anti-IDOR y 7 cubetas privadas</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                  Políticas Row Level Security por UID del médico titular en PostgreSQL, cubeta privada <code class="text-[#2DD4BF] font-mono">clinic-assets</code> y bitácora inmutable append-only.
+                  Políticas Row Level Security por UID y RPCs blindadas contra IDOR en PostgreSQL, 7 cubetas privadas (<code class="text-[#2DD4BF] font-mono">clinic-assets</code> y bóvedas clínicas, 45 MB/médico, filtro MIME) y bitácora inmutable (ERRCODE 23514).
                 </p>
               </div>
               <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
                 <h3 class="vs-heading text-sm font-bold text-[#2DD4BF] mb-1.5">Titularidad exclusiva y cero entrenamiento</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                  Los expedientes pertenecen exclusivamente a tu práctica médica. Nunca vendemos ni usamos datos de pacientes para entrenar modelos públicos de IA.
+                  Los expedientes pertenecen exclusivamente a tu práctica médica. Remisión cloud cifrada (EE. UU.) sin vender ni usar datos de pacientes para entrenar modelos públicos de IA.
                 </p>
               </div>
               <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
                 <h3 class="vs-heading text-sm font-bold text-[#2DD4BF] mb-1.5">LFPDPPP 2025 (SABG) y NOM-004</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                  Alineado a la LFPDPPP vigente bajo la SABG (ARCO 20 días hábiles), estructura NOM-004 (conservación 5 años) y firma local e.firma SAT en RAM Sandbox (NOM-151).
+                  Alineado a la LFPDPPP vigente bajo la SABG (ARCO 20 + 15 días hábiles), Respaldo Clínico .ZIP para conservación de 5 años por el Médico Titular (NOM-004 5.4) y e.firma SAT en RAM Sandbox (principios NOM-151, sin sustituir a un PSC).
                 </p>
               </div>
             </div>
@@ -1113,7 +1113,7 @@ const tourSteps = [
               </div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Nivel de Madurez Tecnológica (TRL)</div>
-              <div class="p-4 border-b border-white/10 text-white font-mono">TRL 7-8 (Validado al 100/100 en 11 Escenarios Clínicos Adversarios)</div>
+              <div class="p-4 border-b border-white/10 text-white font-mono">TRL 7-8 (Pruebas Internas Controladas en 11 Escenarios Clínicos Adversarios)</div>
               <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Apto para consultorios privados de alta especialidad, unidades geriátricas, comités oncológicos (Tumor Boards) y lagos de datos (OMOP CDM, i2b2, REDCap).</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">9 Hubs Especializados &amp; Pediatría CDC LMS</div>
@@ -1134,15 +1134,15 @@ const tourSteps = [
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Motor Determinista White-Box de 6 Ejes (0 ms)</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">ClinicalCalculators.ts, PediatricCalculators.ts, OncologyCalculators.ts &amp; GeriatricCalculators.ts</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Pre-cálculo en RAM de CKD-EPI 2021 (indexada/desindexada), Cockcroft-Gault, KDIGO 2012, ALBI/MELD 3.0, electrolitos/QTcF, hemostasia/DOACs, poblaciones vulnerables, 27 pares CYP450/P-gp (10 oncológicos), Sepsis-3, Winter y Boey. Cumple Criterio 4 Guía Final FDA CDSS (enero 2026) y NOM-241.</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Pre-cálculo en RAM de CKD-EPI 2021 (indexada/desindexada), Cockcroft-Gault, KDIGO 2012, ALBI/MELD 3.0, electrolitos/QTcF, hemostasia/DOACs, poblaciones vulnerables, 27 pares CYP450/P-gp (10 oncológicos), Sepsis-3, Winter y Boey. Alineado técnicamente al Criterio 4 Guía Final FDA CDSS (enero 2026) y NOM-241.</div>
 
-              <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Auditoría Pericial Balance 360° &amp; Barrera In-Flight</div>
+              <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Auditoría Clínica Balance 360° &amp; Barrera In-Flight</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">BalanceAuditPDF + Validación In-Flight Anti-Amputación</div>
               <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Segunda opinión profunda bajo demanda (thinkingBudget: 1024) con exportación PDF sincronizada dinámicamente a la especialidad activa de la consulta o interconsulta (selectedSpecialty), más auto-reparación en vuelo de omisiones entre dictado verbal y receta.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Taxímetro FinOps &amp; Uso Efectivo de Marca</div>
-              <div class="p-4 border-b border-white/10 text-white font-mono">doctor_token_balances + admin_taximetro_dashboard (Cuota 5M Tokens/Mes)</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Telemetría auditada en Edge Function (prompt + candidates + thoughts) por médico titular con alerta al 80%, corte al 100%, reinicio mensual automático, segregación Sandbox (is_test) y respaldo probatorio de uso efectivo conforme a Jurisprudencia SCJN P./J. 233/2026.</div>
+              <div class="p-4 border-b border-white/10 text-white font-mono">doctor_token_balances + log_token_consumption (Cuota 5M Tokens/Mes)</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Telemetría auditada en Edge Function (prompt + candidates + thoughts) por médico titular con validación anti-IDOR, alerta al 80%, corte al 100%, reinicio mensual automático, segregación Sandbox (is_test) y trazabilidad no-PHI de uso efectivo conforme a Jurisprudencia SCJN P./J. 233/2026.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Citas Bibliográficas Resilientes &amp; Enlaces Oficiales</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">regulatoryLinks.ts + Fallback Semántico Google Scholar / PubMed Central</div>
@@ -1152,9 +1152,9 @@ const tourSteps = [
               <div class="p-4 border-b border-white/10 text-white font-mono">PrescriptionReviewModal.tsx, CofeprisSpecialPrescriptionCard.tsx &amp; CDSSReportDocument.tsx</div>
               <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Conciliación cuádruple 1:1 (CONTINUAR, SUSPENDER, NUEVO, CDSS_WARNING_PENDING_REVIEW), segregación física de estupefacientes Fracción I (Arts. 234 y 241 LGS) hacia Recetario Especial COFEPRIS QR, control Fracción II (tapentadol, clonazepam, benzodiacepinas, codeína combinada — sin bloquear falsamente tramadol Fracción IV), exclusión de muestras sin mg y safeClinicalDoseRegex.</div>
 
-              <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Módulo de Adenda Legal (Fe de Erratas)</div>
-              <div class="p-4 border-b border-white/10 text-white font-mono">Arquitectura Append-Only inmutable (NOM-004 5.4 / 5.5)</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Bloqueo de UPDATE/DELETE destructivo en notas y valoraciones firmadas y registro cronológico foliado en clinical_addenda para neutralizar la Carga Dinámica de la Prueba (SCJN Tesis 93/2011).</div>
+              <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Módulo de Adenda Cronológica (Fe de Erratas)</div>
+              <div class="p-4 border-b border-white/10 text-white font-mono">Arquitectura Append-Only inmutable · ERRCODE 23514 (NOM-004 5.4 / 5.5)</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Bloqueo motor de UPDATE/DELETE destructivo (ERRCODE 23514) en notas firmadas y registro cronológico foliado en public.consultation_addendums para atender la Carga Dinámica de la Prueba (SCJN Tesis 93/2011).</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Interoperabilidad Hospitalaria Bidireccional (Importación &amp; Exportación)</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">HL7Importer.tsx (.xml CDA R2 / .json FHIR R5) + mCODE STU4 CC0 / VGI &amp; XML-DSig</div>
@@ -1172,9 +1172,9 @@ const tourSteps = [
               <div class="p-4 border-b border-white/10 text-white font-mono">WebAuthn / FIDO2 Passkeys + WebCrypto AES-GCM-256</div>
               <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Bóveda Cero-Contraseñas no extraíble en IndexedDB con soporte para Windows Hello, Samsung Pass y Touch ID en TPM/Secure Enclave.</div>
 
-              <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Autoverificación Identitaria Federal</div>
-              <div class="p-4 border-b border-white/10 text-white font-mono">SEP RNP API Interconnection + RENAPO Web Service</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Validación documental en tiempo real para demeritar identidades sintéticas o apócrifas en el alta médica y conciliación CURP/Cédula.</div>
+              <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Validación Estructural de Identificadores Federales</div>
+              <div class="p-4 border-b border-white/10 text-white font-mono">Conciliación Documental DGP-SEP y CURP-RENAPO (NOM-024 6.5.1)</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Verificación estructural de Cédula Profesional y CURP en el alta médica y exportación HL7, respetando cero autogeneración de CURP ante ausencia documental.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Procesamiento Cognitivo de Consulta</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">Google AI Studio / Vertex AI (Gemini 4 Hydrogen • Cuarteto Determinista)</div>
@@ -1188,9 +1188,9 @@ const tourSteps = [
               <div class="p-4 border-b border-white/10 text-white font-mono">PatientImporter (.csv) + WordImporter (.docx) + PdfImporter (.pdf) + LabSheetImportPanel + HL7Importer (.xml/.json) + SpecialtyVault (.dcm, .mp4, .stl/.obj)</div>
               <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Migración de directorios vía CSV compatible con Excel (plantilla descargable), carga en lote en consulta activa con registro independiente en Supabase (consultations), lectura de hojas de laboratorio e InBody por foto/PDF y desempaquetado pasivo Cine-Loop DICOM (10/15/30 fps, Exento SaMD).</div>
 
-              <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Persistencia y Base de Datos Relacional</div>
-              <div class="p-4 border-b border-white/10 text-white font-mono">Supabase PostgreSQL Encrypted Node (RLS Active + Bitácora 19 Eventos)</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Políticas rigurosas Row Level Security (RLS) amarradas al rol authenticated para aislamiento total de historiales, curvas pediátricas, pre-consultas en cuarentena, evaluaciones geriátricas/cuidador y clinical_audit_logs.</div>
+              <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Persistencia, Storage Privado y Base de Datos Relacional</div>
+              <div class="p-4 border-b border-white/10 text-white font-mono">Supabase / AWS (EE. UU.) • RLS + Anti-IDOR + 7 Cubetas Privadas (45 MB)</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Aislamiento RLS optimizado, RPCs SECURITY DEFINER blindadas contra IDOR, 7 cubetas privadas con filtro MIME anti-.key/.cer y Respaldo Clínico Completo (.ZIP) para conservación de 5 años por el Médico Titular.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Capa de Extracción e Inyección Edge</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">Deno Edge Functions Aisladas (V8/Rust) + Node.js v24.22.1 LTS + Turnstile</div>
@@ -1200,9 +1200,9 @@ const tourSteps = [
               <div class="p-4 border-b border-white/10 text-white font-mono">InsurancePDFService.ts (Patrón Strategy: GNP, AXA, MetLife, SMNYL)</div>
               <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Despacho automatizado quirúrgico y oncológico (TNM/biopsia/ciclos/vigencia 6m/cronología) con inyección pdf-lib nativa, purga /AP y copiloto anti-glosa (evaluateInsuranceRisk).</div>
 
-              <div class="p-4 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Homologación e Interoperabilidad Sanitaria</div>
-              <div class="p-4 text-white font-mono">NOM-004, NOM-006, NOM-017, NOM-024 (19 Eventos), NOM-151, NOM-220, NOM-241, LFPDPPP 2025 &amp; LGS Arts. 225–245</div>
-              <div class="p-4 text-slate-300 leading-relaxed">Arquitectura append-only con bitácoras inmutables, e.firma SAT en RAM Sandbox, vigilancia SUIVE-1 DGIS, Non-Device SaMD Clase I Exento y exportación dual FHIR R5 / mCODE CC0 &amp; CDA R2.</div>
+              <div class="p-4 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Alineación Normativa e Interoperabilidad Sanitaria</div>
+              <div class="p-4 text-white font-mono">NOM-004, NOM-006, NOM-017, NOM-024 (19 Eventos), Principios NOM-151, NOM-220, NOM-241, LFPDPPP 2025 &amp; LGS Arts. 225–245</div>
+              <div class="p-4 text-slate-300 leading-relaxed">Arquitectura append-only con inmutabilidad ERRCODE 23514, e.firma SAT en RAM Sandbox (sin sustituir a un PSC), vigilancia SUIVE-1 DGIS, Non-Device SaMD Clase I Exento y exportación dual FHIR R5 / mCODE CC0 &amp; CDA R2.</div>
             </div>
           </div>
         </details>
@@ -1232,10 +1232,10 @@ const tourSteps = [
           </div>
 
           <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2.5">
-            <span class="inline-block px-2.5 py-0.5 rounded bg-[#F1F5F4] text-[#0D4F4F] font-mono text-[11px] font-semibold">Validación Clínica TRL 7-8</span>
-            <h3 class="vs-heading text-lg font-bold text-[#0F172A]">11 escenarios adversarios auditados</h3>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-[#F1F5F4] text-[#0D4F4F] font-mono text-[11px] font-semibold">Pruebas Internas · TRL 7-8</span>
+            <h3 class="vs-heading text-lg font-bold text-[#0F172A]">11 escenarios adversarios verificados</h3>
             <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-              Evaluado al 100/100 en casos clínicos complejos de Ginecología, Pediatría CDC, Cardiología, Cirugía, Oncología Ruta B, Geriatría, Psiquiatría, Endocrinología y Nefrología, con lógica White-Box verificable por el facultativo.
+              Desempeño técnico verificado en pruebas internas controladas sobre Ginecología, Pediatría CDC, Cardiología, Cirugía, Oncología Ruta B, Geriatría, Psiquiatría, Endocrinología y Nefrología, con lógica White-Box auditable por el facultativo.
             </p>
           </div>
 
@@ -1518,7 +1518,7 @@ const tourSteps = [
                   <td class="p-3.5 sm:p-4 text-center text-[#0E7490]">✓</td>
                 </tr>
                 <tr>
-                  <td class="p-3.5 sm:p-4 font-medium text-[#0F172A]">Auditoría Pericial Balance 360° con PDF Sincronizado y Barrera In-Flight</td>
+                  <td class="p-3.5 sm:p-4 font-medium text-[#0F172A]">Auditoría Clínica Balance 360° con PDF Sincronizado y Barrera In-Flight</td>
                   <td class="p-3.5 sm:p-4 text-center text-slate-300">—</td>
                   <td class="p-3.5 sm:p-4 text-center text-[#0D4F4F] font-bold">✓</td>
                   <td class="p-3.5 sm:p-4 text-center text-[#0E7490]">✓</td>
@@ -1554,7 +1554,7 @@ const tourSteps = [
                   <td class="p-3.5 sm:p-4 text-center text-[#0E7490]">✓</td>
                 </tr>
                 <tr>
-                  <td class="p-3.5 sm:p-4 font-medium text-[#0F172A]">Firma Electrónica Avanzada e.firma SAT en RAM Sandbox (NOM-151)</td>
+                  <td class="p-3.5 sm:p-4 font-medium text-[#0F172A]">Firma Electrónica Avanzada e.firma SAT en RAM Sandbox (Principios NOM-151)</td>
                   <td class="p-3.5 sm:p-4 text-center text-slate-300">—</td>
                   <td class="p-3.5 sm:p-4 text-center text-[#0D4F4F] font-bold">✓ (Socio Fundador)</td>
                   <td class="p-3.5 sm:p-4 text-center text-[#0E7490]">✓</td>
@@ -1611,7 +1611,7 @@ const tourSteps = [
               <span class="transition-transform group-open:rotate-180 text-[#0D4F4F] shrink-0">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-[#475569] mt-3 leading-relaxed">
-              La plataforma facilita integrar los apartados exigidos por la <strong>NOM-004-SSA3-2012</strong> (historia clínica, notas de evolución con fecha/hora/cédula, lenguaje técnico-médico, adenda legal append-only sin borrado destructivo y conservación mínima de 5 años). Respecto a la <strong>NOM-024-SSA3-2012</strong>, implementa bitácora de 19 eventos, cero autogeneración de CURP (numeral 6.5.1) e interoperabilidad bidireccional HL7 FHIR R5 / mCODE CC0 y HL7 CDA R2 XML-DSig preparada para Evaluación de la Conformidad DGIS, distinguiendo con total honestidad sus controles técnicos vigentes de certificaciones formales externas.
+              La plataforma facilita integrar los apartados exigidos por la <strong>NOM-004-SSA3-2012</strong> (historia clínica, notas de evolución con fecha/hora/cédula, lenguaje técnico-médico sin abreviaturas, adenda cronológica append-only con bloqueo <code>ERRCODE 23514</code> y <strong>Respaldo Clínico Completo .ZIP</strong> para apoyar la conservación mínima de 5 años bajo responsabilidad del Médico Titular, numeral 5.4). Respecto a la <strong>NOM-024-SSA3-2012</strong>, implementa bitácora de 19 eventos, cero autogeneración de CURP (numeral 6.5.1) e interoperabilidad bidireccional HL7 FHIR R5 / mCODE CC0 y HL7 CDA R2 XML-DSig preparada para Evaluación de la Conformidad DGIS, distinguiendo con total honestidad sus controles técnicos vigentes de certificaciones formales externas.
             </p>
           </details>
 
@@ -1651,7 +1651,7 @@ const tourSteps = [
               <span class="transition-transform group-open:rotate-180 text-[#0D4F4F] shrink-0">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-[#475569] mt-3 leading-relaxed">
-              El acceso biométrico emplea <strong>W3C WebAuthn / FIDO2 Passkeys</strong> con cifrado AES-GCM-256 en el chip seguro de tu equipo (Windows Hello, Touch ID o Samsung Pass) sin guardar contraseñas. Al firmar con <strong>e.firma SAT</strong>, los archivos <code>.key</code> y <code>.cer</code> se procesan exclusivamente en la memoria RAM local de tu navegador (NOM-151) sin enviarse jamás a internet.
+              El acceso biométrico emplea <strong>W3C WebAuthn / FIDO2 Passkeys</strong> con cifrado AES-GCM-256 en el chip seguro de tu equipo (Windows Hello, Touch ID o Samsung Pass) sin guardar contraseñas. Al firmar con <strong>e.firma SAT</strong>, los archivos <code>.key</code> y <code>.cer</code> se procesan exclusivamente en la memoria RAM local de tu navegador bajo los principios de integridad y no repudio de la <strong>NOM-151-SCFI-2016</strong> (sin sustituir a un PSC acreditado ante la Secretaría de Economía) y sin enviarse jamás a internet.
             </p>
           </details>
 
@@ -1671,7 +1671,7 @@ const tourSteps = [
               <span class="transition-transform group-open:rotate-180 text-[#0D4F4F] shrink-0">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-[#475569] mt-3 leading-relaxed">
-              Todos los planes se cotizan en pesos mexicanos (MXN), cuentan con <strong>factura electrónica CFDI</strong> y no tienen plazos forzosos. Si decides no continuar al terminar tus 15 días de evaluación o al cancelar tu suscripción, puedes exportar íntegramente tus expedientes en JSON, PDF, HL7 FHIR R5 / mCODE CC0 y HL7 CDA R2 sin cobros de retención.
+              Todos los planes se cotizan en pesos mexicanos (MXN), cuentan con <strong>factura electrónica CFDI</strong> y no tienen plazos forzosos. Si decides no continuar al terminar tus 15 días de evaluación o al cancelar tu suscripción, dispones de <strong>30 días naturales</strong> sin cobros de retención para exportar íntegramente tus expedientes mediante <strong>Respaldo Clínico Completo (.ZIP)</strong> (CSV compatible con Excel y PDFs de solo lectura), JSON, HL7 FHIR R5 / mCODE CC0 y HL7 CDA R2; transcurrido dicho plazo, la conservación de 5 años (NOM-004 5.4) corresponde al Médico Titular.
             </p>
           </details>
 
@@ -1973,26 +1973,26 @@ const tourSteps = [
           <div id="tab-privacy-content" class="space-y-6">
             <div class="p-4 sm:p-5 bg-sky-50 rounded-2xl border border-sky-100">
               <p class="text-sm sm:text-base font-medium text-slate-800">
-                <strong>VitalScribe AI®</strong>, desarrollado por PixelArte Studio (Marca Registrada ante el IMPI, Reg. No. 3083008 y Software Registrado ante INDAUTOR con Registro de Obra No. 03-2026-082011151700-01), actúa como encargado del tratamiento de datos bajo los más altos estándares de <strong>Soberanía Tecnológica</strong>. El Médico Usuario mantiene la propiedad absoluta y responsabilidad legal del expediente clínico.
+                <strong>VitalScribe AI®</strong>, desarrollado y operado por <strong>PixelArte Studio</strong> con sede en <strong>Guadalajara, Jalisco, México</strong> (Marca Registrada ante el IMPI, Reg. No. 3083008 y Software Registrado ante INDAUTOR con Registro de Obra No. 03-2026-082011151700-01), actúa como <strong>Responsable</strong> respecto de los datos de cuenta y facturación del Médico Usuario, y exclusivamente como <strong>Encargado del Tratamiento</strong> respecto de la información clínica de sus pacientes bajo principios de <strong>Soberanía Tecnológica</strong>. El Médico Titular mantiene la propiedad jurídica absoluta y la responsabilidad exclusiva del expediente clínico.
               </p>
             </div>
 
             <div>
               <h3 class="flex items-center gap-2 text-slate-900 font-bold text-lg mb-3">
-                <span>🔒</span> 1. Blindaje de Datos (Cifrado Grado Bancario y Biometría FIDO2)
+                <span>🔒</span> 1. Blindaje de Datos (Cifrado AES-256, RLS, Anti-IDOR y Biometría FIDO2)
               </h3>
               <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <p>
-                  Implementamos cifrado <strong>AES-256</strong> para proteger la información sensible tanto en reposo como en tránsito (TLS 1.3), junto con una <strong>Bóveda Biométrica WebAuthn FIDO2 (AES-GCM-256)</strong> que elimina el almacenamiento de contraseñas en el navegador. Cumplimos estrictamente con la normativa de confidencialidad de la <strong>NOM-004-SSA3-2012</strong>, <strong>NOM-024-SSA3-2012</strong> y la <strong>LFPDPPP 2025</strong> (publicada el 20 de marzo de 2025 bajo la supervisión de la <strong>Secretaría Anticorrupción y Buen Gobierno — SABG</strong>, incluyendo consentimiento expreso para información genética Art. 2 Fracc. VI y Art. 8, así como aislamiento estricto de datos propios del cuidador).
+                  Implementamos cifrado <strong>AES-256</strong> en reposo, <strong>TLS 1.3</strong> en tránsito y una <strong>Bóveda Biométrica WebAuthn FIDO2 (AES-GCM-256)</strong> sin almacenamiento de contraseñas. Nuestra arquitectura está diseñada y alineada técnicamente con la confidencialidad de la <strong>NOM-004-SSA3-2012</strong>, <strong>NOM-024-SSA3-2012</strong> (numeral 6.5.1) y la <strong>LFPDPPP 2025</strong> (DOF 20/03/2025, reforma 14/11/2025, supervisada por la <strong>Secretaría Anticorrupción y Buen Gobierno — SABG</strong>, incluyendo consentimiento expreso para información genética Art. 2 Fracc. VI y Art. 8, y aislamiento estricto de datos propios del cuidador).
                 </p>
                 <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                   <li class="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
                     <span class="text-[#0D4F4F]">🛡️</span>
-                    <span class="text-xs sm:text-sm"><strong>Supabase Security:</strong> Aislamiento por Row Level Security (RLS) en pacientes, curvas pediátricas CDC LMS, pre-consultas en cuarentena, evaluaciones geriátricas/cuidador y bitácoras que impide accesos no autorizados a nivel motor de base de datos.</span>
+                    <span class="text-xs sm:text-sm"><strong>Supabase Security &amp; 7 Cubetas Privadas:</strong> Aislamiento por Row Level Security (RLS), RPCs blindadas contra IDOR y 7 cubetas privadas con tope de <strong>45 MB/médico</strong> y filtro MIME anti-ejecutables y anti-<code>.key</code>/<code>.cer</code> SAT.</span>
                   </li>
                   <li class="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
                     <span class="text-[#0D4F4F]">⚙️</span>
-                    <span class="text-xs sm:text-sm"><strong>Inmutabilidad:</strong> Bitácora NOM-024 de 19 eventos auditables (11 transversales + 8 <code>GERIATRIC_*</code>) y adenda cronológica append-only que garantiza la trazabilidad clínica completa.</span>
+                    <span class="text-xs sm:text-sm"><strong>Inmutabilidad (ERRCODE 23514):</strong> Bitácora NOM-024 de 19 eventos auditables (<code>clinical_audit_logs</code>) y adenda cronológica append-only (<code>consultation_addendums</code>) orientadas a los principios de integridad de la NOM-151-SCFI-2016 (sin sustituir a un PSC acreditado).</span>
                   </li>
                 </ul>
               </div>
@@ -2000,39 +2000,41 @@ const tourSteps = [
 
             <div>
               <h3 class="flex items-center gap-2 text-slate-900 font-bold text-lg mb-3">
-                <span>📦</span> 2. Procesamiento de IA Privado y Determinista (Gemini 4 Hydrogen)
+                <span>📦</span> 2. Procesamiento IA Determinista y Remisión Internacional Cloud
               </h3>
               <p class="mb-3">
-                La generación de notas clínicas, análisis de riesgo y auditoría pericial Balance 360° utiliza el motor <strong>Gemini 4 Hydrogen</strong> (con respaldo configurable hacia Gemini 3.8 Flash) calibrado bajo <strong>Determinismo Criptográfico Estricto</strong> (Temperatura 0.0, semilla fija, decodificación guiada por esquema, topK: 1, thinkingLevel: LOW/HIGH y Barrera In-Flight) con gobernanza FinOps de uso justo (5,000,000 tokens/mes por médico) y desplegado en infraestructura segura.
+                La generación de notas clínicas y la auditoría clínica Balance 360° utilizan el motor <strong>Gemini 4 Hydrogen</strong> (con respaldo configurable hacia Gemini 3.8 Flash) calibrado bajo <strong>Determinismo Criptográfico Estricto</strong> (Temperatura 0.0, semilla fija, decodificación guiada por esquema, topK: 1, thinkingLevel: LOW/HIGH y Barrera In-Flight) con gobernanza FinOps de uso justo (5,000,000 tokens/mes por médico).
               </p>
-              <div class="bg-teal-50 p-4 sm:p-6 rounded-2xl border border-teal-100 text-teal-900 text-xs sm:text-sm">
-                <strong class="block mb-2 font-bold text-teal-900">GARANTÍA DE NO-ENTRENAMIENTO:</strong> 
-                Sus datos y los de sus pacientes <strong>NO</strong> se utilizan para el entrenamiento de los modelos públicos de Google. El procesamiento es efímero, aislado y se rige por acuerdos de confidencialidad empresarial compatibles con HIPAA/GDPR y la LFPDPPP 2025.
+              <div class="bg-teal-50 p-4 sm:p-6 rounded-2xl border border-teal-100 text-teal-900 text-xs sm:text-sm space-y-2">
+                <strong class="block font-bold text-teal-900">GARANTÍA DE NO-ENTRENAMIENTO Y REMISIÓN INTERNACIONAL (LFPDPPP 2025):</strong> 
+                <p>
+                  Sus datos y los de sus pacientes <strong>NO</strong> se utilizan para entrenar modelos públicos de IA. Para operar el servicio en la nube, se realizan remisiones técnicas cifradas a subencargados ubicados en <strong>Estados Unidos</strong>: <strong>Supabase / Amazon Web Services (AWS)</strong> para persistencia cifrada (AES-256 / TLS 1.3) y <strong>Google AI Studio / Vertex AI</strong> para procesamiento efímero sin entrenamiento.
+                </p>
               </div>
             </div>
 
             <div>
               <h3 class="flex items-center gap-2 text-slate-900 font-bold text-lg mb-3">
-                <span>📄</span> 3. Soberanía de Datos y Derechos ARCO (LFPDPPP 2025 / SABG)
+                <span>📄</span> 3. Soberanía de Datos, Derechos ARCO (SABG) y Conservación (NOM-004)
               </h3>
               
               <div class="space-y-4 text-xs sm:text-sm text-slate-700">
                 <p>
-                  <strong>Derechos ARCO del Médico (Usuario):</strong> Como titular de su cuenta, usted puede ejercer sus derechos de Acceso, Rectificación, Cancelación u Oposición (con plazo legal máximo de respuesta de 20 días hábiles) respecto a sus datos personales de registro y facturación contactando a nuestro Departamento de Privacidad en: 
-                  <a href="mailto:contacto.pixelarte.studio@gmail.com" class="text-[#0D4F4F] hover:underline font-bold">contacto.pixelarte.studio@gmail.com</a>
+                  <strong>Derechos ARCO del Médico (Usuario):</strong> Como titular de su cuenta, usted puede ejercer sus derechos de Acceso, Rectificación, Cancelación u Oposición (plazo legal de respuesta: <strong>20 días hábiles</strong> y ejecución dentro de los <strong>15 días hábiles</strong> siguientes, Art. 31 LFPDPPP) contactando a: 
+                  <a href="mailto:contacto.pixelarte.studio@gmail.com" class="text-[#0D4F4F] hover:underline font-bold">contacto.pixelarte.studio@gmail.com</a> (autoridad supervisora: <strong>SABG</strong>).
                 </p>
                 
                 <p>
-                  <strong>Derechos ARCO de los Pacientes:</strong> En cumplimiento de la LFPDPPP 2025 (bajo supervisión de la Secretaría Anticorrupción y Buen Gobierno — SABG), las solicitudes ARCO de los pacientes deberán ser atendidas directamente por el Médico Titular (Responsable del Tratamiento). VitalScribe AI® provee las herramientas tecnológicas nativas para exportar historiales en formatos estructurados (.json, HL7 FHIR R5 / mCODE CC0, HL7 CDA R2) e inactivar registros, garantizando la conservación mínima de 5 años estipulada por la NOM-004-SSA3-2012.
+                  <strong>Derechos ARCO de los Pacientes y Conservación de 5 Años (NOM-004 5.4):</strong> Las solicitudes ARCO de pacientes son atendidas directamente por el Médico Titular (Responsable del Tratamiento). La obligación legal de conservar el expediente por mínimo <strong>5 años</strong> recae en el Médico Titular; VitalScribe AI® provee exportación nativa mediante <strong>Respaldo Clínico Completo (.ZIP)</strong> (CSV compatible con Excel y PDFs de solo lectura), JSON, HL7 FHIR R5 / mCODE CC0 y HL7 CDA R2 sin cobros de retención.
                 </p>
 
                 <p class="bg-teal-50/80 p-3.5 rounded-xl border border-teal-200 text-teal-950 font-medium text-xs">
-                  <strong>Soberanía durante y posterior al Periodo de Evaluación:</strong> Si al término de los 15 días de evaluación asistencial el médico decide no activar la suscripción recurrente, sus expedientes clínicos generados permanecen bajo su absoluta soberanía y resguardo criptográfico, pudiendo ser exportados íntegramente en formatos estructurados (.json, .pdf, HL7 FHIR R5 / mCODE CC0, HL7 CDA R2) sin cobros de retención ni penalizaciones.
+                  <strong>Ventana de Exportación ante Terminación o Fin de Piloto (30 Días Naturales):</strong> Si al término de los 15 días de evaluación o al cancelar su suscripción el médico decide no continuar, dispondrá de <strong>30 días naturales</strong> sin penalización para descargar íntegramente sus expedientes (.ZIP, JSON, PDF, HL7 FHIR R5 / CDA R2); transcurrido dicho plazo, los registros podrán ser depurados definitivamente y la custodia ulterior será responsabilidad exclusiva del Médico Titular.
                 </p>
 
                 <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 text-amber-900 leading-relaxed text-xs">
                   <strong class="block mb-1 font-bold">Aviso de Cumplimiento para el Profesional:</strong>
-                  Al utilizar esta plataforma, el Médico Usuario reconoce su obligación de contar con su propio Aviso de Privacidad dirigido a sus pacientes, informando que emplea herramientas tecnológicas en la nube y motores de procesamiento clínico proporcionados por terceros (Encargados) para la gestión del expediente clínico, conforme a la NOM-004-SSA3-2012 y la LFPDPPP 2025.
+                  Al utilizar esta plataforma, el Médico Usuario reconoce su obligación de mantener visible su propio Aviso de Privacidad ante sus pacientes, informando el uso de herramientas tecnológicas en la nube y la remisión internacional hacia proveedores cloud (Estados Unidos) para la gestión del expediente clínico, conforme a la NOM-004-SSA3-2012 y la LFPDPPP 2025.
                 </div>
               </div>
             </div>
@@ -2074,19 +2076,19 @@ const tourSteps = [
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-                  <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-2xs">
-                    <h5 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-1">Procesamiento IA Privado &amp; FinOps</h5>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                      Utilizamos <strong>Google AI Studio / Vertex AI</strong> con nodos privados y el motor Gemini 4 Hydrogen bajo determinismo estricto a Temp 0.0 y cuota mensual de uso justo de 5,000,000 tokens por médico. Sus datos no son compartidos con modelos públicos ni se utilizan para entrenamiento externo.
-                    </p>
-                  </div>
-                  <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-2xs">
-                    <h5 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-1">Portabilidad y Soberanía FHIR R5 / mCODE</h5>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                      Garantizamos la propiedad del médico sobre sus datos. Exportación e importación disponibles en <strong>HL7 FHIR R5 + mCODE STU4 CC0 / VGI (JSON con NOM-024 6.5.1), HL7 CDA R2 (XML-DSig), PDF estructurado (Recetas, CDSS y Balance 360°) y Diapositivas Ejecutivas Retina 2X</strong>.
-                    </p>
-                  </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-2xs">
+                  <h5 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-1">Infraestructura Cloud, IA Privada &amp; FinOps</h5>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Operamos sobre infraestructura cloud de grado empresarial (<strong>Supabase / AWS EE. UU.</strong> y <strong>Google AI Studio / Vertex AI</strong>) con motor Gemini 4 Hydrogen a Temp 0.0, cuota justa de 5,000,000 tokens/mes y 45 MB de almacenamiento privado por médico. Sus datos jamás se utilizan para entrenar modelos públicos.
+                  </p>
                 </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-2xs">
+                  <h5 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-1">Portabilidad Dual y Respaldo Clínico (.ZIP)</h5>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Exportación completa sin retención mediante <strong>Respaldo Clínico (.ZIP)</strong> (CSV compatible con Excel y PDFs de solo lectura), <strong>HL7 FHIR R5 + mCODE STU4 CC0 / VGI (NOM-024 6.5.1), HL7 CDA R2 (XML-DSig) y PDF clínico</strong>.
+                  </p>
+                </div>
+              </div>
               </div>
             </div>
 
@@ -2170,15 +2172,15 @@ const tourSteps = [
 
                 <section class="p-4 bg-slate-50 rounded-xl border border-slate-200">
                   <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2 text-xs sm:text-sm">
-                    <span>👥</span> 5. Soberanía de Datos y Derechos ARCO (SABG)
+                    <span>👥</span> 5. Soberanía de Datos, Derechos ARCO (SABG) y Conservación (NOM-004)
                   </h4>
                   <div class="space-y-2 text-xs text-slate-700 leading-relaxed">
                     <p>
-                      <strong>Derechos ARCO del Médico (Usuario):</strong> Como titular de su cuenta, usted puede ejercer sus derechos de Acceso, Rectificación, Cancelación u Oposición respecto a sus datos personales de registro y facturación contactando a nuestro Departamento de Privacidad en: 
-                      <a href="mailto:contacto.pixelarte.studio@gmail.com" class="text-[#0D4F4F] font-bold underline">contacto.pixelarte.studio@gmail.com</a>
+                      <strong>Derechos ARCO del Médico (Usuario):</strong> Como titular de su cuenta, usted puede ejercer sus derechos de Acceso, Rectificación, Cancelación u Oposición respecto a sus datos personales de registro y facturación contactando a: 
+                      <a href="mailto:contacto.pixelarte.studio@gmail.com" class="text-[#0D4F4F] font-bold underline">contacto.pixelarte.studio@gmail.com</a> (respuesta en máximo <strong>20 días hábiles</strong> y ejecución dentro de los <strong>15 días hábiles</strong> siguientes, Art. 31 LFPDPPP, bajo supervisión de la <strong>SABG</strong>).
                     </p>
                     <p>
-                      <strong>Derechos ARCO de los Pacientes:</strong> En cumplimiento de la LFPDPPP 2025 (ante la Secretaría Anticorrupción y Buen Gobierno — SABG), las solicitudes ARCO de los pacientes deberán ser atendidas directamente por el Médico Titular (Responsable del Tratamiento). VitalScribe AI® provee las herramientas tecnológicas nativas para exportar historiales en formatos estructurados (.json, HL7 FHIR R5 / mCODE CC0, HL7 CDA R2) e inactivar registros.
+                      <strong>Conservación 5 Años (NOM-004 5.4), Piloto y Salida (30 Días Naturales):</strong> La conservación obligatoria de 5 años corresponde al Médico Titular. Las cuentas en etapa piloto operan sin SLA de recuperación instantánea (PITR). Al cancelar o concluir la cuenta, el médico dispone de <strong>30 días naturales</strong> sin penalización para descargar sus expedientes (Respaldo .ZIP, JSON, PDF, HL7 FHIR R5 y CDA R2) antes de su depuración definitiva. Asimismo, VitalScribe AI® no opera ni sustituye a un PSC acreditado para constancias NOM-151 ni constituye certificación DGIS previamente expedida.
                     </p>
                   </div>
                 </section>
