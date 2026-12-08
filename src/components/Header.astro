@@ -20,20 +20,21 @@ const pathname = Astro.url.pathname;
                 <ul class="nav-links">
                     <li><a href="/" class:list={{ "is-active": pathname === "/" }}>Inicio</a></li>
                     <li><a href="/servicios/" class:list={{ "is-active": pathname === "/servicios/" }}>Servicios</a></li>
-                    <li><a href="/portafolio/" class:list={{ "is-active": pathname.startsWith("/portafolio") }}>Validación Clínica</a></li>
+                    <li><a href="/portafolio/" class:list={{ "is-active": pathname.startsWith("/portafolio") }}>Validación</a></li>
+                    <li><a href="/testimonios/" class:list={{ "is-active": pathname.startsWith("/testimonios") }}>Fundadores</a></li>
                     <li><a href="/proceso/" class:list={{ "is-active": pathname === "/proceso/" }}>Proceso</a></li>
                     <li><a href="/blog/" class:list={{ "is-active": pathname.startsWith("/blog") }}>Blog</a></li>
                     
                     <li>
-                        <a href="/vitalscribe/" class:list={[{ "is-active": pathname === "/vitalscribe/" || pathname === "/vitalscribe" }, "flex items-center gap-2 group"]}>
+                        <a href="/vitalscribe/" class:list={[{ "is-active": pathname === "/vitalscribe/" || pathname === "/vitalscribe" }, "flex items-center gap-1.5 group"]}>
                             VitalScribe AI®
-                            <span class="inline-flex items-center rounded-md bg-teal-50 px-2 py-1 text-xs font-medium text-teal-700 ring-1 ring-inset ring-teal-600/20 group-hover:bg-teal-100 transition-colors">v15.4</span>
+                            <span class="inline-flex items-center rounded-md bg-teal-50 px-1.5 py-0.5 text-xs font-medium text-teal-700 ring-1 ring-inset ring-teal-600/20 group-hover:bg-teal-100 transition-colors">v15.4</span>
                         </a>
                     </li>
 
                     <li><a href="/vitalscribe/confianza/" class:list={{ "is-active": pathname.startsWith("/vitalscribe/confianza") }}>Confianza</a></li>
-                    <li><a href="/nuestro-sistema/" class:list={{ "is-active": pathname === "/nuestro-sistema/" }}>Nuestro Sistema</a></li>
-                    <li><a href="/aplicar/" class="cta-button">Aplicar para Sesión Estratégica</a></li>
+                    <li><a href="/nuestro-sistema/" class:list={{ "is-active": pathname === "/nuestro-sistema/" }}>Sistema</a></li>
+                    <li><a href="/aplicar/" class="cta-button">Sesión Estratégica</a></li>
                 </ul>
             </div>
         </nav>

@@ -1,8 +1,7 @@
 ---
 // src/pages/portafolio/index.astro
-// PROTOCOLO VITALSCRIBE v15.4 — VALIDACIÓN CLÍNICA INTERNA (TRL 7-8) Y SOLUCIONES DIGITALES COMPLEMENTARIAS
+// PROTOCOLO VITALSCRIBE v15.4 — VALIDACIÓN CLÍNICA INTERNA (TRL 7-8)
 import Layout from '../../layouts/Layout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
 
 const validationScenarios = [
   {
@@ -45,27 +44,14 @@ const validationScenarios = [
     standards: ['LFPDPPP 2025 (SABG)', 'NOM-024 Num. 6.5.1', 'HL7 FHIR R5 / CDA R2', 'Principios NOM-151']
   }
 ];
-
-const featuredProjectsV3 = [
-  {
-    title: 'Tarjeta Digital Corporativa',
-    service: 'Presencia Digital Complementaria',
-    slug: 'tarjeta-digital-corporativa',
-    mediaType: 'image',
-    problem: 'Un equipo comercial requería una herramienta ágil para compartir catálogos y datos de contacto de forma medible durante eventos y visitas presenciales.',
-    solution: 'Se diseñó una tarjeta digital interactiva con mini-catálogo y formulario directo de contacto. Las analíticas integradas permitieron identificar los servicios de mayor interés y ordenar el seguimiento.',
-    externalUrl: 'https://pixelartestudio.art/tarjeta-pixel/',
-    ctaText: 'Ver Proyecto en Vivo'
-  }
-];
 ---
 
 <Layout 
-  title="Validación Clínica TRL 7-8 y Soluciones Digitales | PixelArte Studio"
+  title="Validación Clínica TRL 7-8 | VitalScribe AI® · PixelArte Studio"
   description="Escenarios clínicos simulados de validación interna (TRL 7-8) de VitalScribe AI® v15.4: farmacovigilancia determinista, segregación COFEPRIS, AcroForm GMM e interoperabilidad HL7."
 >
   
-  <!-- CABECERA EDITORIAL -->
+  <!-- CABECERA EDITORIAL Y 3 ESCENARIOS DE VALIDACIÓN -->
   <section class="bg-oscuro py-16 md:py-24">
     <div class="container px-4">
       <div class="text-center max-w-3xl mx-auto mb-12">
@@ -115,39 +101,29 @@ const featuredProjectsV3 = [
           </article>
         ))}
       </div>
-
-      <!-- CTA HACIA EVALUACIÓN REAL -->
-      <div class="validation-cta max-w-4xl mx-auto mt-14 text-center">
-        <h2 class="text-3xl md:text-4xl font-playfair font-bold text-claro mb-4">
-          Comprueba estos escenarios con casos de tu propia especialidad
-        </h2>
-        <p class="text-secundario-claro max-w-2xl mx-auto mb-8">
-          No te pedimos que confíes en un resumen estático. Evalúa <strong>VitalScribe AI® v15.4</strong> durante 15 días sin tarjeta de crédito o revisa nuestra Ficha Pública de Confianza y Cumplimiento.
-        </p>
-        <div class="cta-actions">
-          <a href="/vitalscribe/#solicitar-acceso" class="btn-primary">Activar 15 Días de Evaluación</a>
-          <a href="/vitalscribe/confianza/" class="btn-outline">Ver Ficha Pública de Confianza</a>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- BLOQUE SECUNDARIO: SOLUCIONES DIGITALES COMPLEMENTARIAS -->
+  <!-- BLOQUE INFERIOR COHERENTE: PROGRAMA DE EVALUACIÓN CLÍNICA Y MÉDICOS FUNDADORES -->
   <section class="bg-claro py-16 md:py-20">
-    <div class="container px-4">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="secondary-pill">SOLUCIONES DIGITALES COMPLEMENTARIAS · PIXELARTE STUDIO</span>
-        <h2 class="text-3xl md:text-4xl font-playfair font-bold text-oscuro mt-3 mb-4">
-          Interfaces Web y Tarjetas Digitales
-        </h2>
-        <p class="text-lg text-secundario">
-          Además del desarrollo de VitalScribe AI®, diseñamos puertas de entrada digitales rápidas y medibles para profesionales y equipos que buscan proyectar orden desde el primer contacto.
-        </p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-        {featuredProjectsV3.map(project => (
-          <ProjectCard {...project} />
-        ))}
+    <div class="container max-w-4xl mx-auto px-4 text-center">
+      <span class="secondary-pill">APERTURA CONTROLADA EN MÉXICO · CERO RESEÑAS ANÓNIMAS</span>
+      <h2 class="text-3xl md:text-4xl font-playfair font-bold text-oscuro mt-4 mb-4">
+        Programa de Evaluación Clínica y Médicos Fundadores
+      </h2>
+      <p class="text-lg text-secundario max-w-2xl mx-auto mb-8 leading-relaxed">
+        No te pedimos que confíes en un resumen estático. Audita <strong>VitalScribe AI® v15.4</strong> con casos de tu propia especialidad durante 15 días sin tarjeta de crédito, revisa nuestra política de cero testimonios anónimos o consulta la Ficha Pública de Confianza.
+      </p>
+      <div class="cta-actions">
+        <a href="/testimonios/" class="btn-primary">
+          Ver Programa de Médicos Fundadores
+        </a>
+        <a href="/vitalscribe/#solicitar-acceso" class="btn-outline-dark">
+          Activar 15 Días de Evaluación
+        </a>
+        <a href="/vitalscribe/confianza/" class="btn-outline-dark">
+          Ficha Pública de Confianza
+        </a>
       </div>
     </div>
   </section>
@@ -300,30 +276,24 @@ const featuredProjectsV3 = [
     color: #99f6e4;
     border: 1px solid rgba(45, 212, 191, 0.22);
   }
-  .validation-cta {
-    padding: 2.25rem 1.5rem;
-    border-radius: 1rem;
-    background-color: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--color-borde);
-  }
   .cta-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1rem;
+    gap: 0.9rem;
   }
-  .btn-outline {
+  .btn-outline-dark {
     display: inline-block;
-    padding: 0.75rem 1.75rem;
+    padding: 0.75rem 1.5rem;
     border-radius: 0.5rem;
     font-weight: 700;
-    border: 2px solid #2dd4bf;
-    color: #2dd4bf;
+    border: 2px solid #0d4f4f;
+    color: #0d4f4f;
     text-decoration: none;
     transition: all 0.2s ease;
   }
-  .btn-outline:hover {
-    background-color: #2dd4bf;
-    color: #0b1f24;
+  .btn-outline-dark:hover {
+    background-color: #0d4f4f;
+    color: #ffffff;
   }
 </style>
