@@ -1,16 +1,59 @@
 ---
-// src/pages/portafolio/index.astro (ALINEADO A ECOSISTEMA DIGITAL MÉDICO Y VITALSCRIBE AI®)
+// src/pages/portafolio/index.astro
+// PROTOCOLO VITALSCRIBE v15.4 — VALIDACIÓN CLÍNICA INTERNA (TRL 7-8) Y SOLUCIONES DIGITALES COMPLEMENTARIAS
 import Layout from '../../layouts/Layout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+
+const validationScenarios = [
+  {
+    code: 'ESCENARIO 01 · FARMACOVIGILANCIA Y COFEPRIS',
+    title: 'Detección CYP450/P-gp en 0 ms y Segregación Sanitaria LGS',
+    specialty: 'Medicina Interna / Oncología / Dolor',
+    inputSummary:
+      'Paciente simulado de 72 años con fibrilación auricular en manejo con anticoagulante oral directo (DOAC), polifarmacia y solicitud de analgésico opioide + antibiótico macrólido.',
+    engineResponse: [
+      '<strong>Motor White-Box (0 ms en RAM):</strong> Intercepta colisión crítica CYP3A4 / P-gp dentro de la matriz de 43 pares (CYP450 / P-gp / ARV) y calcula CKD-EPI 2021 sin depender de aritmética del modelo de lenguaje.',
+      '<strong>Aduana Sanitaria LGS Arts. 225–251:</strong> Segrega físicamente estupefacientes Fracción I fuera del PDF ordinario hacia Recetario Especial con código de barras/QR COFEPRIS (Art. 241 LGS) y emite aviso informativo no bloqueante para Tramadol conforme a la reforma vigente 2026 (Art. 245 Fracc. III LGS, receta simple + libro de control).',
+      '<strong>Salida Documental:</strong> Receta impresa limpia para farmacia (RIS Arts. 28–30) y dictamen CDSS paginado por separado bajo firma y criterio soberano del médico.'
+    ],
+    standards: ['NOM-004-SSA3-2012', 'NOM-220-SSA1-2016', 'LGS Arts. 225–251', 'NOM-241 Num. 22.1']
+  },
+  {
+    code: 'ESCENARIO 02 · CIRUGÍA GENERAL Y ASEGURADORAS (RCM)',
+    title: 'Nota Preoperatoria NOM-004, Escalas Deterministas y AcroForm Anti-Glosa',
+    specialty: 'Cirugía General / Anestesiología',
+    inputSummary:
+      'Caso simulado de colecistitis litiásica aguda en paciente con comorbilidades cardiovasculares que requiere valoración prequirúrgica, estratificación tromboembólica e informe para aseguradora de Gastos Médicos Mayores.',
+    engineResponse: [
+      '<strong>Estructura Clínica y Escalas (0 ms):</strong> Genera borrador SOAP editable sin abreviaturas ambiguas (NOM-004 num. 5.11) integrando escalas deterministas abiertas (Caprini, RCRI, Criterios de Tokio TG18) y registro anestésico secuencial (NOM-006).',
+      '<strong>Despacho AcroForm Multiaseguradora:</strong> Inyecta automáticamente datos validados en los formatos oficiales de GNP, AXA, MetLife o SMNYL mediante mappers satélite desacoplados.',
+      '<strong>Copiloto Anti-Glosa (HITL):</strong> Verifica coherencia cronológica, respaldo de estudio de imagen y congruencia CIE-10 / CIE-11 OMS antes de que el especialista firme y entregue el informe.'
+    ],
+    standards: ['NOM-004-SSA3-2012', 'NOM-006-SSA3-2011', 'CIE-10 / CIE-11 OMS', 'AcroForm RCM']
+  },
+  {
+    code: 'ESCENARIO 03 · GERIATRÍA CATEGORÍA A, ONCOLOGÍA RUTA B E INTEROPERABILIDAD',
+    title: 'Doble Privacidad Familiar (#token 72 h) y Exportación Dual HL7',
+    specialty: 'Geriatría / Cirugía Oncológica',
+    inputSummary:
+      'Paciente simulado de 76 años en vigilancia oncológica ambulatoria con tamizaje geriátrico previo respondido por cuidador familiar y necesidad de compartir expediente con un comité hospitalario.',
+    engineResponse: [
+      '<strong>Privacidad LFPDPPP 2025 (SABG):</strong> El cuestionario del cuidador ingresa por enlace efímero #token (72 h) a tabla segregada con consentimiento propio, sin mezclarse jamás en el expediente clínico ni en el Bundle FHIR del paciente.',
+      '<strong>Vigilancia Abierta sin Cálculo Citotóxico IV:</strong> Documenta TNM, CIE-O-3, respaldo de biopsia, 21 instrumentos geriátricos Categoría A y CTCAE v6.0 MedDRA-clean excluyendo quimioterapia IV y Calvert AUC.',
+      '<strong>Interoperabilidad Bidireccional (NOM-024):</strong> Exporta en RAM local HL7 FHIR R5 / mCODE STU4 CC0 / VGI (numeral 6.5.1, cero autogeneración de CURP) y HL7 CDA R2 con sellado local e.firma SAT en RAM.'
+    ],
+    standards: ['LFPDPPP 2025 (SABG)', 'NOM-024 Num. 6.5.1', 'HL7 FHIR R5 / CDA R2', 'Principios NOM-151']
+  }
+];
 
 const featuredProjectsV3 = [
   {
     title: 'Tarjeta Digital Corporativa',
-    service: 'Herramienta para Ventas',
+    service: 'Presencia Digital Complementaria',
     slug: 'tarjeta-digital-corporativa',
     mediaType: 'image',
-    problem: 'Un equipo de ventas requería una herramienta para compartir catálogos y datos de contacto de forma rápida y medible durante eventos y visitas a clientes.',
-    solution: 'Se diseñó una tarjeta digital que integra un mini-catálogo y formulario de contacto. La implementación de analíticas permitió al equipo de ventas identificar los productos de mayor interés y optimizar su estrategia de seguimiento.',
+    problem: 'Un equipo comercial requería una herramienta ágil para compartir catálogos y datos de contacto de forma medible durante eventos y visitas presenciales.',
+    solution: 'Se diseñó una tarjeta digital interactiva con mini-catálogo y formulario directo de contacto. Las analíticas integradas permitieron identificar los servicios de mayor interés y ordenar el seguimiento.',
     externalUrl: 'https://pixelartestudio.art/tarjeta-pixel/',
     ctaText: 'Ver Proyecto en Vivo'
   }
@@ -18,27 +61,269 @@ const featuredProjectsV3 = [
 ---
 
 <Layout 
-  title="Portafolio | PixelArte Studio"
-  description="Proyectos de diseño digital y presencia web que complementan el ecosistema clínico-documental de PixelArte Studio y VitalScribe AI®."
+  title="Validación Clínica TRL 7-8 y Soluciones Digitales | PixelArte Studio"
+  description="Escenarios clínicos simulados de validación interna (TRL 7-8) de VitalScribe AI® v15.4: farmacovigilancia determinista, segregación COFEPRIS, AcroForm GMM e interoperabilidad HL7."
 >
   
+  <!-- CABECERA EDITORIAL -->
   <section class="bg-oscuro py-16 md:py-24">
     <div class="container px-4">
-      
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <h1 class="text-4xl md:text-5xl font-playfair font-bold text-claro mb-6">
-          Más que Diseño: La Puerta de Entrada a tu Ecosistema Digital
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="validation-pill">VALIDACIÓN INTERNA CONTROLADA · TRL 7-8 · CERO PHI REAL</span>
+        <h1 class="text-4xl md:text-5xl font-playfair font-bold text-claro mt-4 mb-6">
+          Validación Clínica y Arquitectura en Acción
         </h1>
-        <p class="text-lg text-secundario-claro">
-          Cada proyecto en nuestro portafolio es más que un sitio web o una tarjeta digital: es la interfaz de autoridad que presenta tu práctica profesional y complementa nuestra plataforma clínico-documental <strong>VitalScribe AI®</strong> para ofrecer una experiencia ordenada desde el primer contacto.
+        <p class="text-lg text-secundario-claro leading-relaxed">
+          En tecnología clínica, la confianza no se construye con citas genéricas ni promesas publicitarias, sino mostrando con transparencia cómo responde el software ante dilemas reales de la consulta privada en México.
+        </p>
+      </div>
+
+      <!-- AVISO DE TRANSPARENCIA METODOLÓGICA -->
+      <div class="transparency-notice max-w-5xl mx-auto mb-12">
+        <strong>Nota de Transparencia Metodológica:</strong> Los siguientes tres casos corresponden a <em>escenarios clínicos simulados</em> ejecutados en nuestro banco de pruebas internas de calidad (TRL 7-8) sobre <strong>VitalScribe AI® v15.4</strong>. No utilizan datos de pacientes reales (cero PHI), no constituyen ensayos clínicos multicéntricos ni sustituyen la revisión, criterio y firma obligatoria del médico facultativo (NOM-241-SSA1-2025 Numeral 22.1 / Acuerdo DOF 22/12/2014 / Lineamiento IA DGMOSS 2026).
+      </div>
+
+      <!-- 3 ESCENARIOS DE VALIDACIÓN CLÍNICA -->
+      <div class="scenarios-stack max-w-5xl mx-auto">
+        {validationScenarios.map((sc) => (
+          <article class="scenario-card">
+            <div class="scenario-top">
+              <span class="scenario-code">{sc.code}</span>
+              <span class="scenario-specialty">{sc.specialty}</span>
+            </div>
+            <h2 class="scenario-title font-playfair">{sc.title}</h2>
+            
+            <div class="scenario-input-box">
+              <span class="scenario-box-label">Contexto Clínico Simulado (Entrada)</span>
+              <p>{sc.inputSummary}</p>
+            </div>
+
+            <div class="scenario-output">
+              <span class="scenario-box-label accent">Respuesta Verificada en VitalScribe AI® v15.4</span>
+              <ul class="scenario-list">
+                {sc.engineResponse.map((item) => (
+                  <li set:html={item} />
+                ))}
+              </ul>
+            </div>
+
+            <div class="scenario-tags">
+              {sc.standards.map((tag) => (
+                <span class="norm-tag">{tag}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- CTA HACIA EVALUACIÓN REAL -->
+      <div class="validation-cta max-w-4xl mx-auto mt-14 text-center">
+        <h2 class="text-3xl md:text-4xl font-playfair font-bold text-claro mb-4">
+          Comprueba estos escenarios con casos de tu propia especialidad
+        </h2>
+        <p class="text-secundario-claro max-w-2xl mx-auto mb-8">
+          No te pedimos que confíes en un resumen estático. Evalúa <strong>VitalScribe AI® v15.4</strong> durante 15 días sin tarjeta de crédito o revisa nuestra Ficha Pública de Confianza y Cumplimiento.
+        </p>
+        <div class="cta-actions">
+          <a href="/vitalscribe/#solicitar-acceso" class="btn-primary">Activar 15 Días de Evaluación</a>
+          <a href="/vitalscribe/confianza/" class="btn-outline">Ver Ficha Pública de Confianza</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE SECUNDARIO: SOLUCIONES DIGITALES COMPLEMENTARIAS -->
+  <section class="bg-claro py-16 md:py-20">
+    <div class="container px-4">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="secondary-pill">SOLUCIONES DIGITALES COMPLEMENTARIAS · PIXELARTE STUDIO</span>
+        <h2 class="text-3xl md:text-4xl font-playfair font-bold text-oscuro mt-3 mb-4">
+          Interfaces Web y Tarjetas Digitales
+        </h2>
+        <p class="text-lg text-secundario">
+          Además del desarrollo de VitalScribe AI®, diseñamos puertas de entrada digitales rápidas y medibles para profesionales y equipos que buscan proyectar orden desde el primer contacto.
         </p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {featuredProjectsV3.map(project => (
-              <ProjectCard {...project} />
-          ))}
+        {featuredProjectsV3.map(project => (
+          <ProjectCard {...project} />
+        ))}
       </div>
-
     </div>
   </section>
+
 </Layout>
+
+<style>
+  .validation-pill {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background-color: rgba(45, 212, 191, 0.14);
+    color: #2dd4bf;
+    border: 1px solid rgba(45, 212, 191, 0.35);
+  }
+  .secondary-pill {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background-color: rgba(13, 79, 79, 0.1);
+    color: #0d4f4f;
+    border: 1px solid rgba(13, 79, 79, 0.25);
+  }
+  .transparency-notice {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    border-left: 4px solid #2dd4bf;
+    border-radius: 0.75rem;
+    padding: 1.15rem 1.4rem;
+    color: var(--color-texto-secundario-claro);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .transparency-notice strong {
+    color: var(--color-texto-claro);
+  }
+  .scenarios-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .scenario-card {
+    background-color: var(--color-oscuro-contraste);
+    border: 1px solid var(--color-borde);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    text-align: left;
+  }
+  .scenario-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .scenario-code {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #2dd4bf;
+  }
+  .scenario-specialty {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--color-texto-claro);
+    border: 1px solid var(--color-borde);
+  }
+  .scenario-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--color-texto-claro);
+    margin: 0 0 1rem;
+    line-height: 1.25;
+  }
+  .scenario-input-box {
+    background-color: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--color-borde);
+    border-radius: 0.75rem;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+  .scenario-input-box p {
+    margin: 0.35rem 0 0;
+    color: var(--color-texto-secundario-claro);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .scenario-box-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #94a3b8;
+  }
+  .scenario-box-label.accent {
+    color: #2dd4bf;
+    margin-bottom: 0.65rem;
+  }
+  .scenario-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .scenario-list li {
+    position: relative;
+    padding-left: 1.4rem;
+    color: var(--color-texto-secundario-claro);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .scenario-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #2dd4bf;
+    font-weight: 700;
+  }
+  .scenario-list li :global(strong) {
+    color: var(--color-texto-claro);
+  }
+  .scenario-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-borde);
+  }
+  .norm-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.22rem 0.65rem;
+    border-radius: 0.4rem;
+    background-color: rgba(45, 212, 191, 0.1);
+    color: #99f6e4;
+    border: 1px solid rgba(45, 212, 191, 0.22);
+  }
+  .validation-cta {
+    padding: 2.25rem 1.5rem;
+    border-radius: 1rem;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--color-borde);
+  }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .btn-outline {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    border: 2px solid #2dd4bf;
+    color: #2dd4bf;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-outline:hover {
+    background-color: #2dd4bf;
+    color: #0b1f24;
+  }
+</style>

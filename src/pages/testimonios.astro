@@ -1,78 +1,195 @@
 ---
-// src/pages/testimonios.astro (VERSIÓN CON ENFOQUE PROFESIONAL)
+// src/pages/testimonios.astro
+// PROTOCOLO VITALSCRIBE v15.4 — PROGRAMA DE EVALUACIÓN CLÍNICA Y COHORTE DE MÉDICOS FUNDADORES
+// POLÍTICA EDITORIAL: CERO TESTIMONIOS ANÓNIMOS O NO VERIFICADOS · TRANSPARENCIA REGULATORIA MX 2026
 import Layout from '../layouts/Layout.astro';
-import TestimonialCard from '../components/TestimonialCard.astro';
 
-// Data: Validador clínico anónimo de alta conversión (Genérico temporal)
-const testimonials = [
-    {
-        quote: "La transición de nuestra práctica tradicional a una operación digital superó por completo las expectativas de eficiencia. La implementación del ecosistema redujo drásticamente la carga administrativa en consultorio, optimizando el seguimiento de pacientes y garantizando el cumplimiento normativo de manera automatizada. Es la herramienta definitiva para la práctica médica moderna.",
-        author: "Cirujano General",
-        title: "Validador de Ecosistema Digital (Especialista ZMG)",
-        avatarUrl: "/profesionales.png"
-    }
+const evaluationPillars = [
+  {
+    step: '01',
+    title: 'Política de Cero Reseñas Anónimas',
+    desc: 'En medicina, una cita anónima o redactada sin sustento no aporta valor. En PixelArte Studio solo publicaremos testimonios cuando provengan de médicos especialistas verificados que autoricen expresamente y por escrito su nombre, especialidad y experiencia real.'
+  },
+  {
+    step: '02',
+    title: '15 Días de Auditoría Directa (Sin Tarjeta)',
+    desc: 'En lugar de pedirte que creas en comentarios de terceros, te damos acceso completo a VitalScribe AI® v15.4 para que evalúes personalmente la precisión SOAP, los 9 Hubs, los 43 pares CYP450/P-gp/ARV y los formatos AcroForm en tu propia especialidad.'
+  },
+  {
+    step: '03',
+    title: 'Cohorte de Médicos Fundadores en México',
+    desc: 'Los especialistas que se integren durante esta apertura conservan beneficios vitalicios de Alta Especialidad al activar el Plan Profesional, con canal directo hacia ingeniería para proponer escalas abiertas y mejoras operativas.'
+  }
 ];
 ---
 
-<Layout title="Testimonios - Confían en Nosotros | PixelArte Studio">
+<Layout
+  title="Programa de Evaluación Clínica y Médicos Fundadores"
+  description="Conoce nuestra política de cero testimonios anónimos, cómo auditar VitalScribe AI® v15.4 durante 15 días sin tarjeta y cómo sumarte a la Cohorte de Médicos Fundadores en México."
+>
 
-    <section class="bg-oscuro py-16 md:py-24">
-        <div class="container max-w-3xl mx-auto px-4 text-center">
-            <h1 class="text-4xl md:text-5xl font-playfair font-bold text-claro mb-6">
-                Confían en Nosotros
-            </h1>
-            <p class="text-lg text-secundario-claro max-w-2xl mx-auto">
-                Nos enorgullece construir relaciones duraderas y resultados que hablan por sí mismos. No buscamos clientes, construimos alianzas estratégicas.
-            </p>
-        </div>
-    </section>
+  <section class="bg-oscuro py-16 md:py-24">
+    <div class="container max-w-3xl mx-auto px-4 text-center">
+      <span class="founder-pill">TRANSPARENCIA VERIFICABLE · APERTURA EN MÉXICO</span>
+      <h1 class="text-4xl md:text-5xl font-playfair font-bold text-claro mt-4 mb-6">
+        Programa de Evaluación Clínica y Médicos Fundadores
+      </h1>
+      <p class="text-lg text-secundario-claro max-w-2xl mx-auto leading-relaxed">
+        No publicamos reseñas anónimas ni testimonios de relleno. Preferimos que evalúes <strong>VitalScribe AI® v15.4</strong> con tu propio criterio clínico y compruebes su desempeño en tu consultorio antes de decidir.
+      </p>
+    </div>
+  </section>
 
-    <section class="bg-claro py-16 md:py-24">
-        <div class="container max-w-5xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            
-            <div class="text-center md:text-left">
-                <h2 class="text-3xl md:text-4xl font-playfair font-bold text-oscuro mb-6">
-                    Caso de Éxito Destacado
-                </h2>
-                <p class="text-lg text-secundario">
-                    La transición de una práctica tradicional a una operación Health-Tech requiere una confianza absoluta.
-                </p>
-                <p class="text-lg text-secundario mt-4">
-                    Especialistas quirúrgicos y directores de práctica médica comparten su experiencia al implementar el ecosistema digital para automatizar su consulta y reducir la carga administrativa.
-                </p>
-            </div>
-            
-            <div class="testimonials-wrapper">
-                {testimonials.map(testimonial => (
-                    <TestimonialCard {...testimonial} />
-                ))}
-            </div>
+  <section class="bg-claro py-16 md:py-24">
+    <div class="container max-w-5xl mx-auto px-4">
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+        {evaluationPillars.map((item) => (
+          <div class="pillar-card">
+            <span class="pillar-step">{item.step}</span>
+            <h2 class="pillar-title font-playfair">{item.title}</h2>
+            <p class="pillar-desc">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="verification-box">
+        <div class="verification-content">
+          <h2 class="text-3xl font-playfair font-bold text-oscuro mb-4">
+            ¿Cómo verificas hoy la seriedad de VitalScribe AI®?
+          </h2>
+          <p class="text-secundario mb-4 leading-relaxed">
+            Mientras los especialistas de nuestra primera cohorte concluyen su evaluación en consulta privada, ponemos a tu disposición tres evidencias públicas auditables desde hoy:
+          </p>
+          <ul class="verification-list">
+            <li><strong>Propiedad Intelectual Registrada en México:</strong> Marca Registrada IMPI (Reg. No. 3083008) y Registro de Obra INDAUTOR (Reg. No. 03-2026-082011151700-01).</li>
+            <li><strong>Ficha Pública de Confianza y Cumplimiento:</strong> Transparencia total sobre encuadre No Dispositivo Médico (NOM-241 Num. 22.1 / Acuerdo DOF 22/12/2014), subencargados cloud y derechos ARCO ante la SABG (LFPDPPP 2025).</li>
+            <li><strong>Escenarios Clínicos de Validación (TRL 7-8):</strong> Revisión abierta de cómo operan el motor determinista de 0 ms, la aduana COFEPRIS y la interoperabilidad HL7 FHIR R5 / CDA R2.</li>
+          </ul>
         </div>
-    </section>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="bg-oscuro py-16 md:py-20">
+    <div class="container max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-playfair font-bold text-claro mb-5">
+        ¿Deseas auditar la plataforma en tu especialidad?
+      </h2>
+      <p class="text-lg text-secundario-claro max-w-2xl mx-auto mb-8">
+        Solicita tus 15 días de evaluación sin tarjeta o explora primero nuestros escenarios de validación técnica y nuestra Ficha Pública de Confianza.
+      </p>
+      <div class="cta-row">
+        <a href="/vitalscribe/#solicitar-acceso" class="btn-primary">
+          Solicitar Evaluación de 15 Días
+        </a>
+        <a href="/portafolio/" class="btn-outline">
+          Ver Validación Clínica (TRL 7-8)
+        </a>
+        <a href="/vitalscribe/confianza/" class="btn-outline">
+          Ficha Pública de Confianza
+        </a>
+      </div>
+    </div>
+  </section>
+
 </Layout>
 
 <style>
-    /* Reutilizamos el 'wrapper' del código anterior.
-      Este CSS asegura que la tarjeta se mantenga centrada
-      y con el ancho correcto dentro de la columna de la cuadrícula.
-    */
-    .testimonials-wrapper {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 2rem;
-        width: 100%;
-    }
-
-    :global(.testimonial-card) {
-        flex: 0 1 100%;
-        max-width: 600px;
-    }
-
-    @media (min-width: 768px) {
-        :global(.testimonial-card) {
-            /* Permite que la tarjeta ocupe todo el espacio de su columna */
-            flex: 0 1 100%; 
-        }
-    }
+  .founder-pill {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background-color: rgba(45, 212, 191, 0.14);
+    color: #2dd4bf;
+    border: 1px solid rgba(45, 212, 191, 0.35);
+  }
+  .pillar-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    padding: 1.75rem;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  }
+  .pillar-step {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    background-color: rgba(13, 79, 79, 0.1);
+    color: #0d4f4f;
+    margin-bottom: 0.85rem;
+  }
+  .pillar-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-texto-oscuro);
+    margin: 0 0 0.75rem;
+    line-height: 1.3;
+  }
+  .pillar-desc {
+    color: var(--color-texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .verification-box {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0d4f4f;
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: left;
+  }
+  .verification-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .verification-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: var(--color-texto-secundario);
+    line-height: 1.6;
+  }
+  .verification-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #0d4f4f;
+    font-weight: 700;
+  }
+  .verification-list li strong {
+    color: var(--color-texto-oscuro);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .btn-outline {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    border: 2px solid #2dd4bf;
+    color: #2dd4bf;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-outline:hover {
+    background-color: #2dd4bf;
+    color: #0b1f24;
+  }
 </style>

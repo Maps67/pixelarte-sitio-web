@@ -7,7 +7,7 @@ const pathname = Astro.url.pathname;
         <nav class="navigation">
             
             <a href="/" class="logo-link force-logo-left">
-                <img src="/logo-copilot-transparente.webp" alt="Pixelarte Studios - Automatización Médica Logo" class="logo-img" />
+                <img src="/logo-copilot-transparente.webp" alt="PixelArte Studio - Tecnología Clínica y VitalScribe AI®" class="logo-img" />
             </a>
 
             <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
@@ -20,19 +20,18 @@ const pathname = Astro.url.pathname;
                 <ul class="nav-links">
                     <li><a href="/" class:list={{ "is-active": pathname === "/" }}>Inicio</a></li>
                     <li><a href="/servicios/" class:list={{ "is-active": pathname === "/servicios/" }}>Servicios</a></li>
-                    <li><a href="/portafolio/" class:list={{ "is-active": pathname.startsWith("/portafolio") }}>Casos de Éxito</a></li>
-                    
-                    <li><a href="/blog/" class:list={{ "is-active": pathname.startsWith("/blog") }}>Blog</a></li>
-                    <li><a href="/testimonios/" class:list={{ "is-active": pathname === "/testimonios/" }}>Testimonios</a></li>
+                    <li><a href="/portafolio/" class:list={{ "is-active": pathname.startsWith("/portafolio") }}>Validación Clínica</a></li>
                     <li><a href="/proceso/" class:list={{ "is-active": pathname === "/proceso/" }}>Proceso</a></li>
+                    <li><a href="/blog/" class:list={{ "is-active": pathname.startsWith("/blog") }}>Blog</a></li>
                     
                     <li>
-                        <a href="/vitalscribe/" class:list={[{ "is-active": pathname.startsWith("/vitalscribe") }, "flex items-center gap-2 group"]}>
-                           vitalscribe AI
-                            <span class="inline-flex items-center rounded-md bg-teal-50 px-2 py-1 text-xs font-medium text-teal-700 ring-1 ring-inset ring-teal-600/20 group-hover:bg-teal-100 transition-colors">Nuevo</span>
+                        <a href="/vitalscribe/" class:list={[{ "is-active": pathname === "/vitalscribe/" || pathname === "/vitalscribe" }, "flex items-center gap-2 group"]}>
+                            VitalScribe AI®
+                            <span class="inline-flex items-center rounded-md bg-teal-50 px-2 py-1 text-xs font-medium text-teal-700 ring-1 ring-inset ring-teal-600/20 group-hover:bg-teal-100 transition-colors">v15.4</span>
                         </a>
                     </li>
 
+                    <li><a href="/vitalscribe/confianza/" class:list={{ "is-active": pathname.startsWith("/vitalscribe/confianza") }}>Confianza</a></li>
                     <li><a href="/nuestro-sistema/" class:list={{ "is-active": pathname === "/nuestro-sistema/" }}>Nuestro Sistema</a></li>
                     <li><a href="/aplicar/" class="cta-button">Aplicar para Sesión Estratégica</a></li>
                 </ul>
@@ -72,15 +71,14 @@ setupMobileNav();
        Esto anula cualquier restricción de Flexbox.
     */
     .force-logo-left {
-        position: relative; /* Permite moverlo sin afectar el flujo de los vecinos */
-        left: -20px; /* Movimiento suave en Móvil */
+        position: relative;
+        left: -20px;
         z-index: 10;
     }
 
     @media (min-width: 1024px) {
         .force-logo-left {
-            /* Aumenta este número negativo si quieres moverlo AÚN más a la izquierda */
-            left: -70px; 
+            left: -70px;
         }
     }
 </style>
