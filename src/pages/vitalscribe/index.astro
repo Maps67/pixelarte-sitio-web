@@ -1,7 +1,7 @@
 ---
 // Archivo: src/pages/vitalscribe/index.astro
 // PROTOCOLO VITALSCRIBE v15.4 — FASE 1: MINIMALISMO EDITORIAL CLÍNICO-PREMIUM (WCAG 2.2 AA/AAA)
-// ARQUITECTURA: SSG INDEXABLE / CAPA DE PRESENTACIÓN AISLADA / CUMPLIMIENTO NOM-004, NOM-006, NOM-017, NOM-024, NOM-151, NOM-220, NOM-241, LFPDPPP 2025 (SABG) Y LGS ARTS. 225–245
+// ARQUITECTURA: SSG INDEXABLE / CAPA DE PRESENTACIÓN AISLADA / CUMPLIMIENTO NOM-004, NOM-006, NOM-017, NOM-024, NOM-151, NOM-220, NOM-241 NUM. 22.1, LINEAMIENTO IA DGMOSS 2026, LFPDPPP 2025 (SABG) Y LGS ARTS. 225–251
 
 import Layout from '../../layouts/Layout.astro';
 
@@ -40,7 +40,7 @@ const schemaOrg = {
       "applicationCategory": "HealthApplication",
       "operatingSystem": "Web, Windows, macOS, iOS, Android",
       "inLanguage": "es-MX",
-      "description": "Asistente clínico-documental con inteligencia artificial y soporte a la decisión clínica (CDSS / Non-Device SaMD Clase I Exento) diseñado para médicos especialistas en práctica privada en México.",
+      "description": "Asistente clínico-documental con inteligencia artificial y apoyo informativo transparente (No Dispositivo Médico — NOM-241-SSA1-2025 Numeral 22.1 y Acuerdo DOF 22/12/2014) diseñado para médicos especialistas en práctica privada en México.",
       "publisher": { "@id": "https://vitalscribeai.com/#organization" },
       "offers": [
         {
@@ -98,8 +98,8 @@ const coreCapabilities = [
     id: "farmacovigilancia",
     badge: "Motor Determinista · 0 ms",
     title: "Aduana farmacológica y COFEPRIS I/II",
-    desc: "Evalúa en 0 ms 27 pares críticos CYP450/P-gp, función renal CKD-EPI 2021 y segrega estupefacientes Fracción I hacia Recetario Especial QR.",
-    previewLabel: "White-Box Transparente · NOM-220 / LGS 225–245",
+    desc: "Evalúa en 0 ms 43 pares críticos CYP450/P-gp/ARV, función renal CKD-EPI 2021 y segrega estupefacientes Fracción I hacia Recetario Especial con código de barras/QR.",
+    previewLabel: "White-Box Transparente · NOM-220 / LGS 225–251",
     previewText: "Receta impresa limpia para farmacia y dictamen CDSS / Balance 360° paginado en PDF para tu expediente clínico."
   },
   {
@@ -134,7 +134,7 @@ const specialties = [
     subjective: "Masculino de 64 años en control metabólico y renal. Refiere buena tolerancia a esquema actual; niega fiebre, disnea, edema o hipoglucemias.",
     objective: "TA 128/78 mmHg, FC 72 lpm, IMC 27.4. HbA1c 6.8%, Cr 1.38 mg/dL, K+ 4.4 mEq/L. Exploración cardiopulmonar sin estertores ni soplos.",
     plan: "Mantener esquema nefroprotector; vigilancia semestral de relación albúmina/creatinina conforme a NOM-015 y NOM-030.",
-    tools: ["CKD-EPI 2021 / KDIGO (0 ms)", "27 Pares CYP450 / P-gp", "Auditoría Balance 360° PDF", "Conciliación cuádruple SSoT"]
+    tools: ["CKD-EPI 2021 / KDIGO (0 ms)", "43 Pares CYP450 / P-gp / ARV", "Auditoría Balance 360° PDF", "Conciliación cuádruple SSoT"]
   },
   {
     id: "cardiologia",
@@ -199,7 +199,7 @@ const specialties = [
   {
     id: "oncologia",
     name: "Oncología (Ruta B)",
-    hubBadge: "Hub Nativo · SaMD Clase I Exento",
+    hubBadge: "Hub Nativo · Apoyo Documental NOM-241 Num. 22.1",
     focus: "Cubre Cirugía Oncológica, Ginecología Oncológica y Seguimiento/Supervivencia: TNM, CIE-O-3, verificación de biopsia, Suite Fase 1, CTCAE v6.0 MedDRA-clean y 4 consentimientos.",
     noteTitle: "Nota de Seguimiento · Cirugía y Ginecología Oncológica",
     cie: "C50.9 · CIE-O-3 8500/3",
@@ -372,7 +372,7 @@ const tourSteps = [
     step: "03",
     label: "Motor Determinista (0 ms)",
     title: "Verificación farmacológica y segregación COFEPRIS al instante",
-    desc: "Antes de imprimir la receta, el Motor White-Box evalúa en 0 ms 27 pares CYP450/P-gp, función renal CKD-EPI 2021 y reglas de la Ley General de Salud: separa estupefacientes Fracción I hacia Recetario Especial COFEPRIS QR y cuida tus dosis.",
+    desc: "Antes de imprimir la receta, el Motor White-Box evalúa en 0 ms 43 pares CYP450/P-gp/ARV, función renal CKD-EPI 2021 y reglas vigentes de la Ley General de Salud (Arts. 225–251, incl. Reforma Tramadol 2026): separa estupefacientes Fracción I hacia Recetario Especial con código de barras/QR COFEPRIS y cuida tus dosis.",
     uiTag: "Aduana Sanitaria SSoT · 0 ms en RAM",
     uiTitle: "Validación prescriptiva transparente (White-Box)",
     uiLines: [
@@ -578,7 +578,7 @@ const tourSteps = [
                 <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 flex items-start gap-2.5">
                   <span class="text-[#B45309] font-bold text-xs mt-0.5">⚡</span>
                   <div class="text-[11px] text-[#0F172A] leading-snug">
-                    <strong class="text-[#B45309] font-mono uppercase text-[10px] block">Verificación determinista (0 ms · 27 pares CYP450/P-gp)</strong>
+                    <strong class="text-[#B45309] font-mono uppercase text-[10px] block">Verificación determinista (0 ms · 43 pares CYP450/P-gp/ARV)</strong>
                     TFGe CKD-EPI 2021: 64 mL/min. Sin colisiones enzimáticas con anticoagulante oral directo.
                   </div>
                 </div>
@@ -598,7 +598,7 @@ const tourSteps = [
             <!-- Insignia flotante discreta de propiedad intelectual registrada -->
             <div class="mt-3 flex items-center justify-between px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[11px] text-[#475569] shadow-2xs">
               <span>Desarrollo mexicano propio · <strong class="text-[#0F172A]">IMPI Reg. 3083008</strong></span>
-              <span class="font-mono text-[#0D4F4F] font-semibold">Non-Device SaMD</span>
+              <span class="font-mono text-[#0D4F4F] font-semibold">NOM-241 Num. 22.1</span>
             </div>
           </div>
 
@@ -648,7 +648,7 @@ const tourSteps = [
             </div>
             <h3 class="vs-heading text-base font-bold text-[#0F172A] mb-2">Apoya con cálculo determinista</h3>
             <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-              Escalas clínicas en 0 ms, 27 pares CYP450/P-gp, segregación COFEPRIS Fracción I/II y auditoría pericial Balance 360° bajo demanda.
+              Escalas clínicas en 0 ms, 43 pares CYP450/P-gp/ARV, segregación COFEPRIS Fracción I/II y auditoría pericial Balance 360° bajo demanda.
             </p>
           </div>
 
@@ -720,7 +720,7 @@ const tourSteps = [
               <div class="p-4 rounded-xl bg-[#FAFBFC] border border-[#0D4F4F]/20">
                 <span class="text-[11px] font-mono font-semibold text-[#0E7490] block mb-1">02 · Durante la consulta</span>
                 <p class="text-sm font-bold text-[#0F172A]">Asistencia documental y escalas (0 ms)</p>
-                <p class="text-xs text-[#475569] mt-1 leading-relaxed">Conversación natural sin teclado, 9 Hubs especializados a demanda, 27 pares CYP450/P-gp y calculadoras deterministas integradas.</p>
+                <p class="text-xs text-[#475569] mt-1 leading-relaxed">Conversación natural sin teclado, 9 Hubs especializados a demanda, 43 pares CYP450/P-gp/ARV y calculadoras deterministas integradas.</p>
               </div>
               <div class="p-4 rounded-xl bg-[#F1F5F4] border border-[#0D4F4F]/35">
                 <span class="text-[11px] font-mono font-semibold text-[#0D4F4F] block mb-1">03 · Después de la consulta</span>
@@ -1042,7 +1042,7 @@ const tourSteps = [
               <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
                 <h3 class="vs-heading text-sm font-bold text-[#2DD4BF] mb-1.5">LFPDPPP 2025 (SABG) y NOM-004</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                  Alineado a la LFPDPPP vigente bajo la SABG (ARCO 20 + 15 días hábiles), Respaldo Clínico .ZIP para conservación de 5 años por el Médico Titular (NOM-004 5.4) y e.firma SAT en RAM Sandbox (principios NOM-151, sin sustituir a un PSC).
+                  Alineado a la LFPDPPP 2025 bajo la SABG (Arts. 8, 26 sin decisiones exclusivamente automatizadas y ARCO 20 + 15 días hábiles), Respaldo Clínico .ZIP para conservación de 5 años por el Médico Titular (NOM-004 5.4) y e.firma SAT en RAM Sandbox (principios NOM-151, sin sustituir a un PSC).
                 </p>
               </div>
             </div>
@@ -1056,12 +1056,18 @@ const tourSteps = [
                 Abrir Manifiesto de Cumplimiento v15.4 &rarr;
               </button>
               <a 
+                href="/vitalscribe/confianza"
+                class="inline-flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/15 text-white border border-[#2DD4BF]/35 font-semibold text-xs sm:text-sm transition-colors"
+              >
+                Ficha Pública de Confianza ↗
+              </a>
+              <a 
                 href="https://vitalscribeai.com/manifiesto.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-semibold text-xs sm:text-sm transition-colors"
               >
-                Versión PDF ↗
+                Manifiesto PDF ↗
               </a>
             </div>
           </div>
@@ -1075,8 +1081,8 @@ const tourSteps = [
 
             <div class="space-y-3.5 text-xs text-slate-300 leading-relaxed">
               <div class="p-3.5 rounded-xl bg-[#081519] border border-white/10">
-                <strong class="text-white block mb-1">1. Alcance clínico no diagnóstico (Non-Device SaMD Clase I Exento)</strong>
-                VitalScribe AI® es una herramienta de asistencia documental, organización y consulta informativa alineada a la NOM-241-SSA1-2025 (Numeral 11.16), FEUM 5.0 y Guía Final FDA CDSS (enero 2026, Criterio 4). No emite diagnósticos autónomos ni calcula quimioterapia IV o Calvert AUC.
+                <strong class="text-white block mb-1">1. Alcance clínico no diagnóstico (No Dispositivo Médico · NOM-241 Num. 22.1)</strong>
+                VitalScribe AI® es una herramienta de asistencia documental, organización y consulta informativa excluida de la categoría de dispositivo médico (NOM-241-SSA1-2025 Numeral 22.1 y Acuerdo DOF 22/12/2014), alineada al Lineamiento IA DGMOSS 2026 y tomando como referente internacional la Guía Final FDA CDSS (enero 2026, Criterio 4). No emite diagnósticos autónomos ni calcula quimioterapia IV o Calvert AUC.
               </div>
               <div class="p-3.5 rounded-xl bg-[#081519] border border-white/10">
                 <strong class="text-white block mb-1">2. Honestidad sobre NOM-004 y NOM-024 (SIRES DGIS)</strong>
@@ -1126,15 +1132,15 @@ const tourSteps = [
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Centro de Evaluación Geriátrica y Cognitiva (Categoría A)</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">GeriatricAssessmentHub.tsx (6 Dominios • 21 Instrumentos / 26 Códigos + Portal #token 72 h)</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Non-Device SaMD Clase I Exento: 4AT v1.2 (AMT4), BIMS, Short IQCODE, CES-D-7/20 [MX], GDS-15, PHQ-9/GAD-7 (INCan MX), PHQ-9-OV, MDS 3.0 (GG/E/K), Frágil-VIG, SOF/Fried/Charlson [MX], SPPB [MX], STEADI, GNRI+GLIM [MX], PEG-3, DVPRS 2.0, NHANES SLQ y motor MCID/MDC agrupado; tabla separada LFPDPPP 2025 para el cuidador (CCS-10, PHQ-9/2, GAD-7/2, HRQOL-4) y cola offline idempotente.</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Software Documental No Dispositivo Médico (NOM-241 Num. 22.1): 4AT v1.2 (AMT4), BIMS, Short IQCODE, CES-D-7/20 [MX], GDS-15, PHQ-9/GAD-7 (INCan MX), PHQ-9-OV, MDS 3.0 (GG/E/K), Frágil-VIG, SOF/Fried/Charlson [MX], SPPB [MX], STEADI, GNRI+GLIM [MX], PEG-3, DVPRS 2.0, NHANES SLQ y motor MCID/MDC agrupado; tabla separada LFPDPPP 2025 para el cuidador (CCS-10, PHQ-9/2, GAD-7/2, HRQOL-4) y cola offline idempotente.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Vertical Oncológica Quirúrgica y Seguimiento (Ruta B)</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">OncologyStagingPanel.tsx, OncologyCalculators.ts &amp; OncologyConsentTemplates.tsx</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Non-Device SaMD Clase I Exento (NOM-241 Numeral 11.16 / FEUM 5.0): TNM, CIE-O-3, ECOG/Karnofsky, Suite Fase 1 (BSA referencial, CKD-EPI desindexada, ANC/NLR/PLR, MASCC/CISNE, Khorana, ALBI/MELD 3.0, PNI/mGPS, ESC 2022), gradador NCI CTCAE v6.0 MedDRA-clean vía NCIt y 4 consentimientos (incluyendo Genómica LFPDPPP 2025), sin cálculo citotóxico IV ni Calvert AUC.</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Apoyo Documental No Dispositivo Médico (NOM-241 Numeral 22.1 / Acuerdo DOF 22/12/2014): TNM, CIE-O-3, ECOG/Karnofsky, Suite Fase 1 (BSA referencial, CKD-EPI desindexada, ANC/NLR/PLR, MASCC/CISNE, Khorana, ALBI/MELD 3.0, PNI/mGPS, ESC 2022), gradador NCI CTCAE v6.0 MedDRA-clean vía NCIt y 4 consentimientos (incluyendo Genómica LFPDPPP 2025), sin cálculo citotóxico IV ni Calvert AUC.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Motor Determinista White-Box de 6 Ejes (0 ms)</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">ClinicalCalculators.ts, PediatricCalculators.ts, OncologyCalculators.ts &amp; GeriatricCalculators.ts</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Pre-cálculo en RAM de CKD-EPI 2021 (indexada/desindexada), Cockcroft-Gault, KDIGO 2012, ALBI/MELD 3.0, electrolitos/QTcF, hemostasia/DOACs, poblaciones vulnerables, 27 pares CYP450/P-gp (10 oncológicos), Sepsis-3, Winter y Boey. Alineado técnicamente al Criterio 4 Guía Final FDA CDSS (enero 2026) y NOM-241.</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Pre-cálculo en RAM de CKD-EPI 2021 (indexada/desindexada), Cockcroft-Gault, KDIGO 2012, ALBI/MELD 3.0, electrolitos/QTcF, hemostasia/DOACs, poblaciones vulnerables, 43 pares CYP450/P-gp/ARV (10 oncológicos + 15 infectología/ARV + Fluconazol-Sulfonilureas), Suite Ácido-Base ADA 2026, Sepsis-3, Winter y Boey. Excluido de dispositivo médico (NOM-241 Num. 22.1 / DOF 22/12/2014), alineado al Lineamiento IA DGMOSS 2026 y al Criterio 4 FDA CDSS (enero 2026) como referente internacional.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Auditoría Clínica Balance 360° &amp; Barrera In-Flight</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">BalanceAuditPDF + Validación In-Flight Anti-Amputación</div>
@@ -1150,7 +1156,7 @@ const tourSteps = [
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Aduana Sanitaria SSoT &amp; Segregación COFEPRIS Fracción I/II</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">PrescriptionReviewModal.tsx, CofeprisSpecialPrescriptionCard.tsx &amp; CDSSReportDocument.tsx</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Conciliación cuádruple 1:1 (CONTINUAR, SUSPENDER, NUEVO, CDSS_WARNING_PENDING_REVIEW), segregación física de estupefacientes Fracción I (Arts. 234 y 241 LGS) hacia Recetario Especial COFEPRIS QR, control Fracción II (tapentadol, clonazepam, benzodiacepinas, codeína combinada — sin bloquear falsamente tramadol Fracción IV), exclusión de muestras sin mg y safeClinicalDoseRegex.</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Conciliación cuádruple 1:1 (CONTINUAR, SUSPENDER, NUEVO, CDSS_WARNING_PENDING_REVIEW), segregación física de estupefacientes Fracción I (Arts. 226 Fracc. I, 234 y 240–242 LGS) hacia Recetario Especial con código de barras/QR COFEPRIS, control de psicotrópicos benzodiacepinas (Arts. 245 Fracc. III, 251 y 226 Fracc. II LGS) y aviso informativo no bloqueante para tramadol conforme a Reforma LGS (DOF 15/01/2026) y Comunicado COFEPRIS 15/2026 (receta simple con libro de control), exclusión de muestras sin mg y safeClinicalDoseRegex.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Módulo de Adenda Cronológica (Fe de Erratas)</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">Arquitectura Append-Only inmutable · ERRCODE 23514 (NOM-004 5.4 / 5.5)</div>
@@ -1186,7 +1192,7 @@ const tourSteps = [
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Ingesta Multimodal en Lote (CSV, Word, PDF, Labs, HL7) &amp; Bóveda DICOM-Lite</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">PatientImporter (.csv) + WordImporter (.docx) + PdfImporter (.pdf) + LabSheetImportPanel + HL7Importer (.xml/.json) + SpecialtyVault (.dcm, .mp4, .stl/.obj)</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Migración de directorios vía CSV compatible con Excel (plantilla descargable), carga en lote en consulta activa con registro independiente en Supabase (consultations), lectura de hojas de laboratorio e InBody por foto/PDF y desempaquetado pasivo Cine-Loop DICOM (10/15/30 fps, Exento SaMD).</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Migración de directorios vía CSV compatible con Excel (plantilla descargable), carga en lote en consulta activa con registro independiente en Supabase (consultations), lectura de hojas de laboratorio e InBody por foto/PDF y desempaquetado pasivo Cine-Loop DICOM (10/15/30 fps, visualización pasiva no dispositivo médico / Ref. MDDS).</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Persistencia, Storage Privado y Base de Datos Relacional</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">Supabase / AWS (EE. UU.) • RLS + Anti-IDOR + 7 Cubetas Privadas (45 MB)</div>
@@ -1201,8 +1207,8 @@ const tourSteps = [
               <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Despacho automatizado quirúrgico y oncológico (TNM/biopsia/ciclos/vigencia 6m/cronología) con inyección pdf-lib nativa, purga /AP y copiloto anti-glosa (evaluateInsuranceRisk).</div>
 
               <div class="p-4 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Alineación Normativa e Interoperabilidad Sanitaria</div>
-              <div class="p-4 text-white font-mono">NOM-004, NOM-006, NOM-017, NOM-024 (19 Eventos), Principios NOM-151, NOM-220, NOM-241, LFPDPPP 2025 &amp; LGS Arts. 225–245</div>
-              <div class="p-4 text-slate-300 leading-relaxed">Arquitectura append-only con inmutabilidad ERRCODE 23514, e.firma SAT en RAM Sandbox (sin sustituir a un PSC), vigilancia SUIVE-1 DGIS, Non-Device SaMD Clase I Exento y exportación dual FHIR R5 / mCODE CC0 &amp; CDA R2.</div>
+              <div class="p-4 text-white font-mono">NOM-004, NOM-006, NOM-017, NOM-024 (19 Eventos), Principios NOM-151, NOM-220, NOM-241 Num. 22.1, Lineamiento IA DGMOSS 2026, LFPDPPP 2025 &amp; LGS Arts. 225–251</div>
+              <div class="p-4 text-slate-300 leading-relaxed">Arquitectura append-only con inmutabilidad ERRCODE 23514, e.firma SAT en RAM Sandbox (sin sustituir a un PSC), vigilancia SUIVE-1 DGIS, encuadre No Dispositivo Médico (NOM-241 Num. 22.1 / DOF 22/12/2014) y exportación dual FHIR R5 / mCODE CC0 &amp; CDA R2.</div>
             </div>
           </div>
         </details>
@@ -1344,7 +1350,7 @@ const tourSteps = [
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-[#0D4F4F] font-extrabold mt-0.5">✓</span>
-                  <span><strong>27 Pares CYP450/P-gp</strong> (0 ms), Balance 360° PDF y Segregación COFEPRIS I/II</span>
+                  <span><strong>43 Pares CYP450/P-gp/ARV</strong> (0 ms), Balance 360° PDF y Segregación COFEPRIS I/II</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-[#0D4F4F] font-extrabold mt-0.5">✓</span>
@@ -1482,7 +1488,7 @@ const tourSteps = [
                   <td class="p-3.5 sm:p-4 text-center font-mono">5,000,000 tokens</td>
                 </tr>
                 <tr>
-                  <td class="p-3.5 sm:p-4 font-medium text-[#0F172A]">Motor Determinista White-Box de 6 Ejes (0 ms) y 27 Pares CYP450/P-gp</td>
+                  <td class="p-3.5 sm:p-4 font-medium text-[#0F172A]">Motor Determinista White-Box de 6 Ejes (0 ms) y 43 Pares CYP450/P-gp/ARV</td>
                   <td class="p-3.5 sm:p-4 text-center text-[#0D4F4F]">✓</td>
                   <td class="p-3.5 sm:p-4 text-center text-[#0D4F4F] font-bold">✓ (10 Oncológicos)</td>
                   <td class="p-3.5 sm:p-4 text-center text-[#0E7490]">✓ (10 Oncológicos)</td>
@@ -1601,7 +1607,7 @@ const tourSteps = [
               <span class="transition-transform group-open:rotate-180 text-[#0D4F4F] shrink-0">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-[#475569] mt-3 leading-relaxed">
-              <strong>No.</strong> VitalScribe AI® es un asistente clínico-documental y de soporte informativo clasificado como <strong>Non-Device SaMD Clase I Exento</strong> (NOM-241-SSA1-2025 Numeral 11.16, FEUM 5.0 y Guía Final FDA CDSS enero 2026 Criterio 4). No emite diagnósticos autónomos, no sustituye el juicio clínico y excluye expresamente el cálculo de quimioterapia citotóxica IV y la fórmula de Calvert AUC.
+              <strong>No.</strong> VitalScribe AI® es un software de asistencia clínico-documental y apoyo informativo transparente <strong>excluido de la categoría de dispositivo médico</strong> conforme a la <strong>NOM-241-SSA1-2025 (Numeral 22.1)</strong> y el <strong>Acuerdo DOF 22/12/2014</strong>, alineado al <strong>Lineamiento IA DGMOSS 2026</strong> y tomando como referente internacional la Guía Final FDA CDSS (enero 2026, Criterio 4). No emite diagnósticos autónomos, no sustituye el juicio clínico y excluye expresamente el cálculo de quimioterapia citotóxica IV y la fórmula de Calvert AUC.
             </p>
           </details>
 
@@ -1631,7 +1637,7 @@ const tourSteps = [
               <span class="transition-transform group-open:rotate-180 text-[#0D4F4F] shrink-0">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-[#475569] mt-3 leading-relaxed">
-              Conforme a los <strong>Arts. 226, 234, 241 y 245 de la Ley General de Salud</strong> y <strong>Arts. 50–53 del RIS</strong>, cuando indicas un estupefaciente Fracción I (morfina, fentanilo, oxicodona, hidromorfona, buprenorfina o metadona), el sistema lo conserva en la nota clínica pero lo separa del PDF ordinario para transferirlo al <strong>Recetario Especial Electrónico COFEPRIS con código QR</strong>. Para psicotrópicos Fracción II (tapentadol, clonazepam, benzodiacepinas, codeína combinada), señaliza el límite de 2 presentaciones y vigencia de 30 días sin bloquear erróneamente analgésicos de Fracción IV como el tramadol.
+              Conforme a los <strong>Arts. 226, 234, 240–242, 245 y 251 de la Ley General de Salud</strong> y <strong>Arts. 50–53 del RIS</strong>, cuando indicas un estupefaciente Fracción I (morfina, fentanilo, oxicodona, hidromorfona, buprenorfina o metadona), el sistema lo conserva en la nota clínica pero lo separa del PDF ordinario para transferirlo al <strong>Recetario Especial con código de barras/QR COFEPRIS</strong> (máx. 30 días). Para benzodiacepinas (Arts. 245 Fracc. III, 251 y 226 Fracc. II LGS), señaliza surtido único, retención en farmacia, máximo 2 presentaciones y vigencia de 30 días. Para <strong>tramadol</strong>, aplica un aviso informativo no bloqueante conforme a la <strong>reforma LGS (DOF 15/01/2026) y Comunicado COFEPRIS 15/2026 (vigor 14/07/2026)</strong>: clasificado en Art. 245 Fracc. III LGS, se expide en receta médica simple con cédula profesional y registro en libro de control en farmacia (no requiere recetario especial con código de barras).
             </p>
           </details>
 
@@ -1838,7 +1844,7 @@ const tourSteps = [
           <div class="space-y-3">
             <h2 class="vs-heading text-xl font-extrabold text-white tracking-tight">VitalScribe<span class="text-[#2DD4BF]">AI®</span></h2>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Plataforma mexicana de asistencia clínico-documental (CDSS / Non-Device SaMD Clase I Exento) para médicos especialistas en práctica privada.
+              Plataforma mexicana de asistencia clínico-documental y apoyo informativo transparente (No Dispositivo Médico · NOM-241 Num. 22.1) para médicos especialistas en práctica privada.
             </p>
             <p class="text-[11px] font-mono text-slate-400">
               IMPI Reg. No. 3083008<br/>
@@ -1886,6 +1892,11 @@ const tourSteps = [
                 </button>
               </li>
               <li>
+                <a href="/vitalscribe/confianza" class="hover:text-[#2DD4BF] transition-colors">
+                  Ficha Pública de Confianza y Cumplimiento ↗
+                </a>
+              </li>
+              <li>
                 <button id="footer-manifest-btn" type="button" class="hover:text-[#2DD4BF] transition-colors cursor-pointer bg-transparent border-none p-0 text-left">
                   Manifiesto Técnico y Cumplimiento v15.4
                 </button>
@@ -1901,10 +1912,10 @@ const tourSteps = [
 
         <div class="pt-6 space-y-3 text-[11px] text-slate-400 leading-relaxed">
           <p>
-            <strong>Aviso de alcance clínico:</strong> VitalScribe AI® es una herramienta de asistencia clínico-documental y soporte informativo (Non-Device SaMD Clase I Exento). No realiza diagnósticos médicos autónomos ni sustituye el criterio, la revisión ni la firma del médico especialista.
+            <strong>Aviso de alcance clínico:</strong> VitalScribe AI® es una herramienta de asistencia clínico-documental y apoyo informativo transparente excluida de la categoría de dispositivo médico (NOM-241-SSA1-2025 Numeral 22.1 / Acuerdo DOF 22/12/2014). No realiza diagnósticos médicos autónomos ni sustituye el criterio, la revisión ni la firma del médico especialista.
           </p>
           <p class="text-slate-500">
-            © 2026 VitalScribe AI®. Desarrollado por PixelArte Studio (Guadalajara, Jalisco, México). Marca Registrada ante el IMPI (Reg. No. 3083008) y Registro de Obra INDAUTOR (Reg. No. 03-2026-082011151700-01). Todos los derechos reservados. Alineación NOM-004, NOM-006, NOM-017, NOM-024, NOM-151, NOM-220, NOM-241, LFPDPPP 2025 y LGS Arts. 225–245.
+            © 2026 VitalScribe AI®. Desarrollado por PixelArte Studio (Guadalajara, Jalisco, México). Marca Registrada ante el IMPI (Reg. No. 3083008) y Registro de Obra INDAUTOR (Reg. No. 03-2026-082011151700-01). Todos los derechos reservados. Alineación NOM-004, NOM-006, NOM-017, NOM-024, principios NOM-151, NOM-220, NOM-241 Num. 22.1, Lineamiento IA DGMOSS 2026, LFPDPPP 2025 (SABG) y LGS Arts. 225–251.
           </p>
         </div>
 
@@ -1983,7 +1994,7 @@ const tourSteps = [
               </h3>
               <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <p>
-                  Implementamos cifrado <strong>AES-256</strong> en reposo, <strong>TLS 1.3</strong> en tránsito y una <strong>Bóveda Biométrica WebAuthn FIDO2 (AES-GCM-256)</strong> sin almacenamiento de contraseñas. Nuestra arquitectura está diseñada y alineada técnicamente con la confidencialidad de la <strong>NOM-004-SSA3-2012</strong>, <strong>NOM-024-SSA3-2012</strong> (numeral 6.5.1) y la <strong>LFPDPPP 2025</strong> (DOF 20/03/2025, reforma 14/11/2025, supervisada por la <strong>Secretaría Anticorrupción y Buen Gobierno — SABG</strong>, incluyendo consentimiento expreso para información genética Art. 2 Fracc. VI y Art. 8, y aislamiento estricto de datos propios del cuidador).
+                  Implementamos cifrado <strong>AES-256</strong> en reposo, <strong>TLS 1.3</strong> en tránsito y una <strong>Bóveda Biométrica WebAuthn FIDO2 (AES-GCM-256)</strong> sin almacenamiento de contraseñas. Nuestra arquitectura está diseñada y alineada técnicamente con la confidencialidad de la <strong>NOM-004-SSA3-2012</strong>, <strong>NOM-024-SSA3-2012</strong> (numeral 6.5.1) y la <strong>LFPDPPP 2025</strong> (DOF 20/03/2025, reforma 14/11/2025, supervisada por la <strong>Secretaría Anticorrupción y Buen Gobierno — SABG</strong>, incluyendo consentimiento expreso para información genética Art. 2 Fracc. VI y Art. 8, garantía frente a decisiones exclusivamente automatizadas sin intervención humana Art. 26 y aislamiento estricto de datos propios del cuidador).
                 </p>
                 <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                   <li class="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
@@ -2051,7 +2062,7 @@ const tourSteps = [
                 <div>
                   <h4 class="font-bold text-slate-800 text-sm sm:text-base">Resumen Ejecutivo de Arquitectura (TRL 7-8)</h4>
                   <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mt-1">
-                    <strong>VitalScribe AI® (v15.4)</strong> es una plataforma de <strong>Asistencia Clínico-Documental y CDSS Híbrido</strong> diseñada para mitigar la carga documental del médico especialista. Opera bajo una arquitectura <strong>Hybrid-Cloud</strong> segura de 3 capas (Motor Determinista White-Box de 6 Ejes a 0 ms, RAG Híbrido Abierto y Aduana Sanitaria SSoT), 9 Hubs Especializados bajo Divulgación Progresiva (0 tokens en reposo), nivel de madurez TRL 7-8 y alineación con las normativas <strong>NOM-004</strong>, <strong>NOM-006</strong>, <strong>NOM-017</strong>, <strong>NOM-024</strong> (preparado para Evaluación de la Conformidad DGIS), <strong>NOM-151</strong>, <strong>NOM-220</strong>, <strong>NOM-241 Numeral 11.16 / FEUM 5.0</strong>, <strong>LFPDPPP 2025</strong> y <strong>LGS Arts. 225–245</strong> como Non-Device SaMD Clase I Exento (Guía Final FDA CDSS 29/01/2026 Criterio 4 — Independent Review).
+                    <strong>VitalScribe AI® (v15.4)</strong> es una plataforma de <strong>Asistencia Clínico-Documental y CDSS Híbrido</strong> diseñada para mitigar la carga documental del médico especialista. Opera bajo una arquitectura <strong>Hybrid-Cloud</strong> segura de 3 capas (Motor Determinista White-Box de 6 Ejes a 0 ms, RAG Híbrido Abierto y Aduana Sanitaria SSoT), 9 Hubs Especializados bajo Divulgación Progresiva (0 tokens en reposo), nivel de madurez TRL 7-8 y alineación con las normativas <strong>NOM-004</strong>, <strong>NOM-006</strong>, <strong>NOM-017</strong>, <strong>NOM-024</strong> (preparado para Evaluación de la Conformidad DGIS), <strong>NOM-151</strong>, <strong>NOM-220</strong>, <strong>NOM-241 Numeral 22.1 (Acuerdo DOF 22/12/2014; controles voluntarios 10.15/11.16.2.1)</strong>, <strong>Lineamiento IA DGMOSS 2026</strong>, <strong>LFPDPPP 2025</strong> y <strong>LGS Arts. 225–251</strong> como software documental no dispositivo médico (tomando como referente internacional la Guía Final FDA CDSS 29/01/2026 Criterio 4 — Independent Review).
                   </p>
                 </div>
 
@@ -2060,7 +2071,7 @@ const tourSteps = [
                   <div>
                     <h4 class="font-bold text-slate-800 text-xs sm:text-sm">Clasificación Regulatoria (COFEPRIS/México)</h4>
                     <p class="text-slate-600 text-xs mt-1 leading-relaxed">
-                      VitalScribe AI® se clasifica como <strong>Software de Gestión Documental y Soporte de Decisión Clínica (Non-Device SaMD Clase I Exento bajo NOM-241-SSA1-2025 Numeral 11.16 y FEUM 5.0 Apéndice X Regla 16)</strong>. No realiza diagnósticos autónomos, cálculo de infusiones de quimioterapia citotóxica IV, fórmula de Calvert AUC ni posprocesamiento radiológico invasivo (Exento SaMD / FDA MDDS 21 CFR 892.2050). Facilita la estructura documental de la <strong>NOM-004-SSA3-2012</strong> e implementa interoperabilidad bidireccional HL7 FHIR R5 / mCODE CC0 / VGI y CDA R2 alineada a la <strong>NOM-024-SSA3-2012</strong>.
+                      VitalScribe AI® opera como <strong>Software de Documentación Clínica, Visualización Pasiva y Apoyo Informativo Transparente excluido de la categoría de dispositivo médico (NOM-241-SSA1-2025 Numeral 22.1 y Acuerdo DOF 22/12/2014; adoptando controles voluntarios de calidad 10.15/11.16.2.1 y alineado al Lineamiento IA DGMOSS 2026)</strong>. No realiza diagnósticos autónomos, cálculo de infusiones de quimioterapia citotóxica IV, fórmula de Calvert AUC ni posprocesamiento radiológico invasivo (referente internacional: FDA CDSS enero 2026 Criterio 4 y MDDS 21 CFR 892.2050). Facilita la estructura documental de la <strong>NOM-004-SSA3-2012</strong> e implementa interoperabilidad bidireccional HL7 FHIR R5 / mCODE CC0 / VGI y CDA R2 alineada a la <strong>NOM-024-SSA3-2012</strong>.
                     </p>
                   </div>
                 </div>
@@ -2100,13 +2111,13 @@ const tourSteps = [
 
               <div class="p-4 bg-red-50 rounded-xl border border-red-200">
                 <h4 class="font-bold text-red-900 mb-2.5 flex items-center gap-2 text-xs sm:text-sm uppercase">
-                  ⚠️ CLÁUSULA DE NO-DISPOSITIVO MÉDICO INVASIVO (EXENTO SaMD)
+                  ⚠️ CLÁUSULA DE NO DISPOSITIVO MÉDICO (NOM-241 NUM. 22.1 / ACUERDO DOF 22/12/2014)
                 </h4>
                 <div class="space-y-2.5 text-xs text-red-900 leading-relaxed">
                   <p>
                     <strong>1. NATURALEZA ADMINISTRATIVA Y CDSS:</strong> El USUARIO reconoce que VitalScribe AI® es una herramienta de 
                     <strong>gestión documental, visualización pasiva y soporte de decisión clínica referencial</strong>. 
-                    NO es un Dispositivo Médico invasivo (SaMD Clase II) ni sustituye el juicio clínico del profesional. Opera como Non-Device SaMD Clase I Exento bajo NOM-241-SSA1-2025 Numeral 11.16, FEUM 5.0 y Guía Final FDA CDSS (enero 2026 Criterio 4).
+                    NO es un Dispositivo Médico ni sustituye el juicio clínico del profesional. Se ubica fuera de la categoría de dispositivo médico conforme a la NOM-241-SSA1-2025 Numeral 22.1 y el Acuerdo DOF 22/12/2014, alineado al Lineamiento IA DGMOSS 2026 y tomando como referente internacional la Guía Final FDA CDSS (enero 2026, Criterio 4).
                   </p>
                   <p>
                     <strong>2. ALERTA DE SOPORTE CLÍNICO NO VINCULANTE:</strong> Las alertas de seguridad, cálculos deterministas y sugerencias de retención 
@@ -2139,7 +2150,7 @@ const tourSteps = [
                   </h4>
                   <div class="space-y-2 text-indigo-900/90 text-xs leading-relaxed">
                     <p>
-                      La marca <strong>"VitalScribe AI®"</strong>, así como el logotipo, interfaces visuales, código fuente (incluyendo algoritmos de estructuración clínica, Motor Determinista White-Box de 6 Ejes, 9 Hubs especializados, verticales Pediátrica, Oncológica y Geriátrica SaMD Clase I y RAG híbrido abierto) y la arquitectura del sistema, son propiedad exclusiva de los desarrolladores (PixelArte Studio) y se encuentran <strong>debidamente registrados ante el Instituto Mexicano de la Propiedad Industrial (IMPI) bajo el Registro No. 3083008</strong> y protegidos por la Ley Federal del Derecho de Autor ante el INDAUTOR bajo el Registro de Obra No. 03-2026-082011151700-01, con trazabilidad probatoria no-PHI y respaldo testimonial de uso efectivo en mercado conforme a la <strong>Jurisprudencia SCJN P./J. 233/2026</strong>.
+                      La marca <strong>"VitalScribe AI®"</strong>, así como el logotipo, interfaces visuales, código fuente (incluyendo algoritmos de estructuración clínica, Motor Determinista White-Box de 6 Ejes, 9 Hubs especializados, verticales Pediátrica, Oncológica y Geriátrica de apoyo documental y RAG híbrido abierto) y la arquitectura del sistema, son propiedad exclusiva de los desarrolladores (PixelArte Studio) y se encuentran <strong>debidamente registrados ante el Instituto Mexicano de la Propiedad Industrial (IMPI) bajo el Registro No. 3083008</strong> y protegidos por la Ley Federal del Derecho de Autor ante el INDAUTOR bajo el Registro de Obra No. 03-2026-082011151700-01, con trazabilidad probatoria no-PHI y respaldo testimonial de uso efectivo en mercado conforme a la <strong>Jurisprudencia SCJN P./J. 233/2026</strong>.
                     </p>
                     <p>
                       <strong>USO DE INTELIGENCIA ARTIFICIAL:</strong> El Usuario reconoce que VitalScribe AI® utiliza el motor de razonamiento avanzado Gemini 4 Hydrogen (con respaldo Gemini 3.8 Flash) configurado deterministamente bajo semilla fija y esquema estructurado para asistir en la redacción clínica y auditoría Balance 360°. Las sugerencias de tratamiento, análisis de riesgo y notas generadas son herramientas de apoyo y <strong>NO sustituyen el juicio clínico profesional</strong> del médico.
@@ -2212,12 +2223,12 @@ const tourSteps = [
                 <div>
                   <span class="text-slate-400 font-mono uppercase text-[9px]">Clasificación Regulatoria</span>
                   <p class="font-bold text-white mt-0.5">Documento de Control de Políticas y Arquitectura</p>
-                  <p class="text-[10px] text-slate-300">Non-Device SaMD Clase I Exento (FDA CDSS 29/01/2026 Criterio 4 / NOM-241 Numeral 11.16 / FEUM 5.0), SIRES NOM-024, 9 Hubs, FHIR R5 / mCODE CC0 &amp; CDA R2</p>
+                  <p class="text-[10px] text-slate-300">Software Documental No Dispositivo Médico (NOM-241 Num. 22.1 / Acuerdo DOF 22/12/2014 / Lineamiento IA DGMOSS 2026 / Ref. FDA CDSS 29/01/2026 Criterio 4), SIRES NOM-024, 9 Hubs, FHIR R5 / mCODE CC0 &amp; CDA R2</p>
                 </div>
                 <div>
                   <span class="text-slate-400 font-mono uppercase text-[9px]">Versión de Repositorio</span>
                   <p class="font-bold text-[#2DD4BF] font-mono mt-0.5">Monolito v15.4 Blindado &amp; Auditado</p>
-                  <p class="text-[10px] text-slate-300">6 Ejes White-Box (0 ms), 27 Pares CYP450/P-gp (10 Oncológicos), 9 Hubs (0 tokens en reposo), Balance 360°, Taxímetro FinOps (5M/mes) y Gemini 4 Hydrogen</p>
+                  <p class="text-[10px] text-slate-300">6 Ejes White-Box (0 ms), 43 Pares CYP450/P-gp/ARV (10 Oncológicos + 15 Infectología/ARV + Fluconazol-Sulfonilureas), Suite Ácido-Base ADA 2026, 9 Hubs (0 tokens en reposo), Balance 360°, Taxímetro FinOps (5M/mes) y Gemini 4 Hydrogen</p>
                 </div>
               </div>
               <p class="text-xs text-slate-300 leading-relaxed">
@@ -2236,7 +2247,7 @@ const tourSteps = [
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
                   <strong class="text-xs font-bold text-[#0D4F4F] block">Soberanía Médica (Human-in-the-Loop)</strong>
-                  <p class="text-xs text-slate-600 leading-relaxed">La IA documenta, analiza y estructura; la autoridad diagnóstica y terapéutica pertenece de manera indelegable al médico especialista bajo NOM-004, NOM-241 Numeral 11.16 y FDA CDSS Criterio 4.</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">La IA documenta, analiza y estructura; la autoridad diagnóstica y terapéutica pertenece de manera indelegable al médico especialista bajo NOM-004, NOM-241 Numeral 22.1, Lineamiento IA DGMOSS 2026 y Ref. FDA CDSS Criterio 4.</p>
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
                   <strong class="text-xs font-bold text-[#0D4F4F] block">Cero Tolerancia a la Alucinación (Gemini 4 Hydrogen)</strong>
@@ -2260,8 +2271,8 @@ const tourSteps = [
               </h3>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
-                  <strong class="text-xs font-bold text-slate-900 block"><span class="text-[#0D4F4F]">Capa 1:</span> Motor Determinista White-Box de 6 Ejes (0 ms) &amp; 27 Pares CYP450/P-gp</strong>
-                  <p class="text-xs text-slate-600 leading-relaxed">Ejecución en RAM (<code>ClinicalCalculators.ts</code>, <code>PediatricCalculators.ts</code>, <code>OncologyCalculators.ts</code>, <code>GeriatricCalculators.ts</code>): CKD-EPI 2021 indexada/desindexada, Cockcroft-Gault, KDIGO 2012, ALBI/MELD 3.0, OCT2/MATE1, K+/QTcF, DOACs/Khorana, CDC LMS (0–20 años, 4 curvas SVG, 40 visitas), AGS Beers 2023, 27 pares CYP450/P-gp (10 oncológicos), Sepsis-3, Winter, Boey, CTCAE v6.0 MedDRA-clean y 4AT/GNRI-GLIM.</p>
+                  <strong class="text-xs font-bold text-slate-900 block"><span class="text-[#0D4F4F]">Capa 1:</span> Motor Determinista White-Box de 6 Ejes (0 ms) &amp; 43 Pares CYP450/P-gp/ARV</strong>
+                  <p class="text-xs text-slate-600 leading-relaxed">Ejecución en RAM (<code>ClinicalCalculators.ts</code>, <code>PediatricCalculators.ts</code>, <code>OncologyCalculators.ts</code>, <code>GeriatricCalculators.ts</code>): CKD-EPI 2021 indexada/desindexada, Cockcroft-Gault, KDIGO 2012, ALBI/MELD 3.0, OCT2/MATE1, K+/QTcF, DOACs/Khorana, CDC LMS (0–20 años, 4 curvas SVG, 40 visitas), AGS Beers 2023, 43 pares CYP450/P-gp/ARV (10 oncológicos + 15 infectología/ARV + Fluconazol-Sulfonilureas), Suite Ácido-Base ADA 2026, Sepsis-3, Winter, Boey, CTCAE v6.0 MedDRA-clean y 4AT/GNRI-GLIM.</p>
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
                   <strong class="text-xs font-bold text-slate-900 block"><span class="text-[#0D4F4F]">Capa 2:</span> 9 Hubs (0 Tokens en Reposo), Balance 360°, Taxímetro FinOps &amp; Pre-Consulta HITL</strong>
@@ -2269,7 +2280,7 @@ const tourSteps = [
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
                   <strong class="text-xs font-bold text-slate-900 block"><span class="text-[#0D4F4F]">Capa 3:</span> Aduana Sanitaria SSoT y Segregación COFEPRIS Fracción I/II</strong>
-                  <p class="text-xs text-slate-600 leading-relaxed">Reconciliador bidireccional (<code>PrescriptionReviewModal.tsx</code>) con conciliación cuádruple 1:1, aislamiento físico de estupefacientes Fracción I hacia Recetario Especial COFEPRIS QR, control Fracción II (tapentadol, clonazepam, benzodiacepinas, codeína combinada — sin bloquear falsamente tramadol Fracción IV), exclusión de muestras sin mg, <code>safeClinicalDoseRegex</code> y <code>CDSSReportDocument.tsx</code>.</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">Reconciliador bidireccional (<code>PrescriptionReviewModal.tsx</code>) con conciliación cuádruple 1:1, aislamiento físico de estupefacientes Fracción I (Arts. 226 Fracc. I, 234 y 240–242 LGS) hacia Recetario Especial con código de barras/QR COFEPRIS, control de benzodiacepinas (Arts. 245 Fracc. III, 251 y 226 Fracc. II LGS) y aviso informativo no bloqueante para tramadol (Reforma LGS DOF 15/01/2026 y Comunicado COFEPRIS 15/2026: receta simple + libro de control), exclusión de muestras sin mg, <code>safeClinicalDoseRegex</code> y <code>CDSSReportDocument.tsx</code>.</p>
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
                   <strong class="text-xs font-bold text-slate-900 block"><span class="text-[#0D4F4F]">Capa 4:</span> Bóveda Biométrica FIDO2, Dualidad de Firma (SAT + NOM-151) &amp; Hardening Edge</strong>
@@ -2295,7 +2306,7 @@ const tourSteps = [
                   <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
                     <li><strong>CENETEC (GPC) + Colima 2025 + INCan:</strong> 12 guías oncológicas/paliativas (IMSS-232-09, IMSS-440-11), Consenso Colima 2025, SMEO/GAMO y validación INCan (PHQ-9/GAD-7 MX).</li>
                     <li><strong>GPC Geriátricas (IMSS-190-08) + INGER / FraDySMex:</strong> Cortes mexicanos (SPPB &lt; 8, CES-D-7 &ge; 5, GDS-15 &ge; 5), NOM-015 y NOM-030.</li>
-                    <li><strong>NOM-220-SSA1-2016:</strong> Farmacovigilancia activa, 27 pares CYP450/P-gp y auditoría de polifarmacia.</li>
+                    <li><strong>NOM-220-SSA1-2016:</strong> Farmacovigilancia activa, 43 pares CYP450/P-gp/ARV y auditoría de polifarmacia.</li>
                   </ul>
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
@@ -2329,7 +2340,7 @@ const tourSteps = [
             <!-- SECCIÓN 05 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
               <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
-                <span class="text-[#0D4F4F] font-mono">05.</span> Ingestión Multimodal en Lote (CSV, Word, PDF, Labs, HL7) y Bóveda DICOM-Lite (Exento SaMD)
+                <span class="text-[#0D4F4F] font-mono">05.</span> Ingestión Multimodal en Lote (CSV, Word, PDF, Labs, HL7) y Bóveda DICOM-Lite (Visualización Pasiva)
               </h3>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
@@ -2341,7 +2352,7 @@ const tourSteps = [
                   <p class="text-xs text-slate-600 leading-relaxed">Procesa archivos .dcm en cliente mediante <code>dicomParser.ts</code> y Wasm con reproductor Cine-Loop (10/15/30 fps, XA 96+ frames) y purga Jetsam en iOS.</p>
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                  <strong class="text-xs font-bold text-slate-900 block mb-1">Estatus Exento SaMD (MDDS)</strong>
+                  <strong class="text-xs font-bold text-slate-900 block mb-1">Visualización Pasiva (No Dispositivo Médico / Ref. MDDS)</strong>
                   <p class="text-xs text-slate-600 leading-relaxed">Sin herramientas métricas invasivas (calipers o volumetría 3D), operando estrictamente como visor documental pasivo MDDS (21 CFR 892.2050 / NOM-241).</p>
                 </div>
               </div>
@@ -2350,7 +2361,7 @@ const tourSteps = [
             <!-- SECCIÓN 06 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
               <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-2">
-                <span class="text-[#0D4F4F] font-mono">06.</span> Marco Regulatorio, Resolución Farmacológica, SUIVE-1 y Clasificación SaMD Clase I Exento
+                <span class="text-[#0D4F4F] font-mono">06.</span> Marco Regulatorio, Resolución Farmacológica, SUIVE-1 y Encuadre No Dispositivo Médico (NOM-241 Num. 22.1)
               </h3>
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-[#0D4F4F] space-y-1">
@@ -2363,7 +2374,7 @@ const tourSteps = [
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-[#0D4F4F] space-y-1">
                   <strong class="text-xs font-bold text-slate-900 block font-mono">NOM-220-SSA1-2016</strong>
-                  <p class="text-xs text-slate-600 leading-relaxed">Farmacovigilancia activa, 27 pares críticos CYP450/P-gp, CTCAE v6.0 MedDRA-clean, Criterios Beers y Aduana Sanitaria con justificación &ge; 30 caracteres.</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">Farmacovigilancia activa, 43 pares críticos CYP450/P-gp/ARV, CTCAE v6.0 MedDRA-clean, Criterios Beers y Aduana Sanitaria con justificación &ge; 30 caracteres.</p>
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-[#0D4F4F] space-y-1">
                   <strong class="text-xs font-bold text-slate-900 block font-mono">NOM-006-SSA3-2011</strong>
@@ -2374,8 +2385,8 @@ const tourSteps = [
                   <p class="text-xs text-slate-600 leading-relaxed">No repudio legal con e.firma SAT en RAM, vigilancia semanal SUIVE-1 DGIS (segregando is_test), consentimiento genómico y doble privacidad ante la SABG.</p>
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-[#0D4F4F] space-y-1">
-                  <strong class="text-xs font-bold text-slate-900 block font-mono">NOM-241 / FEUM 5.0 / FDA 2026</strong>
-                  <p class="text-xs text-slate-600 leading-relaxed">Non-Device SaMD Clase I Exento (Numeral 11.16 y Guía Final FDA CDSS 29/01/2026 Criterio 4) bajo lógica White-Box sin cálculo citotóxico IV ni Calvert AUC.</p>
+                  <strong class="text-xs font-bold text-slate-900 block font-mono">NOM-241 Num. 22.1 / DGMOSS / FDA 2026</strong>
+                  <p class="text-xs text-slate-600 leading-relaxed">Excluido de dispositivo médico (NOM-241-SSA1-2025 Numeral 22.1 y Acuerdo DOF 22/12/2014; controles voluntarios 10.15/11.16.2.1), alineado al Lineamiento IA DGMOSS 2026 y Ref. Guía Final FDA CDSS 29/01/2026 Criterio 4 bajo lógica White-Box sin cálculo citotóxico IV ni Calvert AUC.</p>
                 </div>
               </div>
             </div>
@@ -2459,7 +2470,7 @@ const tourSteps = [
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>2. Entrega Monolítica Completa:</strong> Tolerancia cero a marcadores de omisión; todo entregable técnico debe compilar íntegramente de la línea 1 a la última.</div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>3. Desacoplamiento Determinista (6 Ejes y 9 Hubs con 0 Tokens en Reposo):</strong> Todos los cálculos médicos (CKD-EPI, CDC LMS, KDIGO, QTcF, CTCAE v6.0, 4AT, SPPB, GNRI/GLIM) corren en TypeScript RAM; prohibido calcular quimioterapia IV o Calvert AUC.</div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>4. Inviolabilidad de Backups Históricos:</strong> Los archivos con sufijo <code>_BACKUP</code> permanecen congelados e inmutables.</div>
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>5. Conciliación Cuádruple 1:1 SSoT y LGS Arts. 225–245:</strong> Segregación Fracción I hacia Recetario Especial COFEPRIS QR, control Fracción II sin bloquear tramadol Fracción IV, exclusión de muestras sin mg y <code>safeClinicalDoseRegex</code>.</div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>5. Conciliación Cuádruple 1:1 SSoT y LGS Arts. 225–251:</strong> Segregación Fracción I hacia Recetario Especial con código de barras/QR COFEPRIS, control de benzodiacepinas (Arts. 245 Fracc. III, 251 y 226 Fracc. II), aviso informativo no bloqueante para tramadol (Reforma LGS 2026 / COFEPRIS 15/2026), exclusión de muestras sin mg y <code>safeClinicalDoseRegex</code>.</div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>6. Autenticación Biométrica Segura (Zero-Password Vault):</strong> WebAuthn FIDO2 con cifrado AES-GCM-256 amarrado al hardware sin contraseñas almacenadas.</div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>7. Determinismo (Gemini 4 Hydrogen), Barrera In-Flight &amp; Taxímetro FinOps:</strong> Temp 0.0, seed, responseSchema, topK: 1, cierre seco en <code>plan_dictado</code>, <code>safeJSONParse</code> 700 chars y cuota 5M tokens/mes por médico.</div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>8. Gobernanza Semántica Clínica:</strong> Lenguaje sobrio, verificable y respetuoso de la relación médico-paciente y del marco COFEPRIS.</div>

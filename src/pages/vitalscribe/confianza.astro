@@ -1,0 +1,433 @@
+---
+// Archivo: src/pages/vitalscribe/confianza.astro
+// PROTOCOLO VITALSCRIBE v15.4 — FICHA PÚBLICA DE CONFIANZA, PRIVACIDAD Y CUMPLIMIENTO REGULATORIO (WCAG 2.2 AA/AAA)
+// ARQUITECTURA: SSG INDEXABLE / CAPA DE PRESENTACIÓN AISLADA / IMPRESIÓN LIMPIA TAMAÑO CARTA (@media print)
+
+import Layout from '../../layouts/Layout.astro';
+
+const title = "Ficha Pública de Confianza, Privacidad y Cumplimiento | VitalScribe AI®";
+const description = "Centro público de transparencia regulatoria, protección de datos personales (LFPDPPP 2025 / SABG), subencargados cloud, encuadre sanitario (NOM-241 Num. 22.1) e interoperabilidad NOM-004 / NOM-024 de VitalScribe AI® v15.4.";
+const APP_URL = "https://vitalscribeai.com/";
+const LAST_UPDATED = "Diciembre 2026 · Monolito v15.4";
+
+const schemaTrust = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": title,
+  "description": description,
+  "inLanguage": "es-MX",
+  "publisher": {
+    "@type": "Organization",
+    "name": "PixelArte Studio — VitalScribe AI®",
+    "email": "contacto.pixelarte.studio@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Guadalajara",
+      "addressRegion": "Jalisco",
+      "addressCountry": "MX"
+    }
+  }
+};
+
+const subProcessors = [
+  {
+    name: "Supabase Inc. / Amazon Web Services (AWS)",
+    location: "Estados Unidos (EE. UU.)",
+    role: "Subencargado de persistencia relacional, autenticación y almacenamiento privado (7 cubetas RLS)",
+    safeguards: "Cifrado AES-256 en reposo, TLS 1.3 en tránsito, aislamiento estricto Row Level Security (RLS) por UID, RPCs anti-IDOR y filtro MIME anti-ejecutables / anti-.key/.cer."
+  },
+  {
+    name: "Google LLC (Google AI Studio / Vertex AI)",
+    location: "Estados Unidos (EE. UU.)",
+    role: "Subencargado de inferencia clínica determinista (Gemini 4 Hydrogen / respaldo 3.8 Flash)",
+    safeguards: "Procesamiento efímero bajo endpoints corporativos con garantía de cero entrenamiento de modelos públicos con datos clínicos o de pacientes (Temperatura 0.0)."
+  },
+  {
+    name: "Stripe Inc.",
+    location: "Estados Unidos / México",
+    role: "Procesador de pagos de suscripción (sin acceso a expedientes clínicos ni PHI)",
+    safeguards: "Certificación PCI-DSS Nivel 1; procesa exclusivamente datos de facturación y suscripción del médico usuario."
+  },
+  {
+    name: "Cloudflare Inc. (Turnstile)",
+    location: "Red perimetral global",
+    role: "Protección anti-bots en formularios de contacto y evaluación (sin acceso a PHI)",
+    safeguards: "Verificación no invasiva de solicitudes web para prevención de abuso automatizado."
+  }
+];
+
+const normativeMatrix = [
+  {
+    norm: "NOM-241-SSA1-2025 (Numeral 22.1) & Acuerdo DOF 22/12/2014",
+    status: "Encuadre No Dispositivo Médico",
+    detail: "Excluido de la categoría de dispositivo médico al operar como software de gestión documental clínica, visualización pasiva y apoyo informativo transparente. Adopta controles voluntarios de ciclo de vida (10.15 / 11.16.2.1). No realiza diagnósticos autónomos ni calcula quimioterapia citotóxica IV ni Calvert AUC."
+  },
+  {
+    norm: "Lineamiento IA DGMOSS 2026 & Ref. FDA CDSS (29/01/2026, Criterio 4)",
+    status: "Supervisión Humana Obligatoria (HITL)",
+    detail: "Toda salida del motor determinista (43 pares CYP450/P-gp/ARV, CKD-EPI 2021, Suite Ácido-Base ADA 2026, 9 Hubs) expone sus premisas auditables en 0 ms (White-Box) y requiere revisión, edición y firma del médico especialista antes de integrarse al expediente."
+  },
+  {
+    norm: "NOM-004-SSA3-2012 (Expediente Clínico)",
+    status: "Diseño Técnico Alineado",
+    detail: "Estructura SOAP sin abreviaturas (5.11), verificación y firma del facultativo (5.10), inmutabilidad append-only con adendas cronológicas (ERRCODE 23514), 4 consentimientos específicos (10.1.1) y Respaldo Clínico Completo (.ZIP) para apoyar la conservación mínima de 5 años bajo responsabilidad del Médico Titular (5.4)."
+  },
+  {
+    norm: "NOM-024-SSA3-2012 (SIRES — DGIS)",
+    status: "Preparado para Evaluación DGIS",
+    detail: "Bitácora inmutable de 19 eventos, cero autogeneración de CURP (numeral 6.5.1), interoperabilidad bidireccional HL7 FHIR R5 / mCODE STU4 CC0 / VGI (LOINC 51848-0 con aviso Regenstrief, libre de SNOMED CT fuera del GPS) y HL7 CDA R2 XML-DSig. Se aclara expresamente que no sustituye un certificado DGIS formalmente expedido."
+  },
+  {
+    norm: "LFPDPPP 2025 (DOF 20/03/2025, reforma 14/11/2025 — SABG)",
+    status: "Cumplimiento Operativo Vigente",
+    detail: "Delimitación expresa Responsable (cuenta/facturación) vs. Encargado (PHI clínico del médico), consentimiento expreso para datos de salud y genéticos (Arts. 2 Fracc. VI y 8), protección frente a decisiones exclusivamente automatizadas sin intervención humana (Art. 26), tabla separada para el cuidador y atención ARCO en 20 + 15 días hábiles (Art. 31) bajo supervisión de la SABG."
+  },
+  {
+    norm: "LGS Arts. 225–251, RIS Arts. 28–30 y 50–53 & Reforma Tramadol 2026",
+    status: "Aduana Sanitaria SSoT Activa",
+    detail: "Segregación física de estupefacientes Fracción I (Arts. 226 Fracc. I, 234, 240–242 LGS) hacia Recetario Especial con código de barras/QR COFEPRIS (máx. 30 días); control de benzodiacepinas (Arts. 245 Fracc. III, 251 y 226 Fracc. II LGS: surtido único, retención, máx. 2 presentaciones / 30 días); aviso informativo no bloqueante para tramadol (DOF 15/01/2026 y Comunicado COFEPRIS 15/2026, vigor 14/07/2026: receta simple con libro de control)."
+  },
+  {
+    norm: "Principios NOM-151-SCFI-2016 (e.firma SAT en RAM Sandbox)",
+    status: "No Repudio Local (Sin Sustituir PSC)",
+    detail: "Las llaves .key y .cer de la e.firma del SAT se procesan exclusivamente en la memoria RAM volátil del navegador local (jamás se transmiten ni almacenan en servidores) para generar huellas SHA-256 y sellado XML-DSig. VitalScribe AI® no opera ni sustituye a un Prestador de Servicios de Certificación (PSC) acreditado ante la Secretaría de Economía."
+  },
+  {
+    norm: "NOM-006-SSA3-2011, NOM-017-SSA2-2012 & NOM-220-SSA1-2016",
+    status: "Módulos Específicos Activos",
+    detail: "Triple registro secuencial anestésico con Aldrete (NOM-006), reporte semanal SUIVE-1 excluyendo registros de prueba is_test (NOM-017) y farmacovigilancia determinista de 43 pares CYP450/P-gp/ARV + CTCAE v6.0 MedDRA-clean (NOM-220)."
+  }
+];
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<script type="application/ld+json" set:html={JSON.stringify(schemaTrust)} />
+
+<Layout title={title} description={description}>
+  <div class="vs-trust-root bg-[#FAFBFC] text-[#0F172A] antialiased selection:bg-[#0D4F4F] selection:text-white min-h-screen">
+
+    <!-- HEADER EDITORIAL COMPACTO -->
+    <header id="vs-header" class="sticky top-0 z-40 h-[72px] bg-[#FAFBFC]/95 backdrop-blur-md border-b border-slate-200/80 print:hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+        <a href="/vitalscribe/" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4F4F] rounded-xl">
+          <img
+            src="/pwa-512x512.png"
+            alt="Logotipo VitalScribe AI®"
+            width="38"
+            height="38"
+            class="w-9 h-9 rounded-xl border border-slate-200 bg-white p-0.5 object-contain"
+            onerror="this.onerror=null; this.src='/apple-touch-icon.png';"
+          />
+          <div class="flex flex-col">
+            <span class="text-lg font-extrabold tracking-tight text-[#0F172A] leading-none vs-heading">
+              VitalScribe<span class="text-[#0D4F4F] ml-0.5">AI®</span>
+            </span>
+            <span class="text-[9px] text-[#475569] tracking-widest font-mono uppercase mt-1">Centro de Confianza · v15.4</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2.5">
+          <a
+            href="/vitalscribe/"
+            class="inline-flex items-center px-3.5 py-2 rounded-lg bg-white hover:bg-[#F1F5F4] text-[#475569] hover:text-[#0F172A] border border-slate-200 text-xs font-semibold transition-colors"
+          >
+            &larr; Volver a VitalScribe
+          </a>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0D4F4F] hover:bg-[#093A3A] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+          >
+            Imprimir / Guardar PDF
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- PORTADA / ENCABEZADO DE FICHA -->
+    <section class="bg-[#0B1F24] text-white py-12 sm:py-16 border-b border-white/10 print:bg-white print:text-[#0F172A] print:py-6 print:border-slate-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#2DD4BF]/30 text-[#2DD4BF] font-mono text-[11px] font-semibold uppercase tracking-wider print:bg-slate-100 print:text-[#0D4F4F] print:border-slate-300">
+            Ficha Pública de Confianza, Privacidad y Cumplimiento Regulatorio
+          </span>
+          <span class="font-mono text-xs text-slate-300 print:text-slate-600">
+            Vigencia: {LAST_UPDATED}
+          </span>
+        </div>
+
+        <h1 class="vs-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight max-w-4xl">
+          Transparencia técnica, protección de datos y encuadre sanitario en México.
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed print:text-slate-700">
+          Documento público de consulta rápida para médicos especialistas, clínicas privadas, pacientes, aseguradoras y comités de cumplimiento. Expone con exactitud qué hace y qué no hace <strong>VitalScribe AI® v15.4</strong>, quién opera la plataforma, dónde se procesan los datos y cuál es su frontera regulatoria vigente en México.
+        </p>
+
+        <!-- Tarjetas de identidad verificable -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-3">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 print:bg-slate-50 print:border-slate-200">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[#2DD4BF] block print:text-[#0D4F4F]">Operador y Titular</span>
+            <p class="text-sm font-bold mt-1">PixelArte Studio</p>
+            <p class="text-xs text-slate-300 mt-0.5 print:text-slate-600">Guadalajara, Jalisco, México</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 print:bg-slate-50 print:border-slate-200">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[#2DD4BF] block print:text-[#0D4F4F]">Propiedad Intelectual</span>
+            <p class="text-sm font-bold mt-1 font-mono">IMPI Reg. 3083008</p>
+            <p class="text-xs text-slate-300 mt-0.5 font-mono print:text-slate-600">INDAUTOR 03-2026-082011151700-01</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 print:bg-slate-50 print:border-slate-200">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[#2DD4BF] block print:text-[#0D4F4F]">Encuadre Sanitario MX</span>
+            <p class="text-sm font-bold mt-1">No Dispositivo Médico</p>
+            <p class="text-xs text-slate-300 mt-0.5 print:text-slate-600">NOM-241 Num. 22.1 · DOF 22/12/2014</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 print:bg-slate-50 print:border-slate-200">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[#2DD4BF] block print:text-[#0D4F4F]">Contacto Privacidad / ARCO</span>
+            <p class="text-xs font-bold mt-1 font-mono break-all">contacto.pixelarte.studio@gmail.com</p>
+            <p class="text-xs text-slate-300 mt-0.5 print:text-slate-600">Autoridad: SABG (LFPDPPP 2025)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+
+      <!-- BLOQUE 1: IDENTIDAD DE PRODUCTO Y FRONTERA CLÍNICA (QUÉ SÍ / QUÉ NO) -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">01 · Alcance y Frontera Clínica</span>
+          <h2 class="vs-heading text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">Qué es VitalScribe AI® y qué no hace por diseño</h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+          <strong>VitalScribe AI® (v15.4)</strong> es una plataforma mexicana propia desarrollada por <strong>PixelArte Studio</strong> para consultorios privados y médicos especialistas, independiente de productos homónimos o de terceros en el extranjero. Se enfoca exclusivamente en documentación clínica estructurada, apoyo informativo transparente (<em>White-Box</em>) y gestión administrativa segura.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-xl bg-[#F1F5F4] border border-[#0D4F4F]/20 space-y-2.5">
+            <h3 class="vs-heading text-sm font-bold text-[#0D4F4F] uppercase tracking-wide">Lo que SÍ hace VitalScribe AI®</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-[#0F172A]">
+              <li>• Organiza el dictado y la pre-consulta en borradores SOAP editables alineados a NOM-004.</li>
+              <li>• Ejecuta en 0 ms cálculos deterministas abiertos y auditables (43 pares CYP450/P-gp/ARV, CKD-EPI 2021, CDC LMS 0–20 años, Suite Ácido-Base ADA 2026 y 9 Hubs).</li>
+              <li>• Mantiene revisión, edición y firma humana obligatoria (<em>Human-in-the-Loop</em>) antes de cerrar cualquier documento.</li>
+              <li>• Exporta íntegramente los expedientes en Respaldo .ZIP, PDF, HL7 FHIR R5 / mCODE CC0 y HL7 CDA R2 sin retención.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+            <h3 class="vs-heading text-sm font-bold text-[#B45309] uppercase tracking-wide">Lo que NO hace ni sustituye</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-[#0F172A]">
+              <li>• <strong>No emite diagnósticos autónomos</strong> ni sustituye la valoración presencial ni la cédula del médico tratante.</li>
+              <li>• <strong>No calcula dosis de quimioterapia citotóxica IV</strong> ni la fórmula de Calvert AUC (exclusión arquitectónica permanente).</li>
+              <li>• <strong>No realiza análisis radiológico automatizado</strong> sobre píxeles DICOM (visor pasivo de referencia).</li>
+              <li>• <strong>No sustituye</strong> a un Prestador de Servicios de Certificación (PSC) NOM-151 ni ostenta un certificado DGIS aún no emitido.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOQUE 2: MATRIZ REGULATORIA VERIFICABLE (MÉXICO 2026) -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">02 · Marco Normativo México 2026</span>
+          <h2 class="vs-heading text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">Matriz de alineación sanitaria, legal y documental</h2>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs sm:text-sm text-[#475569]">
+            <thead class="bg-[#F1F5F4] text-[#0F172A] font-mono uppercase text-[11px] border-b border-slate-200">
+              <tr>
+                <th class="p-3.5 sm:p-4 w-[28%]">Norma / Marco Aplicable</th>
+                <th class="p-3.5 sm:p-4 w-[20%]">Estatus Declarado</th>
+                <th class="p-3.5 sm:p-4">Implementación Técnica y Alcance Honesto</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              {normativeMatrix.map((row) => (
+                <tr>
+                  <td class="p-3.5 sm:p-4 font-bold text-[#0F172A] align-top">{row.norm}</td>
+                  <td class="p-3.5 sm:p-4 align-top">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-[#F1F5F4] text-[#0D4F4F] border border-[#0D4F4F]/20 font-mono text-[10px] font-semibold">
+                      {row.status}
+                    </span>
+                  </td>
+                  <td class="p-3.5 sm:p-4 text-xs leading-relaxed text-[#475569] align-top">{row.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BLOQUE 3: PRIVACIDAD LFPDPPP 2025, ROLES Y SUBENCARGADOS CLOUD -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">03 · Privacidad y Gobernanza de Datos (LFPDPPP 2025 · SABG)</span>
+          <h2 class="vs-heading text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">Roles jurídicos, no-entrenamiento y cadena de subencargados</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[#475569]">
+          <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1.5">
+            <strong class="text-[#0F172A] block font-semibold">Responsable vs. Encargado</strong>
+            <p class="leading-relaxed">PixelArte Studio es <strong>Responsable</strong> de los datos de cuenta y facturación del médico, y actúa exclusivamente como <strong>Encargado</strong> respecto de los expedientes clínicos. El Médico Titular es el único propietario y Responsable frente a sus pacientes.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1.5">
+            <strong class="text-[#0F172A] block font-semibold">Consentimiento Expreso y Art. 26</strong>
+            <p class="leading-relaxed">La aplicación bloquea la captura ambiental y la inferencia IA si el médico no confirma el consentimiento expreso del paciente (Art. 8 LFPDPPP 2025), garantizando supervisión humana en cada paso (Art. 26) y tabla segregada para cuidadores familiares.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1.5">
+            <strong class="text-[#0F172A] block font-semibold">ARCO, Conservación y Salida (30 días)</strong>
+            <p class="leading-relaxed">Derechos ARCO de cuenta atendidos en 20 + 15 días hábiles (Art. 31) bajo la <strong>SABG</strong>. Al cancelar, el médico cuenta con <strong>30 días naturales</strong> sin retención para descargar el Respaldo Clínico .ZIP, HL7 FHIR R5 y CDA R2; la conservación de 5 años (NOM-004 5.4) corresponde al Médico Titular.</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs text-[#475569]">
+            <thead class="bg-[#F1F5F4] text-[#0F172A] font-mono uppercase text-[10px] border-b border-slate-200">
+              <tr>
+                <th class="p-3.5">Subencargado / Proveedor</th>
+                <th class="p-3.5">Ubicación</th>
+                <th class="p-3.5">Función Específica</th>
+                <th class="p-3.5">Controles de Seguridad y Privacidad</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              {subProcessors.map((sp) => (
+                <tr>
+                  <td class="p-3.5 font-bold text-[#0F172A] align-top">{sp.name}</td>
+                  <td class="p-3.5 font-mono text-[11px] align-top">{sp.location}</td>
+                  <td class="p-3.5 align-top">{sp.role}</td>
+                  <td class="p-3.5 leading-relaxed align-top">{sp.safeguards}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BLOQUE 4: SEGURIDAD TÉCNICA E INMUTABILIDAD -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">04 · Arquitectura de Seguridad Zero-Trust</span>
+          <h2 class="vs-heading text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">Controles verificables de infraestructura y bóveda clínica</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs text-[#475569]">
+          <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1">
+            <strong class="text-[#0D4F4F] font-mono block">Cifrado y Hardware FIDO2</strong>
+            <p class="leading-relaxed">AES-256 en reposo, TLS 1.3 en tránsito y Bóveda Biométrica WebAuthn FIDO2 (AES-GCM-256) sin contraseñas almacenadas.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1">
+            <strong class="text-[#0D4F4F] font-mono block">RLS, Anti-IDOR y 7 Cubetas</strong>
+            <p class="leading-relaxed">Políticas PostgreSQL RLS por UID, RPCs blindadas contra IDOR, 7 cubetas privadas (45 MB/médico) y filtro MIME anti-.key/.cer.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1">
+            <strong class="text-[#0D4F4F] font-mono block">e.firma SAT en RAM Volátil</strong>
+            <p class="leading-relaxed">Procesamiento exclusivamente local en el navegador; tus archivos .key y .cer jamás se envían a internet ni se guardan en la nube.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1">
+            <strong class="text-[#0D4F4F] font-mono block">Inmutabilidad ERRCODE 23514</strong>
+            <p class="leading-relaxed">Bloqueo motor en base de datos contra alteración retroactiva de notas cerradas, bitácora de 19 eventos y adendas append-only.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1">
+            <strong class="text-[#0D4F4F] font-mono block">Importación Local en RAM</strong>
+            <p class="leading-relaxed">Ingesta de archivos .xml (HL7 CDA R2) y .json (HL7 FHIR R5) procesada en memoria local con cero fuga de PHI hacia terceros.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1">
+            <strong class="text-[#0D4F4F] font-mono block">Aislamiento Sandbox QA</strong>
+            <p class="leading-relaxed">Segregación estricta de cuentas de prueba (<code>is_test = true</code>) con marcas de agua indelebles y exclusión automática de reportes SUIVE-1.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENLACES DE RESPALDO Y ACCIONES -->
+      <section class="bg-[#0B1F24] text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 print:hidden">
+        <div class="space-y-1.5 max-w-2xl">
+          <h2 class="vs-heading text-lg sm:text-xl font-bold text-white">¿Necesitas respaldo documental para tu clínica, hospital o aseguradora?</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Puedes imprimir esta Ficha Pública en PDF, consultar el Manifiesto Técnico completo v15.4 o escribirnos directamente para resolver cualquier requerimiento de auditoría o derechos ARCO.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="https://vitalscribeai.com/manifiesto.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-[#2DD4BF] hover:bg-teal-300 text-[#0B1F24] font-bold text-xs sm:text-sm transition-colors"
+          >
+            Manifiesto Completo v15.4 ↗
+          </a>
+          <a
+            href={APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-xs sm:text-sm transition-colors"
+          >
+            Ir a vitalscribeai.com ↗
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PIE INSTITUCIONAL -->
+    <footer id="vs-footer" class="bg-[#081519] text-slate-400 border-t border-white/10 py-8 print:bg-white print:text-slate-600 print:border-slate-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-[11px] leading-relaxed space-y-2">
+        <p class="text-slate-200 font-semibold print:text-[#0F172A]">
+          © 2026 VitalScribe AI® • Desarrollado y operado por PixelArte Studio (Guadalajara, Jalisco, México)
+        </p>
+        <p>
+          Marca Registrada ante el IMPI (Reg. No. 3083008) • Registro de Obra INDAUTOR (Reg. No. 03-2026-082011151700-01) • Trazabilidad probatoria conforme a Jurisprudencia SCJN P./J. 233/2026 • Encuadre No Dispositivo Médico (NOM-241-SSA1-2025 Numeral 22.1 / Acuerdo DOF 22/12/2014) • Alineación NOM-004, NOM-006, NOM-017, NOM-024, principios NOM-151, NOM-220, Lineamiento IA DGMOSS 2026, LFPDPPP 2025 (SABG) y LGS Arts. 225–251.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+</Layout>
+
+<style is:global>
+  header:not(#vs-header),
+  nav:not(#vs-nav),
+  .site-header,
+  .global-header,
+  .nav-menu,
+  #header,
+  #navigation,
+  .main-navigation,
+  .agency-navbar,
+  .agency-footer,
+  footer:not(#vs-footer) {
+    display: none !important;
+  }
+
+  .vs-trust-root {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .vs-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+
+  .vs-trust-root .font-mono,
+  .vs-trust-root code {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  @media print {
+    @page {
+      size: letter;
+      margin: 12mm;
+    }
+    body {
+      background: #ffffff !important;
+      color: #0F172A !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    section, tr {
+      break-inside: avoid;
+    }
+  }
+</style>
