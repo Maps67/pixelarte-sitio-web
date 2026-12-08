@@ -1,133 +1,129 @@
 ---
+// src/pages/terminos.astro
+// PROTOCOLO VITALSCRIBE v15.4 — TÉRMINOS Y CONDICIONES DE USO DE VITALSCRIBE AI® (MÉXICO 2026)
 import Layout from '../layouts/Layout.astro';
 
-const title = "Términos y Condiciones de Uso | VitalScribe AI";
-const lastUpdate = "20 de Diciembre de 2024";
+const title = "Términos y Condiciones de Uso | VitalScribe AI® v15.4";
+const description = "Términos legales, encuadre No Dispositivo Médico (NOM-241 Num. 22.1), responsabilidad médica Human-in-the-Loop, privacidad LFPDPPP 2025 (SABG) y soberanía de datos de VitalScribe AI®.";
+const lastUpdate = "Diciembre 2026 · v15.4";
 ---
 
-<Layout title={title}>
-  <main class="bg-white min-h-screen pt-24 pb-20">
+<Layout title={title} description={description}>
+  <main class="bg-white min-h-screen pt-20 pb-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center mb-12 border-b border-slate-200 pb-8">
-        <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Términos y Condiciones de Uso</h1>
-        <p class="text-slate-500">
-          Última actualización: <span class="font-medium text-slate-900">{lastUpdate}</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-mono font-bold uppercase tracking-wider mb-3">
+          VitalScribe AI® · Compliance &amp; Trust v15.4
+        </span>
+        <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Términos y Condiciones de Uso (SaaS)</h1>
+        <p class="text-slate-500 text-sm">
+          Última actualización: <span class="font-semibold text-slate-900">{lastUpdate}</span> · IMPI Reg. 3083008 · INDAUTOR Reg. 03-2026-082011151700-01
         </p>
       </div>
 
-      <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-8">
+      <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-8 text-sm sm:text-base">
         
         <p class="font-medium text-lg text-slate-900">
-          Bienvenido a VitalScribe AI.
+          Bienvenido a <strong>VitalScribe AI®</strong>.
         </p>
 
         <p>
-          Estos Términos y Condiciones ("Términos") regulan el acceso y uso de la plataforma de software como servicio (SaaS) <strong>VitalScribe AI</strong> ("el Servicio"), propiedad y operada por <strong>Pixelarte Studio</strong> ("el Proveedor", "Nosotros"), con domicilio en Jalisco, México.
-        </p>
-
-        <p>
-          Al registrarse, acceder o utilizar nuestros Servicios, usted ("el Usuario", "el Profesional de la Salud") acepta estar legalmente vinculado por estos Términos. Si no está de acuerdo, no debe utilizar el Servicio.
+          Estos Términos y Condiciones ("Términos") regulan el acceso y uso de la plataforma de software como servicio (SaaS) <strong>VitalScribe AI®</strong> ("el Servicio"), obra primigenia propiedad de y operada por <strong>PixelArte Studio</strong> ("el Proveedor"), con domicilio operativo en <strong>Guadalajara, Jalisco, México</strong>. Al registrarse o utilizar el Servicio, usted ("el Médico Usuario", profesional de la salud con cédula vigente en México) acepta quedar legalmente vinculado por estos Términos.
         </p>
 
         <section>
           <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-            <span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-sm">1</span> Definición del Servicio
+            <span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded text-sm">1</span> Naturaleza y Alcance del Servicio
           </h2>
           <p>
-            VitalScribe AI es una herramienta de asistencia tecnológica basada en Inteligencia Artificial (IA) diseñada para escuchar, transcribir y estructurar conversaciones clínicas en formatos médicos estándar (como notas SOAP).
+            <strong>VitalScribe AI® v15.4</strong> es una plataforma de gestión documental clínica, visualización pasiva y apoyo informativo transparente (<em>White-Box</em>) diseñada para médicos especialistas en México. Asiste en la organización de borradores SOAP alineados a la <strong>NOM-004-SSA3-2012</strong>, integra 9 Hubs deterministas en 0 ms (43 pares CYP450/P-gp/ARV, CKD-EPI 2021, Suite Ácido-Base ADA 2026, segregación COFEPRIS Fracción I/II y reforma Tramadol 2026), despacho AcroForm para aseguradoras e interoperabilidad bidireccional HL7 FHIR R5 / CDA R2.
           </p>
         </section>
 
-        <section class="bg-red-50 p-6 rounded-xl border border-red-100">
-          <h2 class="text-xl font-bold text-red-800 mb-3 flex items-center gap-2">
-            <span class="bg-red-200 text-red-800 px-2 py-1 rounded text-sm">2</span> Descargo de Responsabilidad Médica
+        <section class="bg-red-50 p-6 rounded-xl border border-red-200">
+          <h2 class="text-xl font-bold text-red-900 mb-3 flex items-center gap-2">
+            <span class="bg-red-200 text-red-900 px-2.5 py-0.5 rounded text-sm">2</span> Encuadre No Dispositivo Médico y Soberanía Clínica
           </h2>
-          <ul class="list-disc pl-5 space-y-2 text-red-900/80">
+          <ul class="list-disc pl-5 space-y-2.5 text-red-950/90 text-sm">
             <li>
-              <strong>Herramienta de Asistencia, No de Decisión:</strong> El Usuario reconoce y acepta que VitalScribe AI es una herramienta de apoyo administrativo y de documentación. <strong>NO es un dispositivo médico, no ofrece diagnósticos, ni sustituye el juicio clínico profesional.</strong>
+              <strong>Exclusión como Dispositivo Médico (NOM-241 Num. 22.1):</strong> El Usuario reconoce que VitalScribe AI® <strong>no constituye un dispositivo médico</strong> conforme al <strong>numeral 22.1 de la NOM-241-SSA1-2025 y el Acuerdo DOF 22/12/2014</strong> (adoptando controles voluntarios de calidad computacional 10.15 y 11.16.2.1; alineado al <strong>Lineamiento IA DGMOSS 2026</strong> y tomando como referente internacional el Criterio 4 de la Guía Final FDA CDSS de enero 2026 y MDDS 21 CFR 892.2050). Queda expresamente excluido el diagnóstico autónomo, el cálculo de quimioterapia citotóxica intravenosa y la fórmula de Calvert AUC.
             </li>
             <li>
-              <strong>Responsabilidad de Validación:</strong> La IA puede cometer errores de interpretación o inexactitudes. <strong>Es responsabilidad exclusiva e intransferible del Usuario revisar, corregir, editar y validar</strong> la exactitud de cualquier texto, receta o documento generado por el Servicio antes de incorporarlo a un expediente clínico real o entregarlo a un paciente.
+              <strong>Supervisión Humana Obligatoria (Human-in-the-Loop / Art. 26 LFPDPPP 2025):</strong> La IA elabora borradores preliminares y referencias informativas no vinculantes que pueden contener imprecisiones. <strong>Es obligación exclusiva e indelegable del Médico Usuario leer, corregir, validar y firmar</strong> toda nota, receta o informe de aseguradora antes de guardarlo o entregarlo.
             </li>
             <li>
-              <strong>Liberación de Responsabilidad:</strong> Pixelarte Studio no se hace responsable por daños, negligencias médicas, errores en prescripciones o diagnósticos derivados del uso de la información generada por la plataforma sin la debida supervisión humana.
+              <strong>Honestidad sobre NOM-024 (DGIS) y NOM-151:</strong> La arquitectura está alineada técnicamente a NOM-004, NOM-024 (preparada para Evaluación de la Conformidad DGIS) y principios de integridad NOM-151-SCFI-2016 con procesamiento local en RAM de e.firma SAT; el Servicio no ostenta un certificado DGIS previamente expedido ni sustituye a un Prestador de Servicios de Certificación (PSC) acreditado ante la Secretaría de Economía.
             </li>
           </ul>
         </section>
 
         <section>
           <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-            <span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-sm">3</span> Privacidad y Seguridad de Datos
+            <span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded text-sm">3</span> Privacidad, Seguridad Zero-Trust y No Entrenamiento (LFPDPPP 2025)
           </h2>
-          <ul class="list-disc pl-5 space-y-2">
+          <ul class="list-disc pl-5 space-y-2 text-sm">
             <li>
-              <strong>Infraestructura Segura:</strong> El Servicio opera sobre la infraestructura de <strong>Google Cloud Vertex AI</strong>, utilizando encriptación de grado bancario (AES-256) tanto en tránsito como en reposo.
+              <strong>Infraestructura Cifrada y Aislamiento:</strong> Opera sobre infraestructura cloud de grado empresarial en Estados Unidos (<strong>Supabase / Amazon Web Services</strong> con cifrado AES-256 en reposo, TLS 1.3 en tránsito, políticas RLS por UID, RPCs anti-IDOR y 7 cubetas privadas; y <strong>Google AI Studio / Vertex AI</strong> a Temperatura 0.0) con acceso biométrico FIDO2 Passkeys.
             </li>
             <li>
-              <strong>Política "Zero-Training":</strong> Garantizamos que los datos de audio y texto de sus pacientes <strong>NO son utilizados para entrenar modelos de inteligencia artificial públicos</strong>. Su información permanece privada y aislada.
+              <strong>Política Zero-Training:</strong> Los dictados, documentos y notas clínicas <strong>jamás</strong> se utilizan para entrenar modelos públicos de IA ni se almacena audio crudo en reposo.
             </li>
             <li>
-              <strong>Cumplimiento Normativo:</strong> El Usuario declara que cuenta con el consentimiento de sus pacientes para el uso de herramientas de procesamiento de datos, en cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y normativas locales aplicables.
+              <strong>Consentimiento y Derechos ARCO (SABG):</strong> El Médico Usuario es el Responsable frente a sus pacientes y debe recabar consentimiento expreso para datos sensibles de salud y genéticos (Arts. 2 Fracc. VI y 8 LFPDPPP 2025). Respecto a su cuenta, el Médico Usuario ejerce derechos ARCO vía <strong>contacto@pixelartestudio.art</strong> (plazo legal 20 + 15 días hábiles, Art. 31, bajo supervisión de la <strong>SABG</strong>).
             </li>
           </ul>
         </section>
 
         <section>
           <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-            <span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-sm">4</span> Propiedad de los Datos
+            <span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded text-sm">4</span> Propiedad, Conservación de 5 Años (NOM-004) y Portabilidad
           </h2>
-          <p>
-            <strong>4.1 Datos del Paciente:</strong> El Usuario conserva todos los derechos, títulos e intereses sobre los datos de los pacientes que cargue o genere en el Servicio. VitalScribe AI actúa únicamente como "Encargado" del tratamiento de datos.
+          <p class="text-sm">
+            <strong>4.1 Propiedad de los Expedientes:</strong> El Médico Usuario conserva la titularidad exclusiva sobre los expedientes de sus pacientes. Conforme al numeral 5.4 de la <strong>NOM-004-SSA3-2012</strong>, la obligación legal de conservar los expedientes clínicos por un mínimo de <strong>5 años</strong> corresponde al Médico Titular.
           </p>
-          <p class="mt-2">
-            <strong>4.2 Portabilidad:</strong> En caso de terminar la suscripción, el Usuario tiene derecho a exportar su información. Pixelarte Studio se compromete a eliminar los datos de sus servidores tras un periodo de gracia de 30 días posteriores a la cancelación definitiva.
+          <p class="mt-2 text-sm">
+            <strong>4.2 Portabilidad y Ventana de Salida (30 Días Naturales):</strong> En caso de cancelación o término de evaluación, el Usuario dispone de <strong>30 días naturales</strong> sin cobros de retención para descargar íntegramente sus expedientes mediante <strong>Respaldo Clínico Completo (.ZIP)</strong>, PDF, HL7 FHIR R5 / mCODE CC0 y HL7 CDA R2 antes de su depuración definitiva.
           </p>
         </section>
 
         <section>
           <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-            <span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-sm">5</span> Suscripciones y Pagos
+            <span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded text-sm">5</span> Evaluación, Suscripciones, Uso Justo y Facturación CFDI
           </h2>
-          <ul class="list-disc pl-5 space-y-2">
-            <li>
-              <strong>Periodo de Prueba:</strong> Se ofrece un periodo de prueba gratuito de 15 días. Al finalizar, el Usuario deberá contratar un plan de pago para continuar usando el Servicio.
-            </li>
-            <li>
-              <strong>Cancelación:</strong> El Usuario puede cancelar su suscripción en cualquier momento desde su panel de control. El servicio permanecerá activo hasta el final del ciclo de facturación pagado. No se realizan reembolsos por periodos parciales no utilizados.
-            </li>
+          <ul class="list-disc pl-5 space-y-2 text-sm">
+            <li><strong>Evaluación de 15 Días:</strong> Se ofrece un periodo inicial de 15 días sin tarjeta de crédito. Las cuentas en evaluación operan sin SLA de recuperación instantánea al segundo (PITR).</li>
+            <li><strong>Cuotas de Uso Justo:</strong> La suscripción profesional contempla cuota mensual de uso justo de 5,000,000 tokens de IA y 45 MB de almacenamiento privado (ampliables según plan), con precios en MXN y emisión de factura electrónica CFDI.</li>
+            <li><strong>Cancelación:</strong> Sin plazos forzosos; el servicio permanece activo hasta concluir el ciclo pagado sin reembolsos por periodos parciales ya devengados.</li>
           </ul>
         </section>
 
         <section>
           <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-            <span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-sm">6</span> Uso Prohibido
+            <span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded text-sm">6</span> Propiedad Intelectual y Uso Prohibido
           </h2>
-          <p>Queda estrictamente prohibido:</p>
-          <ul class="list-disc pl-5 space-y-1 mt-2">
-            <li>Compartir sus credenciales de acceso con terceros (una cuenta = un médico).</li>
-            <li>Utilizar el Servicio para fines ilícitos o fraudulentos.</li>
-            <li>Intentar realizar ingeniería inversa, copiar o vulnerar la seguridad de la plataforma.</li>
-          </ul>
+          <p class="text-sm">
+            La marca <strong>VitalScribe AI®</strong> (IMPI Reg. 3083008), código fuente, interfaces y motores deterministas (INDAUTOR Reg. 03-2026-082011151700-01) son propiedad exclusiva de PixelArte Studio. Queda prohibido compartir credenciales entre terceros (una cuenta por médico acreditado), realizar ingeniería inversa, descompilación o utilizar el Servicio para fines ilícitos.
+          </p>
         </section>
 
         <section>
           <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-            <span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-sm">7</span> Jurisdicción
+            <span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded text-sm">7</span> Jurisdicción y Enlaces de Cumplimiento
           </h2>
-          <p>
-            Estos Términos se rigen por las leyes vigentes en los Estados Unidos Mexicanos. Para cualquier controversia, las partes se someten a la jurisdicción de los tribunales competentes en la ciudad de <strong>Guadalajara, Jalisco</strong>, renunciando a cualquier otro fuero que pudiera corresponderles.
+          <p class="text-sm">
+            Estos Términos se rigen por las leyes vigentes en los Estados Unidos Mexicanos, sometiéndose las partes a los tribunales competentes de <strong>Guadalajara, Jalisco</strong>. Para detalle adicional de controles y subencargados, consulte nuestra <a href="/vitalscribe/confianza/" class="text-teal-700 font-bold underline">Ficha Pública de Confianza y Cumplimiento</a> y el <a href="/aviso-de-privacidad/" class="text-teal-700 font-bold underline">Aviso de Privacidad</a>.
           </p>
         </section>
 
       </div>
 
-      <div class="mt-16 pt-8 border-t border-slate-200 text-center">
-        <a href="/" class="inline-flex items-center text-teal-600 hover:text-teal-700 font-bold transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
-          </svg>
-          Volver al Inicio
+      <div class="mt-14 pt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <a href="/vitalscribe/" class="inline-flex items-center text-teal-700 hover:text-teal-800 font-bold text-sm transition-colors">
+          &larr; Volver a VitalScribe AI®
+        </a>
+        <a href="/vitalscribe/confianza/" class="inline-flex items-center text-slate-600 hover:text-teal-700 font-semibold text-sm transition-colors">
+          Ver Ficha Pública de Confianza &rarr;
         </a>
       </div>
 

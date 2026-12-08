@@ -1,79 +1,99 @@
 ---
 // src/pages/aplicar.astro
-// VERSIÓN FORMSpree con AJAX (Definitiva y Gratuita)
+// PROTOCOLO VITALSCRIBE v15.4 — SOLICITUD DE SESIÓN ESTRATÉGICA / EVALUACIÓN CLÍNICA (FORMSPREE AJAX)
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout 
-  title="Aplicar para Sesión Estratégica | Pixelarte Studio"
-  description="Complete esta aplicación para ser considerado para una sesión estratégica confidencial con nuestro fundador."
+  title="Solicitar Sesión Estratégica o Evaluación Clínica | PixelArte Studio"
+  description="Solicita una sesión estratégica confidencial o activa 15 días de evaluación sin tarjeta de VitalScribe AI® v15.4 para tu consultorio privado en México."
 >
   
   <section class="bg-claro py-16 md:py-24">
     <div class="container max-w-3xl mx-auto px-4 text-center">
 
-      <h1 class="text-4xl md:text-5xl font-playfair font-bold text-oscuro mb-4">
-        Aplicación para Sesión Estratégica
+      <span class="apply-pill">ATENCIÓN DIRECTA EN MÉXICO · VITALSCRIBE AI® v15.4</span>
+
+      <h1 class="text-4xl md:text-5xl font-playfair font-bold text-oscuro mt-4 mb-4">
+        Solicitud de Sesión Estratégica y Evaluación
       </h1>
 
-      <p class="text-lg text-secundario max-w-2xl mx-auto mb-10">
-        Basado en su interés en nuestro "Cuadro de Mando", entendemos que se toma en serio el crecimiento de su clínica.
-        <br/><br/>
-        Cada mes, nuestro fundador, Marco A. Portillo, revisa personalmente un <strong>número limitado</strong> de cuadros de mando para proporcionar un análisis estratégico confidencial.
-        <br/><br/>
-        Si desea que su práctica sea <strong>considerada</strong> para una de estas sesiones, por favor, complete la siguiente breve aplicación.
+      <p class="text-lg text-secundario max-w-2xl mx-auto mb-10 leading-relaxed">
+        Ya sea que busques evaluar <strong>VitalScribe AI® v15.4</strong> durante 15 días sin tarjeta o estructurar la presencia digital de tu consultorio, nuestro fundador, Marco A. Portillo, revisa personalmente cada solicitud para ofrecer una orientación honesta y confidencial.
       </p>
 
       <form 
         id="aplicacion-form"
         action="https://formspree.io/f/xanprqnv" 
         method="POST" 
-        class="text-left"
+        class="text-left apply-card"
       >
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div>
-            <label for="nombre" class="form-label">Nombre Completo</label>
-            <input type="text" id="nombre" name="nombre" class="form-input" required />
+            <label for="nombre" class="form-label">Nombre Completo *</label>
+            <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Dr(a). Nombre Apellido" required />
           </div>
           <div>
-            <label for="email" class="form-label">Email Profesional</label>
-            <input type="email" id="email" name="email" class="form-input" required />
+            <label for="email" class="form-label">Correo Electrónico Profesional *</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="doctor@consultorio.mx" required />
           </div>
         </div>
-        <div class="mb-6">
-          <label for="website" class="form-label">Sitio Web de la Clínica</label>
-          <input type="url" id="website" name="website" class="form-input" placeholder="https://..." required />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="especialidad" class="form-label">Especialidad Médica *</label>
+            <input type="text" id="especialidad" name="especialidad" class="form-input" placeholder="Ej: Cirugía General, Cardiología, Pediatría..." required />
+          </div>
+          <div>
+            <label for="whatsapp" class="form-label">WhatsApp / Teléfono (Opcional)</label>
+            <input type="tel" id="whatsapp" name="whatsapp" class="form-input" placeholder="+52 33 ..." />
+          </div>
         </div>
-        <div class="mb-6">
-          <label for="reto" class="form-label">¿Cuál es su principal reto de crecimiento actual?</label>
-          <textarea id="reto" name="reto" rows="4" class="form-input" placeholder="Ej: 'No recibimos suficientes pacientes calificados', 'Mi competencia aparece más en Google', etc."></textarea>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="objetivo" class="form-label">¿Qué deseas evaluar principalmente? *</label>
+            <select id="objetivo" name="objetivo" class="form-input" required>
+              <option value="" disabled selected>Seleccione una opción...</option>
+              <option value="evaluacion-vitalscribe">Evaluación 15 días de VitalScribe AI® v15.4</option>
+              <option value="cohorte-fundadores">Ingreso a Cohorte de Médicos Fundadores</option>
+              <option value="ecosistema-web-clinico">VitalScribe AI® + Presencia Web Médica</option>
+              <option value="revision-institucional">Revisión técnica para clínica u hospital</option>
+            </select>
+          </div>
+          <div>
+            <label for="website" class="form-label">Sitio Web o Perfil Médico (Opcional)</label>
+            <input type="url" id="website" name="website" class="form-input" placeholder="https://..." />
+          </div>
         </div>
 
         <div class="mb-6">
-          <label for="presupuesto" class="form-label">¿Qué presupuesto mensual tiene asignado para marketing? (MXN)</label>
-          <select id="presupuesto" name="presupuesto" class="form-input" required>
-            <option value="" disabled selected>Seleccione un rango...</option>
-            <option value="menos-de-10000">Menos de $10,000 MXN</option>
-            <option value="10000-25000">$10,000 - $25,000 MXN</option>
-            <option value="25000-50000">$25,000 - $50,000 MXN</option>
-            <option value="50000-mas">$50,000 MXN o más</option>
-          </select>
+          <label for="reto" class="form-label">¿Cuál es tu principal prioridad actual en consultorio?</label>
+          <textarea id="reto" name="reto" rows="4" class="form-input" placeholder="Ej: Reducir el tiempo de redacción de notas SOAP, agilizar formatos de aseguradoras (GNP/AXA/MetLife/SMNYL), ordenar el seguimiento longitudinal o migrar expedientes previos."></textarea>
         </div>
-        <div class="text-center mt-10">
+
+        <div class="privacy-consent-box mb-6">
+          <label class="privacy-check-label">
+            <input type="checkbox" id="consentimiento-privacidad" name="consentimiento_privacidad" value="aceptado" required />
+            <span>
+              He leído y acepto el <a href="/aviso-de-privacidad/" target="_blank" rel="noopener noreferrer">Aviso de Privacidad (LFPDPPP 2025)</a>. Confirmo que no estoy incluyendo datos personales sensibles de pacientes (PHI) en este formulario.
+            </span>
+          </label>
+        </div>
+
+        <div class="text-center mt-8">
           <button type="submit" class="btn-primary">
-            Enviar Aplicación
+            Enviar Solicitud
           </button>
         </div>
       </form>
 
-      <div id="form-status" class="mt-10" style="display: none;"> 
-          {/* */}
-      </div>
+      <div id="form-status" class="mt-10" style="display: none;"></div>
 
     </div>
   </section>
 </Layout>
 
-<script>
+<script is:inline>
   const form = document.getElementById('aplicacion-form');
   const statusDiv = document.getElementById('form-status');
 
@@ -82,7 +102,7 @@ import Layout from '../layouts/Layout.astro';
     const formData = new FormData(event.target);
     
     statusDiv.style.display = 'block';
-    statusDiv.innerHTML = '<p class="text-lg text-secundario">Enviando aplicación...</p>';
+    statusDiv.innerHTML = '<p class="text-lg text-secundario">Enviando solicitud...</p>';
     statusDiv.classList.remove('success', 'error'); 
 
     try {
@@ -97,18 +117,15 @@ import Layout from '../layouts/Layout.astro';
       if (response.ok) {
         statusDiv.innerHTML = `
           <div class="success-message">
-            <h2 class="text-2xl font-playfair font-bold text-oscuro mb-4">¡Aplicación Recibida!</h2>
+            <h2 class="text-2xl font-playfair font-bold text-oscuro mb-4">¡Solicitud Recibida!</h2>
             <p class="text-lg text-secundario mb-6">
-              Nuestro equipo revisará sus respuestas. Si determinamos que existe potencial, <strong>nos pondremos en contacto</strong> en 24-48 horas hábiles.
+              Revisaremos personalmente tu solicitud y nos pondremos en contacto en un plazo de <strong>24 a 48 horas hábiles</strong> para coordinar tu demostración o habilitar tu evaluación de 15 días.
             </p>
-            <a 
-              href="https://www.linkedin.com/in/marcoportillo-pixelarte/" 
-              class="btn-primary" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              Conectar con Marco A. Portillo en LinkedIn
-            </a>
+            <div class="success-links">
+              <a href="/vitalscribe/confianza/" class="btn-primary">
+                Consultar Ficha Pública de Confianza
+              </a>
+            </div>
           </div>
         `;
         statusDiv.classList.add('success'); 
@@ -116,31 +133,76 @@ import Layout from '../layouts/Layout.astro';
         form.style.display = 'none'; 
       } else {
         response.json().then(data => {
-          let errorMessage = "Oops! Hubo un problema al enviar tu aplicación.";
+          let errorMessage = "Hubo un problema al enviar tu solicitud.";
           if (data.errors) {
             errorMessage += `<br/> ${data.errors.map(error => error.message).join('<br/>')}`;
           }
           statusDiv.innerHTML = `<p class="error-message">${errorMessage}</p>`;
           statusDiv.classList.add('error'); 
-        })
+        });
       }
     } catch (error) {
-      statusDiv.innerHTML = '<p class="error-message">Oops! Hubo un problema de conexión. Por favor, inténtalo de nuevo.</p>';
+      statusDiv.innerHTML = '<p class="error-message">Hubo un problema de conexión. Por favor, inténtalo de nuevo.</p>';
       statusDiv.classList.add('error'); 
     }
   }
 
-  form.addEventListener("submit", handleSubmit);
+  if (form) {
+    form.addEventListener("submit", handleSubmit);
+  }
 </script>
+
 <style>
-  .success-message {
-    border: 2px solid #22c55e; /* Verde */
-    background-color: #f0fdf4;
+  .apply-pill {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background-color: rgba(13, 79, 79, 0.1);
+    color: #0d4f4f;
+    border: 1px solid rgba(13, 79, 79, 0.25);
+  }
+  .apply-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
     padding: 2rem;
-    border-radius: 0.5rem;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  }
+  .privacy-consent-box {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.65rem;
+    padding: 0.9rem 1rem;
+  }
+  .privacy-check-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.85rem;
+    color: var(--color-texto-secundario);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .privacy-check-label input {
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+  .privacy-check-label a {
+    color: #0d4f4f;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .success-message {
+    border: 2px solid #0d9488;
+    background-color: #f0fdfa;
+    padding: 2rem;
+    border-radius: 0.75rem;
   }
   .error-message {
-    color: #dc2626; /* Rojo */
+    color: #dc2626;
     font-weight: bold;
     border: 2px solid #dc2626;
     background-color: #fef2f2;
