@@ -22,13 +22,14 @@ const schemaOrg = {
       "@type": "Organization",
       "@id": "https://vitalscribeai.com/#organization",
       "name": "VitalScribe AI®",
-      "legalName": "PixelArte Studio — VitalScribe AI",
+      "legalName": "Marco A. Portillo — PixelArte Studio (VitalScribe AI)",
       "url": "https://vitalscribeai.com/",
       "logo": "https://vitalscribeai.com/pwa-512x512.png",
-      "email": "contacto.pixelarte.studio@gmail.com",
+      "email": "contacto@pixelartestudio.art",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Guadalajara",
+        "streetAddress": "Vallecitos 3",
+        "addressLocality": "Tlajomulco de Zúñiga",
         "addressRegion": "Jalisco",
         "addressCountry": "MX"
       }
@@ -40,7 +41,7 @@ const schemaOrg = {
       "applicationCategory": "HealthApplication",
       "operatingSystem": "Web, Windows, macOS, iOS, Android",
       "inLanguage": "es-MX",
-      "description": "Asistente clínico-documental con inteligencia artificial y apoyo informativo transparente (No Dispositivo Médico — NOM-241-SSA1-2025 Numeral 22.1 y Acuerdo DOF 22/12/2014) diseñado para médicos especialistas en práctica privada en México.",
+      "description": "Asistente clínico-documental con inteligencia artificial y apoyo informativo transparente (No Dispositivo Médico por intención de uso — FEUM Ed. 5.0 Regla 16 y NOM-241-SSA1-2025 Numeral 22.1; ref. complementaria Acuerdo DOF 22/12/2014) diseñado para médicos especialistas en práctica privada en México.",
       "publisher": { "@id": "https://vitalscribeai.com/#organization" },
       "offers": [
         {
@@ -157,8 +158,8 @@ const specialties = [
     cie: "N18.3 · E11.2",
     subjective: "Masculino de 59 años con enfermedad renal crónica G3bA2 de etiología diabética. Niega prurito urémico, náusea, sobrecarga hídrica o uso reciente de AINEs.",
     objective: "TA 126/78 mmHg. Cr 1.82 mg/dL, Cistatina C 1.54 mg/L, TFGe CKD-EPI Cr-CysC 41 mL/min/1.73m², RAC 145 mg/g, K+ 4.7 mEq/L, Hb 12.4 g/dL.",
-    plan: "Seguimiento bajo metas PRONAM 2025, cálculo Tangri KFRE a 2/5 años, bloqueo de fármacos nefrotóxicos y ajuste automático por TFGe.",
-    tools: ["CKD-EPI Cr / CysC (0 ms)", "PRONAM 2025 y Tangri KFRE", "Anemia Renal 2026 y Tiselius", "Ajuste posológico renal automático"]
+    plan: "Seguimiento bajo metas PRONAM 2025, referencia Tangri KFRE a 2/5 años, señalización informativa de fármacos nefrotóxicos y referencia determinista de TFGe para verificación posológica por el especialista.",
+    tools: ["CKD-EPI Cr / CysC (0 ms)", "PRONAM 2025 y Tangri KFRE", "Anemia Renal 2026 y Tiselius", "Referencia posológica por TFGe"]
   },
   {
     id: "ginecologia",
@@ -182,7 +183,7 @@ const specialties = [
     subjective: "Lactante masculino de 18 meses acompañado por madre. Esquema de vacunación acorde a edad; alimentación complementaria adecuada, leve rinorrea hialina de 48 h.",
     objective: "Peso 11.2 kg (P52, Z +0.06), Talla 82.0 cm (P54, Z +0.11), PC 47.4 cm (P48). Orofaringe sin exudado, campos pulmonares bien ventilados.",
     plan: "Aseo nasal con solución salina y vigilancia de signos de alarma. Dosis antipirética calculada estrictamente por peso (mg/kg/dosis).",
-    tools: ["Tablas oficiales CDC LMS (0–20 años)", "4 Curvas SVG (hasta 40 visitas)", "Verificación de dosis mg/kg/día", "Bloqueo sin peso actualizado"]
+    tools: ["Tablas oficiales CDC LMS (0–20 años)", "4 Curvas SVG (hasta 40 visitas)", "Referencia de dosis mg/kg/día", "Aviso informativo si falta peso"]
   },
   {
     id: "cirugia-general",
@@ -229,7 +230,7 @@ const specialties = [
     cie: "E11.65 · E03.9",
     subjective: "Femenino de 52 años con diabetes tipo 2 e hipotiroidismo primario. Reporta glucemias capilares en ayuno 105–122 mg/dL; adecuada adherencia a levotiroxina en ayuno.",
     objective: "IMC 28.1, TA 122/74 mmHg. HbA1c 6.9% (previa 7.8%), TSH 2.4 mUI/L, T4 libre 1.2 ng/dL, TFGe 78 mL/min. Sensibilidad podal conservada.",
-    plan: "Mantener esquema combinado y metas conforme a NOM-015-SSA2-2010; bloqueo automático de muestras médicas sin principio activo ni miligramos.",
+    plan: "Mantener esquema combinado y metas conforme a NOM-015-SSA2-2010; validación documental de principio activo y miligramos conforme a LGS Arts. 225–226.",
     tools: ["Seguimiento HbA1c / TSH longitudinal", "Aduana LGS Arts. 225–226", "Ajuste renal CKD-EPI / KDIGO", "Graficador longitudinal de labs"]
   },
   {
@@ -360,7 +361,7 @@ const tourSteps = [
     label: "Durante la consulta",
     title: "Atiende cara a cara mientras la nota se estructura en tu especialidad",
     desc: "Hablas con naturalidad frente al paciente. VitalScribe organiza la información clínica en español médico de México, abre el Hub de tu especialidad solo cuando lo necesitas (0 tokens en reposo) y nunca inventa signos físicos que no dictaste.",
-    uiTag: "Asistencia discreta · Gemini 4 Hydrogen (Temp 0.0)",
+    uiTag: "Asistencia discreta · Gemini 4 Hydrogen (thinking_level · Paid Tier)",
     uiTitle: "Estructura SOAP adaptada · Sin pantallas de por medio",
     uiLines: [
       "S: Evolución de 2 semanas con disnea de medianos esfuerzos, sin ortopnea.",
@@ -598,7 +599,7 @@ const tourSteps = [
             <!-- Insignia flotante discreta de propiedad intelectual registrada -->
             <div class="mt-3 flex items-center justify-between px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[11px] text-[#475569] shadow-2xs">
               <span>Desarrollo mexicano propio · <strong class="text-[#0F172A]">IMPI Reg. 3083008</strong></span>
-              <span class="font-mono text-[#0D4F4F] font-semibold">NOM-241 Num. 22.1</span>
+              <span class="font-mono text-[#0D4F4F] font-semibold">FEUM 5.0 Regla 16 · NOM-241 22.1</span>
             </div>
           </div>
 
@@ -1034,9 +1035,9 @@ const tourSteps = [
                 </p>
               </div>
               <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
-                <h3 class="vs-heading text-sm font-bold text-[#2DD4BF] mb-1.5">Titularidad exclusiva y cero entrenamiento</h3>
+                <h3 class="vs-heading text-sm font-bold text-[#2DD4BF] mb-1.5">Cero entrenamiento y audio crudo volátil (0 s)</h3>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                  Los expedientes pertenecen exclusivamente a tu práctica médica. Remisión cloud cifrada (EE. UU.) sin vender ni usar datos de pacientes para entrenar modelos públicos de IA.
+                  Los expedientes pertenecen exclusivamente a tu práctica. La inferencia corre en <strong>Google Cloud Vertex AI / Gemini API (plan empresarial de pago / Paid Tier, Zero-Training)</strong> y el audio crudo se descarta en memoria en <strong>0 segundos</strong> sin persistencia en servidores.
                 </p>
               </div>
               <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
@@ -1081,8 +1082,8 @@ const tourSteps = [
 
             <div class="space-y-3.5 text-xs text-slate-300 leading-relaxed">
               <div class="p-3.5 rounded-xl bg-[#081519] border border-white/10">
-                <strong class="text-white block mb-1">1. Alcance clínico no diagnóstico (No Dispositivo Médico · NOM-241 Num. 22.1)</strong>
-                VitalScribe AI® es una herramienta de asistencia documental, organización y consulta informativa excluida de la categoría de dispositivo médico (NOM-241-SSA1-2025 Numeral 22.1 y Acuerdo DOF 22/12/2014), alineada al Lineamiento IA DGMOSS 2026 y tomando como referente internacional la Guía Final FDA CDSS (enero 2026, Criterio 4). No emite diagnósticos autónomos ni calcula quimioterapia IV o Calvert AUC.
+                <strong class="text-white block mb-1">1. Alcance clínico no diagnóstico (No Dispositivo Médico · FEUM Ed. 5.0 Regla 16)</strong>
+                VitalScribe AI® es una herramienta de asistencia documental, organización y consulta informativa excluida de la categoría de dispositivo médico por su intención de uso conforme a la <strong>FEUM Ed. 5.0 (Regla 16)</strong> y la <strong>NOM-241-SSA1-2025 (Numeral 22.1</strong>; referencia complementaria Acuerdo DOF 22/12/2014), alineada al Lineamiento IA DGMOSS 2026 y tomando como referente internacional la Guía Final FDA CDSS (enero 2026, Criterio 4). No emite diagnósticos autónomos ni calcula quimioterapia IV o Calvert AUC.
               </div>
               <div class="p-3.5 rounded-xl bg-[#081519] border border-white/10">
                 <strong class="text-white block mb-1">2. Honestidad sobre NOM-004 y NOM-024 (SIRES DGIS)</strong>
@@ -1132,19 +1133,19 @@ const tourSteps = [
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Centro de Evaluación Geriátrica y Cognitiva (Categoría A)</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">GeriatricAssessmentHub.tsx (6 Dominios • 21 Instrumentos / 26 Códigos + Portal #token 72 h)</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Software Documental No Dispositivo Médico (NOM-241 Num. 22.1): 4AT v1.2 (AMT4), BIMS, Short IQCODE, CES-D-7/20 [MX], GDS-15, PHQ-9/GAD-7 (INCan MX), PHQ-9-OV, MDS 3.0 (GG/E/K), Frágil-VIG, SOF/Fried/Charlson [MX], SPPB [MX], STEADI, GNRI+GLIM [MX], PEG-3, DVPRS 2.0, NHANES SLQ y motor MCID/MDC agrupado; tabla separada LFPDPPP 2025 para el cuidador (CCS-10, PHQ-9/2, GAD-7/2, HRQOL-4) y cola offline idempotente.</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Software Documental No Dispositivo Médico (FEUM Ed. 5.0 Regla 16 · NOM-241 Num. 22.1): 4AT v1.2 (AMT4), BIMS, Short IQCODE, CES-D-7/20 [MX], GDS-15, PHQ-9/GAD-7 (INCan MX), PHQ-9-OV, MDS 3.0 (GG/E/K), Frágil-VIG, SOF/Fried/Charlson [MX], SPPB [MX], STEADI, GNRI+GLIM [MX], PEG-3, DVPRS 2.0, NHANES SLQ y motor MCID/MDC agrupado; tabla separada LFPDPPP 2025 para el cuidador (CCS-10, PHQ-9/2, GAD-7/2, HRQOL-4) y cola offline idempotente.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Vertical Oncológica Quirúrgica y Seguimiento (Ruta B)</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">OncologyStagingPanel.tsx, OncologyCalculators.ts &amp; OncologyConsentTemplates.tsx</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Apoyo Documental No Dispositivo Médico (NOM-241 Numeral 22.1 / Acuerdo DOF 22/12/2014): TNM, CIE-O-3, ECOG/Karnofsky, Suite Fase 1 (BSA referencial, CKD-EPI desindexada, ANC/NLR/PLR, MASCC/CISNE, Khorana, ALBI/MELD 3.0, PNI/mGPS, ESC 2022), gradador NCI CTCAE v6.0 MedDRA-clean vía NCIt y 4 consentimientos (incluyendo Genómica LFPDPPP 2025), sin cálculo citotóxico IV ni Calvert AUC.</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Apoyo Documental No Dispositivo Médico (FEUM Ed. 5.0 Regla 16 · NOM-241 Num. 22.1; ref. complementaria Acuerdo DOF 22/12/2014): TNM, CIE-O-3, ECOG/Karnofsky, Suite Fase 1 (BSA referencial, CKD-EPI desindexada, ANC/NLR/PLR, MASCC/CISNE, Khorana, ALBI/MELD 3.0, PNI/mGPS, ESC 2022), gradador NCI CTCAE v6.0 MedDRA-clean vía NCIt y 4 consentimientos (incluyendo Genómica LFPDPPP 2025), sin cálculo citotóxico IV ni Calvert AUC.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Motor Determinista White-Box de 6 Ejes (0 ms)</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">ClinicalCalculators.ts, PediatricCalculators.ts, OncologyCalculators.ts &amp; GeriatricCalculators.ts</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Pre-cálculo en RAM de CKD-EPI 2021 (indexada/desindexada), Cockcroft-Gault, KDIGO 2012, ALBI/MELD 3.0, electrolitos/QTcF, hemostasia/DOACs, poblaciones vulnerables, 43 pares CYP450/P-gp/ARV (10 oncológicos + 15 infectología/ARV + Fluconazol-Sulfonilureas), Suite Ácido-Base ADA 2026, Sepsis-3, Winter y Boey. Excluido de dispositivo médico (NOM-241 Num. 22.1 / DOF 22/12/2014), alineado al Lineamiento IA DGMOSS 2026 y al Criterio 4 FDA CDSS (enero 2026) como referente internacional.</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Pre-cálculo en RAM de CKD-EPI 2021 (indexada/desindexada), Cockcroft-Gault, KDIGO 2012, ALBI/MELD 3.0, electrolitos/QTcF, hemostasia/DOACs, poblaciones vulnerables, 43 pares CYP450/P-gp/ARV (10 oncológicos + 15 infectología/ARV + Fluconazol-Sulfonilureas), Suite Ácido-Base ADA 2026, Sepsis-3, Winter y Boey. Excluido de dispositivo médico por intención de uso (FEUM Ed. 5.0 Regla 16 · NOM-241 Num. 22.1; ref. complementaria DOF 22/12/2014), alineado al Lineamiento IA DGMOSS 2026 y al Criterio 4 FDA CDSS (enero 2026) como referente internacional.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Auditoría Clínica Balance 360° &amp; Barrera In-Flight</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">BalanceAuditPDF + Validación In-Flight Anti-Amputación</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Segunda opinión profunda bajo demanda (thinkingBudget: 1024) con exportación PDF sincronizada dinámicamente a la especialidad activa de la consulta o interconsulta (selectedSpecialty), más auto-reparación en vuelo de omisiones entre dictado verbal y receta.</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Segunda opinión profunda bajo demanda (thinking_level: "high" en Gemini 4 Hydrogen; thinkingBudget: 1024 en respaldo Gemini 3.8 Flash) con exportación PDF sincronizada dinámicamente a la especialidad activa de la consulta o interconsulta (selectedSpecialty), más auto-reparación en vuelo de omisiones entre dictado verbal y receta.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Taxímetro FinOps &amp; Uso Efectivo de Marca</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">doctor_token_balances + log_token_consumption (Cuota 5M Tokens/Mes)</div>
@@ -1183,8 +1184,8 @@ const tourSteps = [
               <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Verificación estructural de Cédula Profesional y CURP en el alta médica y exportación HL7, respetando cero autogeneración de CURP ante ausencia documental.</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Procesamiento Cognitivo de Consulta</div>
-              <div class="p-4 border-b border-white/10 text-white font-mono">Google AI Studio / Vertex AI (Gemini 4 Hydrogen • Cuarteto Determinista)</div>
-              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Aislamiento contractual de datos PHI. Respuestas deterministas bajo Temp 0.0, seed, responseSchema, topK: 1, thinkingLevel LOW/HIGH, Barrera In-Flight, cierre seco en plan_dictado y safeJSONParse anti-bucle (700 chars).</div>
+              <div class="p-4 border-b border-white/10 text-white font-mono">Google Cloud Vertex AI / Gemini API — Paid Tier (Gemini 4 Hydrogen / Respaldo 3.8 Flash)</div>
+              <div class="p-4 border-b border-white/10 text-slate-300 leading-relaxed">Plan empresarial de pago (distinto al nivel gratuito) con exclusión contractual de entrenamiento y borrado volátil del audio crudo (0 s). Hydrogen usa thinking_level (low/high), seed, responseSchema y topK: 1; respaldo Gemini 3.8 Flash usa Temp 0.0 y thinkingBudget, más Barrera In-Flight y safeJSONParse (700 chars).</div>
 
               <div class="p-4 border-b border-white/10 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Suite CDSS &amp; Presentación Ejecutiva HD</div>
               <div class="p-4 border-b border-white/10 text-white font-mono">37 Especialidades Normalizadas + 9 Hubs + Canvas Retina 2X</div>
@@ -1208,7 +1209,7 @@ const tourSteps = [
 
               <div class="p-4 md:bg-white/[0.02] text-[#2DD4BF] font-bold">Alineación Normativa e Interoperabilidad Sanitaria</div>
               <div class="p-4 text-white font-mono">NOM-004, NOM-006, NOM-017, NOM-024 (19 Eventos), Principios NOM-151, NOM-220, NOM-241 Num. 22.1, Lineamiento IA DGMOSS 2026, LFPDPPP 2025 &amp; LGS Arts. 225–251</div>
-              <div class="p-4 text-slate-300 leading-relaxed">Arquitectura append-only con inmutabilidad ERRCODE 23514, e.firma SAT en RAM Sandbox (sin sustituir a un PSC), vigilancia SUIVE-1 DGIS, encuadre No Dispositivo Médico (NOM-241 Num. 22.1 / DOF 22/12/2014) y exportación dual FHIR R5 / mCODE CC0 &amp; CDA R2.</div>
+              <div class="p-4 text-slate-300 leading-relaxed">Arquitectura append-only con inmutabilidad ERRCODE 23514, e.firma SAT en RAM Sandbox (sin sustituir a un PSC), vigilancia SUIVE-1 DGIS, encuadre No Dispositivo Médico (FEUM Ed. 5.0 Regla 16 · NOM-241 Num. 22.1; ref. complementaria DOF 22/12/2014) y exportación dual FHIR R5 / mCODE CC0 &amp; CDA R2.</div>
             </div>
           </div>
         </details>
@@ -1422,7 +1423,7 @@ const tourSteps = [
                 Programa de Apertura · Cohorte Socio Fundador
               </span>
               <h3 class="vs-heading text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">
-                Accede al paquete completo de Alta Especialidad ($3,499) congelado en $2,199 MXN/mes
+                Accede al paquete completo de Alta Especialidad ($3,499 + IVA) congelado en $2,199 MXN/mes + IVA
               </h3>
               <p class="text-xs text-[#475569] leading-relaxed">
                 Los especialistas que activen su <strong class="text-[#0F172A]">Plan Profesional</strong> dentro de esta cohorte inicial conservan de forma vitalicia los módulos de grado quirúrgico, oncológico y de interoperabilidad hospitalaria:
@@ -1607,7 +1608,7 @@ const tourSteps = [
               <span class="transition-transform group-open:rotate-180 text-[#0D4F4F] shrink-0">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-[#475569] mt-3 leading-relaxed">
-              <strong>No.</strong> VitalScribe AI® es un software de asistencia clínico-documental y apoyo informativo transparente <strong>excluido de la categoría de dispositivo médico</strong> conforme a la <strong>NOM-241-SSA1-2025 (Numeral 22.1)</strong> y el <strong>Acuerdo DOF 22/12/2014</strong>, alineado al <strong>Lineamiento IA DGMOSS 2026</strong> y tomando como referente internacional la Guía Final FDA CDSS (enero 2026, Criterio 4). No emite diagnósticos autónomos, no sustituye el juicio clínico y excluye expresamente el cálculo de quimioterapia citotóxica IV y la fórmula de Calvert AUC.
+              <strong>No.</strong> VitalScribe AI® es un software de asistencia clínico-documental y apoyo informativo transparente <strong>excluido de la categoría de dispositivo médico</strong> por su intención de uso conforme a la <strong>FEUM Ed. 5.0 (Regla 16)</strong> y la <strong>NOM-241-SSA1-2025 (Numeral 22.1</strong>; referencia complementaria Acuerdo DOF 22/12/2014), alineado al <strong>Lineamiento IA DGMOSS 2026</strong> y tomando como referente internacional la Guía Final FDA CDSS (enero 2026, Criterio 4). No emite diagnósticos autónomos, no sustituye el juicio clínico y excluye expresamente el cálculo de quimioterapia citotóxica IV y la fórmula de Calvert AUC.
             </p>
           </details>
 
@@ -1627,7 +1628,7 @@ const tourSteps = [
               <span class="transition-transform group-open:rotate-180 text-[#0D4F4F] shrink-0">▼</span>
             </summary>
             <p class="text-xs sm:text-sm text-[#475569] mt-3 leading-relaxed">
-              <strong>Bajo ninguna circunstancia.</strong> Operamos mediante endpoints corporativos aislados con acuerdos de no-entrenamiento y procesamiento efímero. En apego a la <strong>LFPDPPP 2025</strong> (bajo supervisión de la <strong>SABG</strong>), VitalScribe AI® actúa únicamente como encargado tecnológico; el médico titular conserva la propiedad exclusiva del expediente.
+              <strong>Bajo ninguna circunstancia.</strong> Operamos exclusivamente mediante <strong>Google Cloud Vertex AI / Gemini API en plan empresarial de pago (Paid Tier)</strong> con exclusión contractual de entrenamiento (distinto al nivel gratuito público) y descarte volátil inmediato del audio crudo en memoria (<strong>0 segundos de retención</strong>, sin almacenar audio en servidores). En apego a la <strong>LFPDPPP 2025</strong> (supervisada por la <strong>SABG</strong>), VitalScribe AI® actúa únicamente como encargado tecnológico; el médico titular conserva la propiedad exclusiva del expediente.
             </p>
           </details>
 
@@ -1902,8 +1903,8 @@ const tourSteps = [
                 </button>
               </li>
               <li>
-                <a href="mailto:contacto.pixelarte.studio@gmail.com" class="text-[#2DD4BF] hover:underline font-mono">
-                  contacto.pixelarte.studio@gmail.com
+                <a href="mailto:contacto@pixelartestudio.art" class="text-[#2DD4BF] hover:underline font-mono">
+                  contacto@pixelartestudio.art
                 </a>
               </li>
             </ul>
@@ -1912,10 +1913,10 @@ const tourSteps = [
 
         <div class="pt-6 space-y-3 text-[11px] text-slate-400 leading-relaxed">
           <p>
-            <strong>Aviso de alcance clínico:</strong> VitalScribe AI® es una herramienta de asistencia clínico-documental y apoyo informativo transparente excluida de la categoría de dispositivo médico (NOM-241-SSA1-2025 Numeral 22.1 / Acuerdo DOF 22/12/2014). No realiza diagnósticos médicos autónomos ni sustituye el criterio, la revisión ni la firma del médico especialista.
+            <strong>Aviso de alcance clínico:</strong> VitalScribe AI® es una herramienta de asistencia clínico-documental y apoyo informativo transparente excluida de la categoría de dispositivo médico por su intención de uso (FEUM Ed. 5.0 Regla 16 y NOM-241-SSA1-2025 Numeral 22.1; referencia complementaria Acuerdo DOF 22/12/2014). No realiza diagnósticos médicos autónomos ni sustituye el criterio, la revisión ni la firma del médico especialista.
           </p>
           <p class="text-slate-500">
-            © 2026 VitalScribe AI®. Desarrollado por PixelArte Studio (Guadalajara, Jalisco, México). Marca Registrada ante el IMPI (Reg. No. 3083008) y Registro de Obra INDAUTOR (Reg. No. 03-2026-082011151700-01). Todos los derechos reservados. Alineación NOM-004, NOM-006, NOM-017, NOM-024, principios NOM-151, NOM-220, NOM-241 Num. 22.1, Lineamiento IA DGMOSS 2026, LFPDPPP 2025 (SABG) y LGS Arts. 225–251.
+            © 2026 VitalScribe AI®. Operado por Marco A. Portillo — PixelArte Studio (Vallecitos 3, Tlajomulco de Zúñiga, Jalisco, México). Marca Registrada ante el IMPI (Reg. No. 3083008) y Registro de Obra INDAUTOR (Reg. No. 03-2026-082011151700-01). Todos los derechos reservados. Alineación NOM-004, NOM-006, NOM-017, NOM-024, principios NOM-151, NOM-220, FEUM Ed. 5.0 (Regla 16), NOM-241 Num. 22.1, Lineamiento IA DGMOSS 2026, LFPDPPP 2025 (SABG) y LGS Arts. 225–251.
           </p>
         </div>
 
@@ -1984,7 +1985,7 @@ const tourSteps = [
           <div id="tab-privacy-content" class="space-y-6">
             <div class="p-4 sm:p-5 bg-sky-50 rounded-2xl border border-sky-100">
               <p class="text-sm sm:text-base font-medium text-slate-800">
-                <strong>VitalScribe AI®</strong>, desarrollado y operado por <strong>PixelArte Studio</strong> con sede en <strong>Guadalajara, Jalisco, México</strong> (Marca Registrada ante el IMPI, Reg. No. 3083008 y Software Registrado ante INDAUTOR con Registro de Obra No. 03-2026-082011151700-01), actúa como <strong>Responsable</strong> respecto de los datos de cuenta y facturación del Médico Usuario, y exclusivamente como <strong>Encargado del Tratamiento</strong> respecto de la información clínica de sus pacientes bajo principios de <strong>Soberanía Tecnológica</strong>. El Médico Titular mantiene la propiedad jurídica absoluta y la responsabilidad exclusiva del expediente clínico.
+                <strong>VitalScribe AI®</strong>, operado por <strong>Marco A. Portillo (PixelArte Studio)</strong>, con domicilio físico en <strong>Vallecitos 3, Tlajomulco de Zúñiga, Jalisco, México</strong> (Art. 15 Fracc. I LFPDPPP 2025; Marca Registrada ante el IMPI, Reg. No. 3083008 y Software Registrado ante INDAUTOR con Registro de Obra No. 03-2026-082011151700-01), actúa como <strong>Responsable</strong> respecto de los datos de cuenta y facturación del Médico Usuario, y exclusivamente como <strong>Encargado del Tratamiento</strong> respecto de la información clínica de sus pacientes bajo principios de <strong>Soberanía Tecnológica</strong>. El Médico Titular mantiene la propiedad jurídica absoluta y la responsabilidad exclusiva del expediente clínico.
               </p>
             </div>
 
@@ -2014,12 +2015,12 @@ const tourSteps = [
                 <span>📦</span> 2. Procesamiento IA Determinista y Remisión Internacional Cloud
               </h3>
               <p class="mb-3">
-                La generación de notas clínicas y la auditoría clínica Balance 360° utilizan el motor <strong>Gemini 4 Hydrogen</strong> (con respaldo configurable hacia Gemini 3.8 Flash) calibrado bajo <strong>Determinismo Criptográfico Estricto</strong> (Temperatura 0.0, semilla fija, decodificación guiada por esquema, topK: 1, thinkingLevel: LOW/HIGH y Barrera In-Flight) con gobernanza FinOps de uso justo (5,000,000 tokens/mes por médico).
+                La generación de notas clínicas y la auditoría clínica Balance 360° operan con el motor principal <strong>Gemini 4 Hydrogen</strong> (<code>thinking_level: "low" / "high"</code>, semilla fija, <code>responseSchema</code> estricto y <code>topK: 1</code>) y respaldo configurable <strong>Gemini 3.8 Flash</strong> (<code>Temperature: 0.0</code> y <code>thinkingBudget</code>), complementados con Barrera In-Flight y gobernanza FinOps de uso justo (5,000,000 tokens/mes por médico).
               </p>
               <div class="bg-teal-50 p-4 sm:p-6 rounded-2xl border border-teal-100 text-teal-900 text-xs sm:text-sm space-y-2">
                 <strong class="block font-bold text-teal-900">GARANTÍA DE NO-ENTRENAMIENTO Y REMISIÓN INTERNACIONAL (LFPDPPP 2025):</strong> 
                 <p>
-                  Sus datos y los de sus pacientes <strong>NO</strong> se utilizan para entrenar modelos públicos de IA. Para operar el servicio en la nube, se realizan remisiones técnicas cifradas a subencargados ubicados en <strong>Estados Unidos</strong>: <strong>Supabase / Amazon Web Services (AWS)</strong> para persistencia cifrada (AES-256 / TLS 1.3) y <strong>Google AI Studio / Vertex AI</strong> para procesamiento efímero sin entrenamiento.
+                  Sus datos y los de sus pacientes <strong>NO</strong> se utilizan para entrenar modelos públicos de IA, y el audio de dictado clínico se descarta de forma volátil en memoria en <strong>0 segundos</strong> sin persistencia de audio crudo en servidores. Para operar el servicio en la nube, se realizan remisiones técnicas cifradas a subencargados ubicados en <strong>Estados Unidos</strong>: <strong>Supabase / Amazon Web Services (AWS)</strong> para persistencia cifrada (AES-256 / TLS 1.3) y <strong>Google Cloud Vertex AI / Gemini API en plan empresarial de pago (Paid Tier)</strong> para procesamiento efímero sin entrenamiento (distinto al nivel gratuito público).
                 </p>
               </div>
             </div>
@@ -2032,7 +2033,7 @@ const tourSteps = [
               <div class="space-y-4 text-xs sm:text-sm text-slate-700">
                 <p>
                   <strong>Derechos ARCO del Médico (Usuario):</strong> Como titular de su cuenta, usted puede ejercer sus derechos de Acceso, Rectificación, Cancelación u Oposición (plazo legal de respuesta: <strong>20 días hábiles</strong> y ejecución dentro de los <strong>15 días hábiles</strong> siguientes, Art. 31 LFPDPPP) contactando a: 
-                  <a href="mailto:contacto.pixelarte.studio@gmail.com" class="text-[#0D4F4F] hover:underline font-bold">contacto.pixelarte.studio@gmail.com</a> (autoridad supervisora: <strong>SABG</strong>).
+                  <a href="mailto:contacto@pixelartestudio.art" class="text-[#0D4F4F] hover:underline font-bold">contacto@pixelartestudio.art</a> (autoridad supervisora: <strong>SABG</strong>).
                 </p>
                 
                 <p>
@@ -2062,7 +2063,7 @@ const tourSteps = [
                 <div>
                   <h4 class="font-bold text-slate-800 text-sm sm:text-base">Resumen Ejecutivo de Arquitectura (TRL 7-8)</h4>
                   <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mt-1">
-                    <strong>VitalScribe AI® (v15.4)</strong> es una plataforma de <strong>Asistencia Clínico-Documental y CDSS Híbrido</strong> diseñada para mitigar la carga documental del médico especialista. Opera bajo una arquitectura <strong>Hybrid-Cloud</strong> segura de 3 capas (Motor Determinista White-Box de 6 Ejes a 0 ms, RAG Híbrido Abierto y Aduana Sanitaria SSoT), 9 Hubs Especializados bajo Divulgación Progresiva (0 tokens en reposo), nivel de madurez TRL 7-8 y alineación con las normativas <strong>NOM-004</strong>, <strong>NOM-006</strong>, <strong>NOM-017</strong>, <strong>NOM-024</strong> (preparado para Evaluación de la Conformidad DGIS), <strong>NOM-151</strong>, <strong>NOM-220</strong>, <strong>NOM-241 Numeral 22.1 (Acuerdo DOF 22/12/2014; controles voluntarios 10.15/11.16.2.1)</strong>, <strong>Lineamiento IA DGMOSS 2026</strong>, <strong>LFPDPPP 2025</strong> y <strong>LGS Arts. 225–251</strong> como software documental no dispositivo médico (tomando como referente internacional la Guía Final FDA CDSS 29/01/2026 Criterio 4 — Independent Review).
+                    <strong>VitalScribe AI® (v15.4)</strong> es una plataforma de <strong>Asistencia Clínico-Documental y CDSS Híbrido</strong> diseñada para mitigar la carga documental del médico especialista. Opera bajo una arquitectura <strong>Hybrid-Cloud</strong> segura de 3 capas (Motor Determinista White-Box de 6 Ejes a 0 ms, RAG Híbrido Abierto y Aduana Sanitaria SSoT), 9 Hubs Especializados bajo Divulgación Progresiva (0 tokens en reposo), nivel de madurez TRL 7-8 y alineación con las normativas <strong>NOM-004</strong>, <strong>NOM-006</strong>, <strong>NOM-017</strong>, <strong>NOM-024</strong> (preparado para Evaluación de la Conformidad DGIS), <strong>NOM-151</strong>, <strong>NOM-220</strong>, <strong>FEUM Ed. 5.0 (Regla 16) y NOM-241 Numeral 22.1</strong> (ref. complementaria Acuerdo DOF 22/12/2014; controles voluntarios 10.15/11.16.2.1), <strong>Lineamiento IA DGMOSS 2026</strong>, <strong>LFPDPPP 2025</strong> y <strong>LGS Arts. 225–251</strong> como software documental no dispositivo médico (tomando como referente internacional la Guía Final FDA CDSS 29/01/2026 Criterio 4 — Independent Review).
                   </p>
                 </div>
 
@@ -2071,7 +2072,7 @@ const tourSteps = [
                   <div>
                     <h4 class="font-bold text-slate-800 text-xs sm:text-sm">Clasificación Regulatoria (COFEPRIS/México)</h4>
                     <p class="text-slate-600 text-xs mt-1 leading-relaxed">
-                      VitalScribe AI® opera como <strong>Software de Documentación Clínica, Visualización Pasiva y Apoyo Informativo Transparente excluido de la categoría de dispositivo médico (NOM-241-SSA1-2025 Numeral 22.1 y Acuerdo DOF 22/12/2014; adoptando controles voluntarios de calidad 10.15/11.16.2.1 y alineado al Lineamiento IA DGMOSS 2026)</strong>. No realiza diagnósticos autónomos, cálculo de infusiones de quimioterapia citotóxica IV, fórmula de Calvert AUC ni posprocesamiento radiológico invasivo (referente internacional: FDA CDSS enero 2026 Criterio 4 y MDDS 21 CFR 892.2050). Facilita la estructura documental de la <strong>NOM-004-SSA3-2012</strong> e implementa interoperabilidad bidireccional HL7 FHIR R5 / mCODE CC0 / VGI y CDA R2 alineada a la <strong>NOM-024-SSA3-2012</strong>.
+                      VitalScribe AI® opera como <strong>Software de Documentación Clínica, Visualización Pasiva y Apoyo Informativo Transparente excluido de la categoría de dispositivo médico por intención de uso (FEUM Ed. 5.0 Regla 16 y NOM-241-SSA1-2025 Numeral 22.1; ref. complementaria Acuerdo DOF 22/12/2014; controles voluntarios 10.15/11.16.2.1 y Lineamiento IA DGMOSS 2026)</strong>. No realiza diagnósticos autónomos, cálculo de infusiones de quimioterapia citotóxica IV, fórmula de Calvert AUC ni posprocesamiento radiológico invasivo (referente internacional: FDA CDSS enero 2026 Criterio 4 y MDDS 21 CFR 892.2050). Facilita la estructura documental de la <strong>NOM-004-SSA3-2012</strong> e implementa interoperabilidad bidireccional HL7 FHIR R5 / mCODE CC0 / VGI y CDA R2 alineada a la <strong>NOM-024-SSA3-2012</strong>.
                     </p>
                   </div>
                 </div>
@@ -2090,7 +2091,7 @@ const tourSteps = [
                 <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-2xs">
                   <h5 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-1">Infraestructura Cloud, IA Privada &amp; FinOps</h5>
                   <p class="text-xs text-slate-600 leading-relaxed">
-                    Operamos sobre infraestructura cloud de grado empresarial (<strong>Supabase / AWS EE. UU.</strong> y <strong>Google AI Studio / Vertex AI</strong>) con motor Gemini 4 Hydrogen a Temp 0.0, cuota justa de 5,000,000 tokens/mes y 45 MB de almacenamiento privado por médico. Sus datos jamás se utilizan para entrenar modelos públicos.
+                    Operamos sobre infraestructura cloud de grado empresarial (<strong>Supabase / AWS EE. UU.</strong> y <strong>Google Cloud Vertex AI / Gemini API — Paid Tier</strong>, distinto al nivel gratuito) con motor Gemini 4 Hydrogen (<code>thinking_level</code>), descarte volátil de audio crudo en 0 s, cuota justa de 5,000,000 tokens/mes y 45 MB de almacenamiento privado por médico. Sus datos jamás se utilizan para entrenar modelos públicos.
                   </p>
                 </div>
                 <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-2xs">
@@ -2111,13 +2112,13 @@ const tourSteps = [
 
               <div class="p-4 bg-red-50 rounded-xl border border-red-200">
                 <h4 class="font-bold text-red-900 mb-2.5 flex items-center gap-2 text-xs sm:text-sm uppercase">
-                  ⚠️ CLÁUSULA DE NO DISPOSITIVO MÉDICO (NOM-241 NUM. 22.1 / ACUERDO DOF 22/12/2014)
+                  ⚠️ CLÁUSULA DE NO DISPOSITIVO MÉDICO (FEUM ED. 5.0 REGLA 16 · NOM-241 NUM. 22.1)
                 </h4>
                 <div class="space-y-2.5 text-xs text-red-900 leading-relaxed">
                   <p>
                     <strong>1. NATURALEZA ADMINISTRATIVA Y CDSS:</strong> El USUARIO reconoce que VitalScribe AI® es una herramienta de 
                     <strong>gestión documental, visualización pasiva y soporte de decisión clínica referencial</strong>. 
-                    NO es un Dispositivo Médico ni sustituye el juicio clínico del profesional. Se ubica fuera de la categoría de dispositivo médico conforme a la NOM-241-SSA1-2025 Numeral 22.1 y el Acuerdo DOF 22/12/2014, alineado al Lineamiento IA DGMOSS 2026 y tomando como referente internacional la Guía Final FDA CDSS (enero 2026, Criterio 4).
+                    NO es un Dispositivo Médico ni sustituye el juicio clínico del profesional. Se ubica fuera de la categoría de dispositivo médico por su intención de uso conforme a la FEUM Ed. 5.0 (Regla 16) y la NOM-241-SSA1-2025 Numeral 22.1 (referencia complementaria Acuerdo DOF 22/12/2014), alineado al Lineamiento IA DGMOSS 2026 y tomando como referente internacional la Guía Final FDA CDSS (enero 2026, Criterio 4).
                   </p>
                   <p>
                     <strong>2. ALERTA DE SOPORTE CLÍNICO NO VINCULANTE:</strong> Las alertas de seguridad, cálculos deterministas y sugerencias de retención 
@@ -2188,7 +2189,7 @@ const tourSteps = [
                   <div class="space-y-2 text-xs text-slate-700 leading-relaxed">
                     <p>
                       <strong>Derechos ARCO del Médico (Usuario):</strong> Como titular de su cuenta, usted puede ejercer sus derechos de Acceso, Rectificación, Cancelación u Oposición respecto a sus datos personales de registro y facturación contactando a: 
-                      <a href="mailto:contacto.pixelarte.studio@gmail.com" class="text-[#0D4F4F] font-bold underline">contacto.pixelarte.studio@gmail.com</a> (respuesta en máximo <strong>20 días hábiles</strong> y ejecución dentro de los <strong>15 días hábiles</strong> siguientes, Art. 31 LFPDPPP, bajo supervisión de la <strong>SABG</strong>).
+                      <a href="mailto:contacto@pixelartestudio.art" class="text-[#0D4F4F] font-bold underline">contacto@pixelartestudio.art</a> (respuesta en máximo <strong>20 días hábiles</strong> y ejecución dentro de los <strong>15 días hábiles</strong> siguientes, Art. 31 LFPDPPP, bajo supervisión de la <strong>SABG</strong>).
                     </p>
                     <p>
                       <strong>Conservación 5 Años (NOM-004 5.4), Piloto y Salida (30 Días Naturales):</strong> La conservación obligatoria de 5 años corresponde al Médico Titular. Las cuentas en etapa piloto operan sin SLA de recuperación instantánea (PITR). Al cancelar o concluir la cuenta, el médico dispone de <strong>30 días naturales</strong> sin penalización para descargar sus expedientes (Respaldo .ZIP, JSON, PDF, HL7 FHIR R5 y CDA R2) antes de su depuración definitiva. Asimismo, VitalScribe AI® no opera ni sustituye a un PSC acreditado para constancias NOM-151 ni constituye certificación DGIS previamente expedida.
@@ -2223,7 +2224,7 @@ const tourSteps = [
                 <div>
                   <span class="text-slate-400 font-mono uppercase text-[9px]">Clasificación Regulatoria</span>
                   <p class="font-bold text-white mt-0.5">Documento de Control de Políticas y Arquitectura</p>
-                  <p class="text-[10px] text-slate-300">Software Documental No Dispositivo Médico (NOM-241 Num. 22.1 / Acuerdo DOF 22/12/2014 / Lineamiento IA DGMOSS 2026 / Ref. FDA CDSS 29/01/2026 Criterio 4), SIRES NOM-024, 9 Hubs, FHIR R5 / mCODE CC0 &amp; CDA R2</p>
+                  <p class="text-[10px] text-slate-300">Software Documental No Dispositivo Médico (FEUM Ed. 5.0 Regla 16 · NOM-241 Num. 22.1 / ref. Acuerdo DOF 22/12/2014 / Lineamiento IA DGMOSS 2026 / Ref. FDA CDSS 29/01/2026 Criterio 4), SIRES NOM-024, 9 Hubs, FHIR R5 / mCODE CC0 &amp; CDA R2</p>
                 </div>
                 <div>
                   <span class="text-slate-400 font-mono uppercase text-[9px]">Versión de Repositorio</span>
@@ -2251,7 +2252,7 @@ const tourSteps = [
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
                   <strong class="text-xs font-bold text-[#0D4F4F] block">Cero Tolerancia a la Alucinación (Gemini 4 Hydrogen)</strong>
-                  <p class="text-xs text-slate-600 leading-relaxed">Motor Gemini 4 Hydrogen (respaldo Gemini 3.8 Flash) bajo cuarteto determinista (seed, responseSchema, topK: 1, thinkingLevel: LOW/HIGH) a Temperatura 0.0, con Barrera In-Flight, cierre seco en plan_dictado y safeJSONParse de 700 caracteres.</p>
+                  <p class="text-xs text-slate-600 leading-relaxed">Motor principal Gemini 4 Hydrogen (thinking_level: low/high, seed, responseSchema, topK: 1) y respaldo Gemini 3.8 Flash (Temp 0.0 y thinkingBudget) en plan empresarial de pago (Paid Tier, Zero-Training), con Barrera In-Flight, audio volátil (0 s), cierre seco en plan_dictado y safeJSONParse de 700 caracteres.</p>
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
                   <strong class="text-xs font-bold text-[#0D4F4F] block">Privacidad Clínica, Consentimiento Genómico &amp; FIDO2</strong>
@@ -2385,8 +2386,8 @@ const tourSteps = [
                   <p class="text-xs text-slate-600 leading-relaxed">No repudio legal con e.firma SAT en RAM, vigilancia semanal SUIVE-1 DGIS (segregando is_test), consentimiento genómico y doble privacidad ante la SABG.</p>
                 </div>
                 <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-[#0D4F4F] space-y-1">
-                  <strong class="text-xs font-bold text-slate-900 block font-mono">NOM-241 Num. 22.1 / DGMOSS / FDA 2026</strong>
-                  <p class="text-xs text-slate-600 leading-relaxed">Excluido de dispositivo médico (NOM-241-SSA1-2025 Numeral 22.1 y Acuerdo DOF 22/12/2014; controles voluntarios 10.15/11.16.2.1), alineado al Lineamiento IA DGMOSS 2026 y Ref. Guía Final FDA CDSS 29/01/2026 Criterio 4 bajo lógica White-Box sin cálculo citotóxico IV ni Calvert AUC.</p>
+                  <strong class="text-xs font-bold text-slate-900 block font-mono">FEUM 5.0 Regla 16 / NOM-241 / FDA 2026</strong>
+                  <p class="text-xs text-slate-600 leading-relaxed">Excluido de dispositivo médico por intención de uso (FEUM Ed. 5.0 Regla 16 y NOM-241-SSA1-2025 Numeral 22.1; ref. complementaria Acuerdo DOF 22/12/2014; controles voluntarios 10.15/11.16.2.1), alineado al Lineamiento IA DGMOSS 2026 y Ref. Guía Final FDA CDSS 29/01/2026 Criterio 4 bajo lógica White-Box sin cálculo citotóxico IV ni Calvert AUC.</p>
                 </div>
               </div>
             </div>
@@ -2433,7 +2434,7 @@ const tourSteps = [
                     </tr>
                     <tr>
                       <td class="p-3 font-semibold text-slate-900">Motor Cognitivo &amp; Determinismo</td>
-                      <td class="p-3 font-mono text-slate-600">Google AI Studio / Vertex AI REST, Gemini 4 Hydrogen / 3.8 Flash (Cuarteto determinista + Barrera In-Flight + safeJSONParse 700 chars)</td>
+                      <td class="p-3 font-mono text-slate-600">Google Cloud Vertex AI / Gemini API (Plan Empresarial Paid Tier) REST, Gemini 4 Hydrogen (thinking_level) / Respaldo 3.8 Flash (Temp 0.0 / thinkingBudget) + Barrera In-Flight + safeJSONParse 700 chars</td>
                       <td class="p-3 font-mono text-[#0D4F4F] font-bold">Google Developer API Terms / MIT SDK</td>
                     </tr>
                     <tr>
@@ -2472,7 +2473,7 @@ const tourSteps = [
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>4. Inviolabilidad de Backups Históricos:</strong> Los archivos con sufijo <code>_BACKUP</code> permanecen congelados e inmutables.</div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>5. Conciliación Cuádruple 1:1 SSoT y LGS Arts. 225–251:</strong> Segregación Fracción I hacia Recetario Especial con código de barras/QR COFEPRIS, control de benzodiacepinas (Arts. 245 Fracc. III, 251 y 226 Fracc. II), aviso informativo no bloqueante para tramadol (Reforma LGS 2026 / COFEPRIS 15/2026), exclusión de muestras sin mg y <code>safeClinicalDoseRegex</code>.</div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>6. Autenticación Biométrica Segura (Zero-Password Vault):</strong> WebAuthn FIDO2 con cifrado AES-GCM-256 amarrado al hardware sin contraseñas almacenadas.</div>
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>7. Determinismo (Gemini 4 Hydrogen), Barrera In-Flight &amp; Taxímetro FinOps:</strong> Temp 0.0, seed, responseSchema, topK: 1, cierre seco en <code>plan_dictado</code>, <code>safeJSONParse</code> 700 chars y cuota 5M tokens/mes por médico.</div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>7. Gobernanza Cognitiva (Gemini 4 Hydrogen), Barrera In-Flight &amp; Taxímetro FinOps:</strong> Operación en Google Cloud Vertex AI / Gemini API Paid Tier (Zero-Training), <code>thinking_level</code> (low/high), seed, responseSchema, topK: 1 (respaldo 3.8 Flash Temp 0.0 / thinkingBudget), cierre seco en <code>plan_dictado</code>, <code>safeJSONParse</code> 700 chars y cuota 5M tokens/mes por médico.</div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>8. Gobernanza Semántica Clínica:</strong> Lenguaje sobrio, verificable y respetuoso de la relación médico-paciente y del marco COFEPRIS.</div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>9. Patrón Strategy en Aseguradoras:</strong> Todo ajuste de formatos reside exclusivamente en los mappers satélite (gnpMap, axaMap, metlifeMap, smnylMap) dentro de <code>src/services/insurance/mappers/</code>.</div>
               </div>

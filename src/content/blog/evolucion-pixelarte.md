@@ -1,29 +1,27 @@
 ---
-title: "Pixelarte Studio ha evolucionado: Dejamos el Marketing, Presentamos 'Practice Co-Pilot'"
+title: "PixelArte Studio ha evolucionado: De la presencia digital al desarrollo de VitalScribe AI® v15.4"
 pubDate: 2025-11-12
-description: "Por qué Pixelarte Studio deja de vender 'marketing médico' y presenta 'Practice Co-Pilot', nuestro nuevo servicio Health-Tech."
+description: "Por qué PixelArte Studio evolucionó hacia ingeniería Health-Tech propia y desarrolló VitalScribe AI® v15.4 para reducir la carga documental del médico especialista en México."
 author: "Marco A. Portillo"
 image:
     url: "/images/blog/TEST-imagen.webp"
-    alt: "Pixelarte Studio ha evolucionado"
-tags: ["Pixelarte Studio", "Practice Co-Pilot", "Marco Alfa", "Health-Tech", "Burnout Médico"]
+    alt: "Evolución de PixelArte Studio hacia ingeniería clínica con VitalScribe AI®"
+tags: ["PixelArte Studio", "VitalScribe AI", "Health-Tech", "Burnout Médico", "NOM-004"]
 ---
 
-Pixelarte Studio ha evolucionado. Y por eso, dejamos de vender "marketing médico".
+PixelArte Studio ha evolucionado. Durante años nos enfocamos en construir sitios web y arquitectura de autoridad digital para médicos especialistas.
 
-Durante años, nuestro mantra fue la "Dominancia de Mercado". Prometíamos más pacientes, mejor SEO y sitios web más rápidos.
+Pero tras dos décadas trabajando de cerca con el sector médico en México, nos encontramos con el verdadero cuello de botella del especialista: el problema principal no siempre es la falta de pacientes, sino el **agotamiento documental (*burnout*)**.
 
-Pero después de 20 años como "insiders" en el sector, nos topamos con la verdad. El problema del médico de élite hoy en día no es la falta de pacientes. El problema es el **Burnout** (agotamiento).
+Los especialistas pasan una proporción creciente de su jornada tecleando notas, conciliando expedientes fragmentados y llenando formatos de aseguradoras, en lugar de mantener el contacto visual y la escucha clínica frente al paciente. Por eso, nuestra línea principal evolucionó hacia ingeniería *Health-Tech* propia.
 
-Los médicos están ahogados en "papeleo digital", pasando más tiempo tecleando frente a una pantalla que escuchando a las personas que tienen delante. Por eso, nuestra misión ha cambiado radicalmente.
+Hoy ese esfuerzo se materializa en **[VitalScribe AI® v15.4](/vitalscribe/)**, nuestra plataforma mexicana de asistencia clínico-documental y apoyo informativo transparente (*White-Box*), diseñada bajo el marco normativo vigente en México (NOM-004, NOM-024, FEUM Ed. 5.0 Regla 16, NOM-241 Numeral 22.1 y LFPDPPP 2025) y siempre bajo supervisión, edición y firma del médico tratante (*Human-in-the-Loop*).
 
-Presentamos: **"Practice Co-Pilot"**. Nuestro nuevo servicio de Health-Tech.
+Nuestra premisa es directa:
 
-Nuestra promesa ya no es "más pacientes". Es:
-
-> ### "Menos Teclado. Más Paciente."
+> ### "Menos teclado. Más tiempo clínico frente al paciente."
 
 ---
-> Si eres un médico que siente que pasa más tiempo administrando que curando, este es tu siguiente paso.
+> Si eres médico especialista en práctica privada y deseas evaluar **VitalScribe AI® v15.4** durante 15 días sin tarjeta dentro de nuestro programa de evaluación controlada (TRL 7-8), solicita una sesión directa.
 >
-> [**Aplica aquí para tu Sesión Estratégica**](https://pixelartestudio.art/aplicar/)
+> [**Solicitar Sesión Estratégica y Evaluación**](https://pixelartestudio.art/aplicar/)

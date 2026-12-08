@@ -6,7 +6,7 @@
 import Layout from '../../layouts/Layout.astro';
 
 const title = "Ficha Pública de Confianza, Privacidad y Cumplimiento | VitalScribe AI®";
-const description = "Centro público de transparencia regulatoria, protección de datos personales (LFPDPPP 2025 / SABG), subencargados cloud, encuadre sanitario (NOM-241 Num. 22.1) e interoperabilidad NOM-004 / NOM-024 de VitalScribe AI® v15.4.";
+const description = "Centro público de transparencia regulatoria, protección de datos personales (LFPDPPP 2025 / SABG), subencargados cloud, descarte volátil de audio crudo (0 s), encuadre sanitario (FEUM Ed. 5.0 Regla 16 · NOM-241 Num. 22.1) e interoperabilidad NOM-004 / NOM-024 de VitalScribe AI® v15.4.";
 const APP_URL = "https://vitalscribeai.com/";
 const LAST_UPDATED = "Diciembre 2026 · Monolito v15.4";
 
@@ -18,11 +18,12 @@ const schemaTrust = {
   "inLanguage": "es-MX",
   "publisher": {
     "@type": "Organization",
-    "name": "PixelArte Studio — VitalScribe AI®",
-    "email": "contacto.pixelarte.studio@gmail.com",
+    "name": "Marco A. Portillo — PixelArte Studio (VitalScribe AI®)",
+    "email": "contacto@pixelartestudio.art",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Guadalajara",
+      "streetAddress": "Vallecitos 3",
+      "addressLocality": "Tlajomulco de Zúñiga",
       "addressRegion": "Jalisco",
       "addressCountry": "MX"
     }
@@ -37,10 +38,10 @@ const subProcessors = [
     safeguards: "Cifrado AES-256 en reposo, TLS 1.3 en tránsito, aislamiento estricto Row Level Security (RLS) por UID, RPCs anti-IDOR y filtro MIME anti-ejecutables / anti-.key/.cer."
   },
   {
-    name: "Google LLC (Google AI Studio / Vertex AI)",
+    name: "Google LLC (Google Cloud Vertex AI / Gemini API — Plan Empresarial Paid Tier)",
     location: "Estados Unidos (EE. UU.)",
-    role: "Subencargado de inferencia clínica determinista (Gemini 4 Hydrogen / respaldo 3.8 Flash)",
-    safeguards: "Procesamiento efímero bajo endpoints corporativos con garantía de cero entrenamiento de modelos públicos con datos clínicos o de pacientes (Temperatura 0.0)."
+    role: "Subencargado de inferencia clínica estructurada (Gemini 4 Hydrogen con thinking_level / respaldo Gemini 3.8 Flash)",
+    safeguards: "Operación exclusiva en plan empresarial de pago (distinto al nivel gratuito público) con exclusión contractual de entrenamiento (Zero-Training) y descarte volátil inmediato del audio crudo en memoria (0 segundos de retención, sin almacenamiento de audio en reposo)."
   },
   {
     name: "Stripe Inc.",
@@ -58,9 +59,9 @@ const subProcessors = [
 
 const normativeMatrix = [
   {
-    norm: "NOM-241-SSA1-2025 (Numeral 22.1) & Acuerdo DOF 22/12/2014",
+    norm: "FEUM Ed. 5.0 (Regla 16) & NOM-241-SSA1-2025 (Numeral 22.1)",
     status: "Encuadre No Dispositivo Médico",
-    detail: "Excluido de la categoría de dispositivo médico al operar como software de gestión documental clínica, visualización pasiva y apoyo informativo transparente. Adopta controles voluntarios de ciclo de vida (10.15 / 11.16.2.1). No realiza diagnósticos autónomos ni calcula quimioterapia citotóxica IV ni Calvert AUC."
+    detail: "Excluido de la categoría de dispositivo médico por su intención de uso conforme a la Edición 5.0 del Suplemento para Dispositivos Médicos de la FEUM (Regla 16) y al numeral 22.1 de la NOM-241-SSA1-2025 (con referencia complementaria al Acuerdo DOF 22/12/2014), al operar como software de gestión documental clínica, visualización pasiva y apoyo informativo transparente no vinculante. Adopta controles voluntarios de ciclo de vida (10.15 / 11.16.2.1). No realiza diagnósticos autónomos ni calcula quimioterapia citotóxica IV ni Calvert AUC."
   },
   {
     norm: "Lineamiento IA DGMOSS 2026 & Ref. FDA CDSS (29/01/2026, Criterio 4)",
@@ -80,7 +81,7 @@ const normativeMatrix = [
   {
     norm: "LFPDPPP 2025 (DOF 20/03/2025, reforma 14/11/2025 — SABG)",
     status: "Cumplimiento Operativo Vigente",
-    detail: "Delimitación expresa Responsable (cuenta/facturación) vs. Encargado (PHI clínico del médico), consentimiento expreso para datos de salud y genéticos (Arts. 2 Fracc. VI y 8), protección frente a decisiones exclusivamente automatizadas sin intervención humana (Art. 26), tabla separada para el cuidador y atención ARCO en 20 + 15 días hábiles (Art. 31) bajo supervisión de la SABG."
+    detail: "Delimitación expresa Responsable (cuenta/facturación) vs. Encargado (PHI clínico del médico), consentimiento expreso para datos de salud y genéticos (Arts. 2 Fracc. VI y 8), protección frente a decisiones exclusivamente automatizadas sin intervención humana (Art. 26), aislamiento del cuidador mediante portal efímero #token (72 h) en tabla separada (geriatric_caregiver_assessments, excluida del expediente y del Bundle FHIR), descarte inmediato del audio crudo (0 s) y atención ARCO en 20 + 15 días hábiles (Art. 31) vía contacto@pixelartestudio.art bajo supervisión de la SABG."
   },
   {
     norm: "LGS Arts. 225–251, RIS Arts. 28–30 y 50–53 & Reforma Tramadol 2026",
@@ -170,8 +171,8 @@ const normativeMatrix = [
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-3">
           <div class="p-4 rounded-xl bg-white/5 border border-white/10 print:bg-slate-50 print:border-slate-200">
             <span class="font-mono text-[10px] uppercase tracking-wider text-[#2DD4BF] block print:text-[#0D4F4F]">Operador y Titular</span>
-            <p class="text-sm font-bold mt-1">PixelArte Studio</p>
-            <p class="text-xs text-slate-300 mt-0.5 print:text-slate-600">Guadalajara, Jalisco, México</p>
+            <p class="text-sm font-bold mt-1">Marco A. Portillo · PixelArte Studio</p>
+            <p class="text-xs text-slate-300 mt-0.5 print:text-slate-600">Vallecitos 3, Tlajomulco de Zúñiga, Jalisco, MX</p>
           </div>
           <div class="p-4 rounded-xl bg-white/5 border border-white/10 print:bg-slate-50 print:border-slate-200">
             <span class="font-mono text-[10px] uppercase tracking-wider text-[#2DD4BF] block print:text-[#0D4F4F]">Propiedad Intelectual</span>
@@ -181,11 +182,11 @@ const normativeMatrix = [
           <div class="p-4 rounded-xl bg-white/5 border border-white/10 print:bg-slate-50 print:border-slate-200">
             <span class="font-mono text-[10px] uppercase tracking-wider text-[#2DD4BF] block print:text-[#0D4F4F]">Encuadre Sanitario MX</span>
             <p class="text-sm font-bold mt-1">No Dispositivo Médico</p>
-            <p class="text-xs text-slate-300 mt-0.5 print:text-slate-600">NOM-241 Num. 22.1 · DOF 22/12/2014</p>
+            <p class="text-xs text-slate-300 mt-0.5 print:text-slate-600">FEUM Ed. 5.0 Regla 16 · NOM-241 Num. 22.1</p>
           </div>
           <div class="p-4 rounded-xl bg-white/5 border border-white/10 print:bg-slate-50 print:border-slate-200">
             <span class="font-mono text-[10px] uppercase tracking-wider text-[#2DD4BF] block print:text-[#0D4F4F]">Contacto Privacidad / ARCO</span>
-            <p class="text-xs font-bold mt-1 font-mono break-all">contacto.pixelarte.studio@gmail.com</p>
+            <p class="text-xs font-bold mt-1 font-mono break-all">contacto@pixelartestudio.art</p>
             <p class="text-xs text-slate-300 mt-0.5 print:text-slate-600">Autoridad: SABG (LFPDPPP 2025)</p>
           </div>
         </div>
@@ -270,16 +271,16 @@ const normativeMatrix = [
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[#475569]">
           <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1.5">
-            <strong class="text-[#0F172A] block font-semibold">Responsable vs. Encargado</strong>
-            <p class="leading-relaxed">PixelArte Studio es <strong>Responsable</strong> de los datos de cuenta y facturación del médico, y actúa exclusivamente como <strong>Encargado</strong> respecto de los expedientes clínicos. El Médico Titular es el único propietario y Responsable frente a sus pacientes.</p>
+            <strong class="text-[#0F172A] block font-semibold">Responsable vs. Encargado y Audio Crudo (0 s)</strong>
+            <p class="leading-relaxed"><strong>Marco A. Portillo (PixelArte Studio)</strong> es <strong>Responsable</strong> de la cuenta y facturación del médico, y <strong>Encargado</strong> respecto a los expedientes clínicos. El audio de dictado clínico se procesa de forma estrictamente volátil en memoria con <strong>borrado inmediato en 0 segundos</strong> sin persistencia de audio crudo en servidores.</p>
           </div>
           <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1.5">
-            <strong class="text-[#0F172A] block font-semibold">Consentimiento Expreso y Art. 26</strong>
-            <p class="leading-relaxed">La aplicación bloquea la captura ambiental y la inferencia IA si el médico no confirma el consentimiento expreso del paciente (Art. 8 LFPDPPP 2025), garantizando supervisión humana en cada paso (Art. 26) y tabla segregada para cuidadores familiares.</p>
+            <strong class="text-[#0F172A] block font-semibold">Consentimiento Expreso, Art. 26 y Portal #token (72 h)</strong>
+            <p class="leading-relaxed">La aplicación exige confirmar el consentimiento expreso del paciente (datos de salud y genéticos, Arts. 2 Fracc. VI y 8 LFPDPPP 2025), garantiza supervisión médica obligatoria (Art. 26) y segrega al cuidador familiar mediante enlaces efímeros <code>#token</code> (72 h) en tabla independiente (<code>geriatric_caregiver_assessments</code>) fuera del expediente y del FHIR Bundle.</p>
           </div>
           <div class="p-4 rounded-xl bg-[#FAFBFC] border border-slate-200 space-y-1.5">
-            <strong class="text-[#0F172A] block font-semibold">ARCO, Conservación y Salida (30 días)</strong>
-            <p class="leading-relaxed">Derechos ARCO de cuenta atendidos en 20 + 15 días hábiles (Art. 31) bajo la <strong>SABG</strong>. Al cancelar, el médico cuenta con <strong>30 días naturales</strong> sin retención para descargar el Respaldo Clínico .ZIP, HL7 FHIR R5 y CDA R2; la conservación de 5 años (NOM-004 5.4) corresponde al Médico Titular.</p>
+            <strong class="text-[#0F172A] block font-semibold">ARCO (SABG), Conservación y Salida (30 días)</strong>
+            <p class="leading-relaxed">Derechos ARCO atendidos en <code>contacto@pixelartestudio.art</code> en 20 + 15 días hábiles (Art. 31) bajo la <strong>SABG</strong>. Al cancelar, el médico dispone de <strong>30 días naturales</strong> sin retención para descargar el Respaldo Clínico .ZIP, HL7 FHIR R5 y CDA R2; la conservación de 5 años (NOM-004 5.4) corresponde al Médico Titular.</p>
           </div>
         </div>
 
@@ -376,10 +377,10 @@ const normativeMatrix = [
     <footer id="vs-footer" class="bg-[#081519] text-slate-400 border-t border-white/10 py-8 print:bg-white print:text-slate-600 print:border-slate-300">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-[11px] leading-relaxed space-y-2">
         <p class="text-slate-200 font-semibold print:text-[#0F172A]">
-          © 2026 VitalScribe AI® • Desarrollado y operado por PixelArte Studio (Guadalajara, Jalisco, México)
+          © 2026 VitalScribe AI® • Operado por Marco A. Portillo — PixelArte Studio (Vallecitos 3, Tlajomulco de Zúñiga, Jalisco, México) • <a href="mailto:contacto@pixelartestudio.art" class="underline hover:text-[#2DD4BF]">contacto@pixelartestudio.art</a>
         </p>
         <p>
-          Marca Registrada ante el IMPI (Reg. No. 3083008) • Registro de Obra INDAUTOR (Reg. No. 03-2026-082011151700-01) • Trazabilidad probatoria conforme a Jurisprudencia SCJN P./J. 233/2026 • Encuadre No Dispositivo Médico (NOM-241-SSA1-2025 Numeral 22.1 / Acuerdo DOF 22/12/2014) • Alineación NOM-004, NOM-006, NOM-017, NOM-024, principios NOM-151, NOM-220, Lineamiento IA DGMOSS 2026, LFPDPPP 2025 (SABG) y LGS Arts. 225–251.
+          Marca Registrada ante el IMPI (Reg. No. 3083008) • Registro de Obra INDAUTOR (Reg. No. 03-2026-082011151700-01) • Trazabilidad probatoria conforme a Jurisprudencia SCJN P./J. 233/2026 • Encuadre No Dispositivo Médico por intención de uso (FEUM Ed. 5.0 Regla 16 y NOM-241-SSA1-2025 Numeral 22.1; ref. complementaria Acuerdo DOF 22/12/2014) • Alineación NOM-004, NOM-006, NOM-017, NOM-024, principios NOM-151, NOM-220, Lineamiento IA DGMOSS 2026, LFPDPPP 2025 (SABG) y LGS Arts. 225–251.
         </p>
       </div>
     </footer>
