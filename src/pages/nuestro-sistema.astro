@@ -1,34 +1,43 @@
 ---
-// src/pages/nuestro-sistema.astro (PÁGINA NUEVA)
+// src/pages/nuestro-sistema.astro (ALINEADO A ARQUITECTURA PROPIA VITALSCRIBE AI® v15.4)
 import Layout from '../layouts/Layout.astro';
 
-// ===== Contenido del "Stack Co-Pilot" =====
-const stackCoPilot = [
+// ===== Arquitectura del Ecosistema Digital Médico de PixelArte Studio =====
+const ecosistemaArquitectura = [
   {
     step: '01',
-    title: 'La Puerta de Entrada (Lo que Creamos)',
-    description: 'Primero, diseñamos su interfaz de cara al paciente: su Página Web Profesional y su Tarjeta Digital de Acceso.',
+    title: 'La Puerta de Entrada Digital (Diseño y Autoridad)',
+    description: 'Creamos la interfaz pública que presenta tu especialidad con claridad y rigor profesional ante tus pacientes:',
+    bullets: [
+      '<strong>Sitio Web Clínico y Tarjeta Digital:</strong> Arquitectura limpia, rápida y optimizada para dispositivos móviles que facilita el primer contacto.',
+      '<strong>Confianza desde el Primer Clic:</strong> Comunicación sobria que refleja tu trayectoria y dirige a tus canales formales de agenda y pre-consulta.'
+    ],
     icon: 'puerta'
   },
   {
     step: '02',
-    title: 'La Sala de Máquinas (Lo que Integramos)',
-    description: 'Conectamos esa puerta de entrada a un "stack" de software que hemos seleccionado:',
+    title: 'El Núcleo Clínico Propio: VitalScribe AI® v15.4',
+    description: 'No dependemos de licencias externas fragmentadas: hemos desarrollado nuestra propia plataforma mexicana registrada (IMPI Reg. 3083008 · INDAUTOR Reg. 03-2026-082011151700-01):',
     bullets: [
-      '<strong>Motor 1 (Escriba):</strong> Integramos un Escriba de IA (como MediPin.ai) para que usted documente sus consultas sin teclear.',
-      '<strong>Motores 2 y 3 (Gestión y Adherencia):</strong> Integramos un CRM de salud (como JIA.software) para automatizar su agenda 24/7 y el seguimiento post-consulta.'
+      '<strong>Documentación y 9 Hubs de Especialidad:</strong> Asistencia en consulta (Temp 0.0) bajo consentimiento expreso (LFPDPPP 2025) y notas SOAP editables alineadas a NOM-004.',
+      '<strong>Motor Determinista White-Box (0 ms):</strong> 43 pares CYP450/P-gp/ARV, CKD-EPI 2021, Suite Ácido-Base ADA 2026, segregación COFEPRIS Fracción I/II y encuadre No Dispositivo Médico (NOM-241 Num. 22.1).',
+      '<strong>Aseguradoras e Interoperabilidad:</strong> Pre-consulta HITL, llenado AcroForm (GNP, AXA, MetLife, SMNYL), e.firma SAT en RAM local y exportación HL7 FHIR R5 / CDA R2 y Respaldo .ZIP.'
     ],
     icon: 'motores'
   },
   {
     step: '03',
-    title: 'El Servicio "Partner" (Lo que Garantizamos)',
-    description: 'Nuestro verdadero valor es el servicio mensual. Nos encargamos de la calibración de la IA, la integración y el soporte, asegurando que todo funcione como un solo sistema.',
+    title: 'Acompañamiento, Seguridad y Evolución Continua',
+    description: 'Operamos como tu socio tecnológico en México con soporte directo, transparencia normativa y cero retención de expedientes:',
+    bullets: [
+      '<strong>Perímetro Zero-Trust:</strong> Cifrado AES-256, aislamiento RLS en PostgreSQL, acceso biométrico FIDO2 y garantía de no-entrenamiento con datos de pacientes.',
+      '<strong>Respaldo Documental Público:</strong> Consulta en cualquier momento nuestra <a href="/vitalscribe/confianza" style="color: var(--color-acento); text-decoration: underline;">Ficha Pública de Confianza, Privacidad y Cumplimiento</a>.'
+    ],
     icon: 'partner'
   }
 ];
 
-// Iconos para el Stack
+// Iconos de arquitectura
 const icons = {
   puerta: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" /></svg>`,
   motores: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" /></svg>`,
@@ -37,20 +46,20 @@ const icons = {
 ---
 
 <Layout 
-  title="El Stack Co-Pilot (Nuestro Sistema) | Pixelarte Studio"
-  description="No solo vendemos software; integramos un 'stack' (MediPin + JIA) y damos el servicio 'Partner' para garantizar que funcione."
+  title="Nuestro Sistema: Ecosistema Digital Médico y VitalScribe AI® | PixelArte Studio"
+  description="Conoce cómo articulamos diseño web de autoridad médica con nuestra plataforma clínico-documental propia VitalScribe AI® v15.4 en México."
 >
   
   <div class="bg-oscuro">
     <div class="container">
       
       <section class="page-header">
-        <h1>El "Stack" Co-Pilot: Nuestro Modelo de Partner</h1>
-        <p>El "Practice Co-Pilot" no es un solo software; es la unión de nuestro servicio experto de implementación con las mejores herramientas del mercado. Así es como funciona nuestro modelo de "Consultor Afiliado":</p>
+        <h1>Nuestro Sistema: Ecosistema Digital Médico + VitalScribe AI®</h1>
+        <p>Unimos el diseño de presencia digital de autoridad médica con nuestra propia plataforma clínico-documental <strong>VitalScribe AI® v15.4</strong>, construida en México bajo rigor normativo, seguridad Zero-Trust y control humano obligatorio:</p>
       </section>
 
       <section class="process-timeline">
-        {stackCoPilot.map((item) => (
+        {ecosistemaArquitectura.map((item) => (
           <div class="timeline-item">
             <div class="timeline-icon" set:html={icons[item.icon]} />
             <div class="timeline-content">
@@ -71,18 +80,20 @@ const icons = {
         ))}
       </section>
 
-       <section class="text-center py-16">
+      <section class="text-center py-16">
         <h2 class="text-4xl md:text-5xl font-playfair font-bold text-claro mb-10">
-          ¿Listo para implementar el sistema?
+          ¿Listo para conocer VitalScribe AI® en tu especialidad?
         </h2>
-        <a href="/aplicar" class="btn-primary">Aplicar para Sesión Estratégica</a>
+        <div class="cta-row">
+          <a href="/vitalscribe/" class="btn-primary">Explorar VitalScribe AI® v15.4</a>
+          <a href="/aplicar/" class="btn-secondary">Aplicar para Sesión Estratégica</a>
+        </div>
       </section>
     </div>
   </div>
 </Layout>
 
 <style>
-  /* Clases de Tailwind que faltan */
   .text-4xl { font-size: 2.25rem; }
   .md\:text-5xl {
     @media (min-width: 768px) {
@@ -93,6 +104,27 @@ const icons = {
   .font-bold { font-weight: 700; }
   .text-claro { color: var(--color-texto-claro); }
   .mb-10 { margin-bottom: 2.5rem; }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .btn-secondary {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    border: 2px solid var(--color-acento);
+    color: var(--color-acento);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-acento);
+    color: #ffffff;
+  }
 
   .container {
     padding: 0 2rem;

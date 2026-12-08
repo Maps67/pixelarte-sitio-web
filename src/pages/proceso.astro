@@ -1,67 +1,65 @@
 ---
-// src/pages/proceso.astro (VERSIÓN ACTUALIZADA A 4 PASOS)
+// src/pages/proceso.astro (ALINEADO A ONBOARDING VITALSCRIBE AI® v15.4 + HITL)
 import Layout from '../layouts/Layout.astro';
 
-// ===== INICIO DE LA MODIFICACIÓN (NUEVO PROCESO DE 4 PASOS) =====
 const pasosDeImplementacion = [
   {
     step: '01',
-    title: 'Paso 1: Mapeo y Configuración del Flujo de Trabajo',
-    description: 'No instalamos un software genérico. Primero, nos reunimos (virtualmente) con tu equipo para entender tu flujo de trabajo actual.',
+    title: 'Paso 1: Configuración de tu Especialidad y Migración Segura',
+    description: 'Adaptamos el espacio de trabajo a tu práctica privada real sin arranques en frío ni instalaciones complejas.',
     bullets: [
-      '<strong>Análisis:</strong> ¿Cómo agendan citas hoy? ¿Cómo documentan? ¿Cómo dan seguimiento?',
-      '<strong>Configuración:</strong> Personalizamos los 3 motores (Escriba, Gestión y Adherencia) para que se adapten a tu especialidad y tu forma de trabajar.',
-      '<strong>Integración:</strong> Conectamos el sistema a tus herramientas existentes (Calendario, EMR si es compatible, etc.).'
+      '<strong>Perfil y Membrete Profesional:</strong> Configuramos tu especialidad (entre 37 ramas homologadas y 9 Hubs nativos), cédula, logotipo y firma autógrafa digitalizada.',
+      '<strong>Migración sin Fricción:</strong> Importa tu directorio de pacientes mediante CSV compatible con Excel y anexa expedientes previos en Word (.docx), PDF (.pdf) o HL7 (.xml / .json) procesados localmente en RAM.',
+      '<strong>Seguridad Inicial:</strong> Habilitamos acceso biométrico FIDO2 Passkeys y políticas de aislamiento RLS desde el primer día.'
     ],
     icon: 'configuracion'
   },
   {
     step: '02',
-    title: 'Paso 2: Calibración del Motor 1 (El Escriba de IA)',
-    description: 'Aquí ocurre la magia. Hacemos la primera consulta "sombra" contigo.',
+    title: 'Paso 2: Primera Consulta Asistida y Validación Human-in-the-Loop',
+    description: 'Pruebas VitalScribe AI® en escenarios reales de consulta con supervisión médica total.',
     bullets: [
-      '<strong>Prueba en Vivo:</strong> Usas el "Conector Humano" (Escriba de IA) mientras atiendes a un paciente (con su total consentimiento).',
-      '<strong>Ajuste Fino:</strong> Revisamos juntos la primera nota SOAP generada por la IA. Calibramos la IA para que aprenda tu estilo personal.',
-      '<strong>El "Clic" Mental:</strong> Este es el paso donde dejas de mirar el teclado y confías 100% en el sistema.'
+      '<strong>Consentimiento Expreso (LFPDPPP 2025):</strong> Confirmas el aviso de privacidad del paciente antes de activar la asistencia documental.',
+      '<strong>Revisión y Firma Obligatoria:</strong> Verificas y editas el borrador SOAP NOM-004 y las alertas deterministas de 0 ms (43 pares CYP450/P-gp/ARV) antes de cerrar o imprimir.',
+      '<strong>Control Clínico Absoluto:</strong> La IA ordena la documentación; la decisión terapéutica y la firma permanecen 100% en tus manos.'
     ],
     icon: 'calibracion'
   },
   {
     step: '03',
-    title: 'Paso 3: Activación de los Motores 2 y 3',
-    description: 'Una vez que el Motor 1 está calibrado, "encendemos" la automatización completa.',
+    title: 'Paso 3: Activación de Pre-Consulta, Aseguradoras y Firma Local',
+    description: 'Una vez validado tu flujo diario, encendemos los módulos que protegen tu tiempo y tus honorarios.',
     bullets: [
-      '<strong>Motor 2 (Gestión):</strong> Activamos la agenda inteligente 24/7 y los recordatorios automáticos por WhatsApp/SMS. Tu equipo sentirá el alivio administrativo ese mismo día.',
-      '<strong>Motor 3 (Adherencia):</strong> Cargamos tus protocolos de seguimiento. El sistema ahora sabe qué enviar a cada paciente con "Diagnóstico X".'
+      '<strong>Pre-Consulta HITL y Portal Familiar:</strong> Enlaces efímeros seguros (#token) en cuarentena que solo pasan al expediente tras tu aprobación.',
+      '<strong>Despacho AcroForm GMM y COFEPRIS:</strong> Llenado automático para GNP, AXA, MetLife y SMNYL con copiloto anti-glosa y segregación de estupefacientes Fracción I.',
+      '<strong>e.firma SAT en RAM Local:</strong> Sellado documental orientado a integridad y no repudio sin subir jamás tus llaves .key/.cer a servidores externos.'
     ],
     icon: 'activacion'
   },
   {
     step: '04',
-    title: 'Paso 4: El "Partner" (Soporte Continuo)',
-    description: 'Este no es un proyecto que "entregamos y nos vamos".',
+    title: 'Paso 4: Acompañamiento Continuo y Soberanía de Expedientes',
+    description: 'Te acompañamos con soporte directo en español de México y actualizaciones alineadas al marco regulatorio vigente.',
     bullets: [
-      '<strong>Soporte SaaS:</strong> Como tu Partner Health-Tech, te damos soporte mensual continuo como parte de la suscripción.',
-      '<strong>Optimización:</strong> Revisamos métricas clave contigo: ¿Cuántas horas has ahorrado? ¿Cómo va la tasa de adherencia del paciente?',
-      '<strong>Evolución:</strong> El "Practice Co-Pilot" evoluciona. Cuando surjan nuevas tecnologías de IA, tu sistema se actualizará.'
+      '<strong>Soporte Directo en México:</strong> Atención cercana para resolver dudas de configuración, aseguradoras o nuevos módulos de especialidad.',
+      '<strong>Actualización Normativa Continua:</strong> Evolución alineada a NOM-004, NOM-024, NOM-241 Num. 22.1, Lineamiento IA DGMOSS 2026 y LFPDPPP 2025.',
+      '<strong>Portabilidad Garantizada:</strong> Tus expedientes te pertenecen siempre mediante Respaldo Clínico Completo (.ZIP), HL7 FHIR R5 y HL7 CDA R2 sin plazos forzosos.'
     ],
     icon: 'soporte'
   }
 ];
 
-// Nuevos iconos para los 4 pasos
 const icons = {
   configuracion: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a.75.75 0 0 0 .75.75h13.5a.75.75 0 0 0 0-1.5H5.25a.75.75 0 0 0-.75.75Zm0 0A2.25 2.25 0 1 0 5.25 9.75a2.25 2.25 0 0 0-1.5 2.25Zm13.5 0a2.25 2.25 0 1 0-.75-2.25 2.25 2.25 0 0 0 .75 2.25Z" /></svg>`,
   calibracion: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h3.75" /></svg>`,
   activacion: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" /></svg>`,
   soporte: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.22-.1.447-.1.664 0 .414.158.79.41 1.06.252.27.603.428 1.002.428.398 0 .75-.158 1.002-.428.252-.27.41-.646.41-1.06 0-.217-.035-.444-.1-.664m-1.313 0h.01m-1.313 0c-.065.22-.1.447-.1.664 0 .414.158.79.41 1.06.252.27.603.428 1.002.428.398 0 .75-.158 1.002-.428.252-.27.41-.646.41-1.06 0-.217-.035-.444-.1-.664m5.168 4.34A9.75 9.75 0 1 0 4.5 12a9.75 9.75 0 0 0 13.718 8.164m-1.313-1.313a.375.375 0 0 1 0 .53m-1.313-1.313a.375.375 0 0 1 0 .53m-1.313-1.313a.375.375 0 0 1 0 .53m-1.313-1.313a.375.375 0 0 1 0 .53m0-1.06a.375.375 0 0 0 0 .53m0 0a.375.375 0 0 1 0 .53m0 0a.375.375 0 0 0 0 .53m0 0a.375.375 0 0 1 0 .53m-1.313-1.313a.375.375 0 0 0 0 .53m-1.313-1.313a.375.375 0 0 1 0 .53m-1.313-1.313a.375.375 0 0 0 0 .53m-1.313-1.313a.375.375 0 0 1 0 .53" /></svg>`
 };
-// ===== FIN DE LA MODIFICACIÓN =====
 ---
 
 <Layout 
-  title="Nuestro Proceso de Implementación | Pixelarte Studio"
-  description="De la Demo a la Automatización en 4 Pasos. Implementar el 'Practice Co-Pilot' es un onboarding tecnológico para médicos."
+  title="Nuestro Proceso de Implementación | PixelArte Studio · VitalScribe AI®"
+  description="De los 15 días de evaluación a un consultorio digital ordenado en 4 pasos con VitalScribe AI® v15.4 y acompañamiento en español de México."
 >
   
   <div class="bg-oscuro">
@@ -69,7 +67,7 @@ const icons = {
       
       <section class="page-header">
         <h1>Nuestro Proceso de Implementación</h1>
-        <p>De la Demo a la Automatización en 4 Pasos. Implementar el "Practice Co-Pilot" no es un proyecto de marketing; es un onboarding tecnológico diseñado por médicos, para médicos. Te llevamos de la mano en un proceso claro y rápido para transformar tu consultorio.</p>
+        <p>De la evaluación inicial a un consultorio clínico-digital ordenado en 4 pasos. Implementar <strong>VitalScribe AI®</strong> y tu ecosistema digital médico es un acompañamiento estructurado en español de México, diseñado para respetar tu tiempo clínico y la normativa vigente.</p>
       </section>
       <section class="process-timeline">
         {pasosDeImplementacion.map((item) => (
@@ -92,28 +90,49 @@ const icons = {
       </section>
       <section class="text-center py-16">
         <h2 class="text-4xl md:text-5xl font-playfair font-bold text-claro mb-10">
-          ¿Listo para implementar el sistema?
+          ¿Listo para iniciar tus 15 días de evaluación?
         </h2>
-        <a href="/aplicar" class="btn-primary">Aplicar para Sesión Estratégica</a>
+        <div class="cta-row">
+          <a href="/vitalscribe/" class="btn-primary">Ver VitalScribe AI® v15.4</a>
+          <a href="/aplicar/" class="btn-secondary">Aplicar para Sesión Estratégica</a>
+        </div>
       </section>
     </div>
   </div>
 </Layout>
 
 <style>
-  /* ===== INICIO DE LA MODIFICACIÓN (AÑADIR CLASES DE TAILWIND QUE FALTABAN) ===== */
-  /* Estas clases las usamos en el H2 del CTA, pero no están en el CSS global */
   .text-4xl { font-size: 2.25rem; }
   .md\:text-5xl {
     @media (min-width: 768px) {
       font-size: 3rem;
     }
   }
-  .font-playfair { font-family: 'Playfair Display', serif; } /* Asumiendo que esta es la fuente */
+  .font-playfair { font-family: 'Playfair Display', serif; }
   .font-bold { font-weight: 700; }
   .text-claro { color: var(--color-texto-claro); }
   .mb-10 { margin-bottom: 2.5rem; }
-  /* ===== FIN DE LA MODIFICACIÓN ===== */
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .btn-secondary {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    border: 2px solid var(--color-acento);
+    color: var(--color-acento);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-acento);
+    color: #ffffff;
+  }
 
   .container {
     padding: 0 2rem;
@@ -135,7 +154,7 @@ const icons = {
   .page-header p {
     font-size: 1.25rem;
     color: var(--color-texto-secundario-claro);
-    line-height: 1.6; /* Añadido para mejor legibilidad */
+    line-height: 1.6;
   }
   .process-timeline {
     max-width: 800px;
@@ -197,7 +216,6 @@ const icons = {
     line-height: 1.6;
   }
 
-  /* ===== INICIO DE LA MODIFICACIÓN (NUEVO CSS PARA BULLETS) ===== */
   .timeline-bullets {
     list-style-type: none;
     padding-left: 0;
@@ -206,21 +224,19 @@ const icons = {
   }
   .timeline-bullets li {
     position: relative;
-    padding-left: 1.75rem; /* Espacio para el check */
+    padding-left: 1.75rem;
     margin-bottom: 0.75rem;
     line-height: 1.6;
   }
   .timeline-bullets li::before {
-    content: '✓'; /* Checkmark */
+    content: '✓';
     position: absolute;
     left: 0;
-    top: 0.1rem; /* Ajuste fino vertical */
+    top: 0.1rem;
     color: var(--color-acento);
     font-weight: 700;
   }
   .timeline-bullets li strong {
-    color: var(--color-texto-claro); /* Resaltar los strong */
+    color: var(--color-texto-claro);
   }
-  /* ===== FIN DE LA MODIFICACIÓN ===== */
 </style>
-
