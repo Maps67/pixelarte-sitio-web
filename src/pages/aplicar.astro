@@ -195,13 +195,14 @@ import Layout from '../layouts/Layout.astro';
     font-weight: 700;
     text-decoration: underline;
   }
-  .success-message {
+  :global(.success-message) {
     border: 2px solid #0d9488;
     background-color: #f0fdfa;
     padding: 2rem;
     border-radius: 0.75rem;
+    box-shadow: 0 10px 24px rgba(13, 148, 136, 0.12);
   }
-  .error-message {
+  :global(.error-message) {
     color: #dc2626;
     font-weight: bold;
     border: 2px solid #dc2626;
